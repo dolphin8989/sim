@@ -7,11 +7,11 @@ Educational programs that run in the browser — developer: Kim,JongUk
 
 | 프로그램 / Program | 버전 | 파일 |
 |---|---|---|
-| 🔧 K군의 임베디드 시뮬레이터 · K's Embedded Simulator | Ver1.45 | [embedded.html](https://dolphin8989.github.io/sim/embedded.html) |
-| 🔌 K군의 PLC 시뮬레이터 · K's PLC Simulator | Ver1.26 | [PLCS.html](https://dolphin8989.github.io/sim/PLCS.html) |
-| 🧩 K군의 통합 시뮬레이터 · K's Integrated Simulator | Ver1.28 | [ITS.html](https://dolphin8989.github.io/sim/ITS.html) |
+| 🔧 K군의 임베디드 시뮬레이터 · K's Embedded Simulator | Ver1.49 | [embedded.html](https://dolphin8989.github.io/sim/embedded.html) |
+| 🔌 K군의 PLC 시뮬레이터 · K's PLC Simulator | Ver1.27 | [PLCS.html](https://dolphin8989.github.io/sim/PLCS.html) |
+| 🧩 K군의 통합 시뮬레이터 · K's Integrated Simulator | Ver1.33 | [ITS.html](https://dolphin8989.github.io/sim/ITS.html) |
 | 📐 K군의 CAD · K-CAD | v1.08 | [CAD.html](https://dolphin8989.github.io/sim/CAD.html) |
-| 🦾 K군의 로봇 시뮬레이터 · K's Robot Simulator | Ver0.92 | [ROBOTS.html](https://dolphin8989.github.io/sim/ROBOTS.html) |
+| 🦾 K군의 로봇 시뮬레이터 · K's Robot Simulator | Ver0.97 | [ROBOTS.html](https://dolphin8989.github.io/sim/ROBOTS.html) |
 | 📈 K군의 수학 시뮬레이터 mathS · K's Math Simulator mathS | Ver1.00 | [mathS.html](https://dolphin8989.github.io/sim/mathS.html) |
 
 각 파일은 혼자서 열리는 HTML입니다(내려받아 인터넷 없이도 실행). AI 도우미를 쓸 때만 인터넷이 필요합니다.

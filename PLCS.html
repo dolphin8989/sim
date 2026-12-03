@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<title>K군의 PLC 시뮬레이터 Ver1.26</title>
+<title>K군의 PLC 시뮬레이터 Ver1.27</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
   :root{
@@ -2331,7 +2331,7 @@ html.sk #cv{border-left:2px dashed rgba(59,56,51,.3)}
   <div class="brand">
     <div class="brand-mark">P1</div>
     <div class="brand-text">
-      <b data-i18n="brand.title">K군의 PLC 시뮬레이터 Ver1.26</b>
+      <b data-i18n="brand.title">K군의 PLC 시뮬레이터 Ver1.27</b>
       <span data-i18n="brand.subtitle">Multi-Vendor PLC / HMI Virtual Commissioning</span>
     </div>
   </div>
@@ -2516,11 +2516,11 @@ html.sk #cv{border-left:2px dashed rgba(59,56,51,.3)}
    에이전트·실제 산업통신 프로토콜은 다음 버전으로 미룹니다(팔레트에는 자리를 잡아
    두고 "다음 버전에서 지원" 안내만 뜨게 해 확장 지점을 명확히 남겨둡니다).
    ============================================================ */
-const APP_VERSION = 'Ver1.26';
+const APP_VERSION = 'Ver1.27';
 
 /* ---------------- i18n ---------------- */
 const STRINGS = {
-  "brand.title": { ko: "K군의 PLC 시뮬레이터 Ver1.26", en: "K's PLC Simulator Ver1.26" },
+  "brand.title": { ko: "K군의 PLC 시뮬레이터 Ver1.27", en: "K's PLC Simulator Ver1.27" },
   "brand.subtitle": { ko: "Multi-Vendor PLC / HMI Virtual Commissioning", en: "Multi-Vendor PLC / HMI Virtual Commissioning" },
   "toolbar.newProject": { ko: "🆕 새 프로젝트", en: "🆕 New Project" },
   "toolbar.projectNameTitle": { ko: "프로젝트 이름", en: "Project name" },
@@ -10204,6 +10204,7 @@ setTimeout(plcCheckpoint, 600);
 
 /* ---------------- 릴리즈 노트 ---------------- */
 const RELEASE_NOTES = [
+  { ver:'Ver1.27', items:{ ko:['📈 타이밍 차트 — 왼쪽 아래 「📈 타이밍 차트」 탭. PLC 를 고르고 결과를 볼 디바이스(X 입력 · Y 출력 · M · T 접점 · T 현재값 · C 접점 · C 현재값 · D · AI)를 골라 넣으면 스캔마다 기록해 시간축 파형으로 보여 줌 — 비트는 ON/OFF 파형, 워드는 계단 그래프와 값', '「래더에서 쓰는 것 모두」 단추로 래더 프로그램의 디바이스를 한 번에 추가, 디바이스 코멘트 · 벤더 표기(P00000 등) 함께 표시, 고른 목록은 PLC 마다 기억', '커서 A(클릭) · B(Shift+클릭)로 Δt 와 그 순간 값, 휠 = 확대/축소(0.5 s ~ 2 분), 끌기 = 지난 기록 보기, 트리거(고른 신호 ↑/↓ 에서 화면 고정 · 다시 대기), CSV 저장. 시간축은 PLC 시간(스캔 주기 합) — 일시정지 · 1스텝에서도 정확'], en:['Timing chart panel: pick devices (X/Y/M/T/C/D/AI, timer/counter values) and view them as waveforms per scan; cursors with Δt, zoom/scroll, edge trigger, CSV export'] } },
   { ver:'Ver1.26', items:{ ko:['📡 통신 애니메이션 — 통신 모듈(🌐 Ethernet = Modbus TCP · 🔗 CAN/RS-485)로 PLC 데이터 링크가 오갈 때 보내는 PLC 에 「▶ 보냄」, 받는 PLC 에 「◀ 받음」, 통신 모듈에 「⇄ 중계」 말풍선(프로토콜 · D 주소 범위 · 값)이 뜨고, 그 네트워크 케이블에 데이터가 흐르는 점선이 프로토콜 색으로 지나감', 'HMI 가 네트워크로 PLC 를 읽고 쓰는 동안 HMI 「⇆ 폴링」 · PLC 「◀ 받음」 말풍선과 케이블 흐름 표시', '📖 동작 원리(▶) 창에 통신 규약 설명 추가 — 🌐 Ethernet · 스위칭 허브 · HMI 는 Modbus TCP 패킷(MBAP 헤더 + PDU) 구조, 🔗 CAN/RS-485 모듈은 CAN 프레임 · RS-485 + Modbus RTU 비트 파형을 단계별 애니메이션으로 보여 줌'], en:['Communication animation: TX/RX/relay bubbles on PLCs, comm modules and HMIs with protocol, address range and values; animated data flow on network cables'] } },
   { ver:'Ver1.25', items:{ ko:['🪜 RUN 중 래더 고치기가 바로 반영 — 코일 주소 · 종류를 바꾸거나 랑을 지우면, 이제 아무 코일도 쓰지 않는 출력(Y) · 내부 릴레이(M)를 그 자리에서 끔(예: Y0 → Y1 로 바꾸면 Y0 이 켜진 채 남아 VC 연동 설비가 계속 돌던 문제). STOP → RUN 을 다시 누르지 않아도 됨', '실제 PLC 처럼 STOP 하면 모든 출력 Y 가 꺼지고(VC 연동 중이면 꺼진 상태를 한 번 보냄), RUN 을 시작하면 Y · M · 타이머 · 카운터 · 엣지 기억을 초기화'], en:['Online ladder edits during RUN apply immediately (outputs no longer driven are turned off); STOP turns all outputs off, RUN start initializes Y/M/T/C'] } },
   { ver:'Ver1.24', items:{ ko:['⚡ 기능사 · 기능장 실습 완전 통합(2단계) — 공개문제집(기능사 공개 1 ~ 18 · 기능장 공개 1 ~ 10 · 기능장 공개 1 시험지형)도 별도 실습실 창 없이 메인 화면 하나에서: 문제를 누르면 시험지 배치 그대로 위 · 아래 단자대, 1열 · 2열 소켓형 부품, 왼쪽 · 오른쪽 바깥 상자(누름 버튼 · 램프 · 셀렉터 · 리밋 스위치), 전동기 여러 대(Y-Δ 포함) · 물탱크가 놓임', '바깥 상자 · 전원 · 전동기 · 물탱크 전극은 단자대 아래쪽에 회색 선으로 배관 배선(고정) — 학생은 단자대 위쪽과 판 위 부품 사이만 배선. 📐 문제지에 시퀀스도 · 주회로 · 타임차트 · 기구 배치도 · 범례 · 내부 결선도 · 단자대 배정, ✅ 채점(메인 회로를 실제로 돌려 판정 — 29 문제 모범 배선 모두 통과) · 💡 모범 배선(시험지의 상 색) · 📘 모범 래더', '새 부품(부품 상자 「🧰 시퀀스회로 실습」): 전자접촉기 12P(코일 6-12 · 주 1-7 · 2-8 · 3-9 · a 4-10 · b 5-11) · EOCR 12P(10-4 b · 11-5 a) · 플리커 릴레이 8P(8-5 ↔ 8-6) · 공개문제 단자대(10P+10P · 20P+4P). 1단계 부품(Y-Δ 전동기 · FLS · 물탱크 · 리밋 스위치 · 대차 · 셀렉터 2접점)도 부품 상자에 추가', '🪵 나무판 꺼내기(자유 실습)도 메인 화면에서 — 빈 제어판을 놓고 문제지의 「부품 꺼내기」로 판 위 부품 · 바깥 상자 기기를 꺼내면 단자대 빈 번호에 자동 배관 배선. 예제 갤러리 「⚡ 기능사 · 기능장」 탭의 모든 문제도 메인 화면에서 모범 배선 · 래더가 든 채로 열림', '셀렉터 2단(OFF/ON) 은 ON 일 때 닫히는 3-4 접점으로 이어지게 고침'], en:['All exam-type panel problems and the free board now run on the main canvas (terminal blocks, outside boxes, multiple motors, live grading); new parts: 12P MC, 12P EOCR, 8P flicker relay, exam terminal blocks'] } },
@@ -22705,6 +22706,260 @@ window.__principle = { open, attach, kinds: K, kindOf, MAP };
     return true;
   };
   if (!start()){ let n = 0; const h = setInterval(() => { if (start() || ++n > 40) clearInterval(h); }, 250); }
+})();
+
+</script>
+<script>
+/* ===== [PLC Ver1.27] 📈 타이밍 차트 — 고른 디바이스를 스캔마다 기록해 타이밍 차트(시간축 파형)로 보여 줌 =====
+   비트(X · Y · M · T 접점 · C 접점)는 High/Low 파형, 워드(D · AI · T 현재값 · C 현재값)는 계단 그래프 + 값 표시.
+   시간축은 PLC 시간(스캔 주기 ms 를 더한 값) — 일시정지 · 1스텝에서도 PLC 가 실제로 한 스캔만큼만 흐름.
+   커서: 클릭 = A, Shift+클릭 = B → Δt · 그 순간 값. 트리거: 고른 신호 ↑/↓ 에서 멈춤(단발). CSV 저장. */
+(function () {
+  if (typeof applyForceToMem !== 'function' || typeof getPlcMem !== 'function') return;
+  const KO = () => { try { return (typeof currentLang === 'undefined' || currentLang !== 'en'); } catch (e) { return true; } };
+  const T = (ko, en) => (KO() ? ko : en);
+  const N = 30000; // 저장 샘플 수(20 ms 스캔이면 10분)
+  const TC = { plc: null, sigs: [], rec: true, t: 0, n: 0, head: 0, times: new Float64Array(N), scans: new Float64Array(N), vals: [], span: 5000, view: null, curA: null, curB: null,
+    trig: { on: false, sig: 0, edge: 'rise', armed: false, fired: null, pre: 0.3 }, last: {} };
+  window.PLC_TC = TC;
+  const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+
+  /* ---------- 디바이스 ---------- */
+  const AREAS = [['X', 'bit', 'X 입력'], ['Y', 'bit', 'Y 출력'], ['M', 'bit', 'M 보조릴레이'], ['T', 'bit', 'T 타이머 접점'], ['TV', 'word', 'T 타이머 현재값(ms)'], ['C', 'bit', 'C 카운터 접점'], ['CV', 'word', 'C 카운터 현재값'], ['D', 'word', 'D 데이터 레지스터'], ['AI', 'word', 'AI 아날로그 입력']];
+  const AREAS_EN = { X: 'X input', Y: 'Y output', M: 'M relay', T: 'T timer contact', TV: 'T timer value (ms)', C: 'C counter contact', CV: 'C counter value', D: 'D register', AI: 'AI analog in' };
+  const kindOf = a => (AREAS.find(x => x[0] === a) || [0, 'bit'])[1];
+  function parseAddr(s) { const m = /^(TV|CV|AI|X|Y|M|T|C|D)(\d+)$/i.exec(String(s).trim().toUpperCase()); return m ? { area: m[1], idx: +m[2] } : null; }
+  function readSig(mem, g) {
+    const i = g.idx;
+    switch (g.area) {
+      case 'X': case 'Y': case 'M': return mem[g.area][i] ? 1 : 0;
+      case 'T': return mem.T[i] && mem.T[i].out ? 1 : 0; case 'C': return mem.C[i] && mem.C[i].out ? 1 : 0;
+      case 'TV': return mem.T[i] ? +mem.T[i].elapsed || 0 : 0; case 'CV': return mem.C[i] ? +mem.C[i].count || 0 : 0;
+      case 'D': return +mem.D[i] || 0; case 'AI': return Math.round(+mem.AI[i] || 0);
+    } return 0;
+  }
+  function maxIdx(mem, a) { const m = { X: mem.X.length, Y: mem.Y.length, M: mem.M.length, T: mem.T.length, TV: mem.T.length, C: mem.C.length, CV: mem.C.length, D: mem.D.length, AI: mem.AI.length }; return m[a] || 0; }
+  function plcList() { return [...document.querySelectorAll('.placed-component')].filter(c => (typeof VENDOR_META !== 'undefined' && VENDOR_META[c.dataset.type] && !VENDOR_META[c.dataset.type].stub) || c.dataset.type === 'sq-plc')
+    .map(c => ({ id: c.id, label: c.dataset.label || (typeof labelOf === 'function' && typeof COMPONENT_DEFS !== 'undefined' && COMPONENT_DEFS[c.dataset.type] ? labelOf(COMPONENT_DEFS[c.dataset.type]) : c.dataset.type) })); }
+  function vclass(id) { const c = document.getElementById(id); try { return c && VENDOR_META[c.dataset.type] ? VENDOR_META[c.dataset.type].vendorClass : null; } catch (e) { return null; } }
+  function disp(g) { // 화면 이름: 벤더 표기(내부 주소) · 코멘트
+    const base = (g.area === 'TV' ? 'T' : g.area === 'CV' ? 'C' : g.area) + g.idx; let v = base; try { const vc = vclass(TC.plc); if (vc && typeof vendorAddrToDisplay === 'function') v = vendorAddrToDisplay(vc, base); } catch (e) {}
+    let name = v === base ? base : `${v}`; if (g.area === 'TV') name += T(' 값', ' val'); if (g.area === 'CV') name += T(' 값', ' val');
+    let cm = ''; try { cm = (typeof getDeviceComments === 'function' && getDeviceComments(TC.plc)[base]) || ''; } catch (e) {}
+    return { name, sub: v !== base ? base : '', cm };
+  }
+  function keyOf(g) { return g.area + g.idx; }
+  function saveSel() { if (TC.plc) { const all = LS.get('kplc.tc.sel', {}); all[TC.plc] = TC.sigs.map(keyOf); LS.set('kplc.tc.sel', all); } }
+  function loadSel() { const all = LS.get('kplc.tc.sel', {}); const l = (all[TC.plc] || []).map(parseAddr).filter(Boolean); TC.sigs = l.map(g => ({ ...g, kind: kindOf(g.area) })); resetBuf(); }
+  function resetBuf() { TC.n = 0; TC.head = 0; TC.vals = TC.sigs.map(() => new Float32Array(N).fill(NaN)); TC.view = null; TC.curA = TC.curB = null; TC.trig.fired = null; TC.trig.armed = TC.trig.on; }
+  function addSig(g) { if (TC.sigs.length >= 24) { toastTC(T('최대 24개까지 고를 수 있습니다', 'Up to 24 signals')); return false; } if (TC.sigs.some(s => keyOf(s) === keyOf(g))) return false; TC.sigs.push({ ...g, kind: kindOf(g.area) }); TC.vals.push(new Float32Array(N).fill(NaN)); saveSel(); return true; }
+  function delSig(i) { TC.sigs.splice(i, 1); TC.vals.splice(i, 1); if (TC.trig.sig >= TC.sigs.length) TC.trig.sig = 0; saveSel(); }
+  function toastTC(m) { try { if (typeof showToast === 'function') return showToast(m); } catch (e) {} const st = document.getElementById('tcMsg'); if (st) { st.textContent = m; setTimeout(() => { if (st.textContent === m) st.textContent = ''; }, 2500); } }
+  // 래더에서 쓰는 디바이스 모으기(프로그램 안의 주소 문자열 전부)
+  function usedDevices(id) {
+    const set = new Set(); let prog = null; try { prog = getPlcProg(id); } catch (e) { return []; }
+    const walk = o => { if (o == null) return; if (typeof o === 'string') { const t = o.trim().toUpperCase(); if (/^(X|Y|M|T|C|D)\d{1,3}$/.test(t)) set.add(t); return; } if (Array.isArray(o)) return o.forEach(walk); if (typeof o === 'object') for (const k in o) if (k[0] !== '_') walk(o[k]); };
+    walk(prog); const ord = { X: 0, Y: 1, M: 2, T: 3, C: 4, D: 5 };
+    return [...set].map(parseAddr).filter(Boolean).sort((a, b) => ord[a.area] - ord[b.area] || a.idx - b.idx);
+  }
+
+  /* ---------- 기록: 스캔마다(강제값까지 반영된 뒤) ---------- */
+  const _af = applyForceToMem;
+  applyForceToMem = function (id, mem, area) {
+    const r = _af.apply(this, arguments);
+    if (area === 'D' && TC.rec && id === TC.plc && TC.sigs.length) { try { sample(mem); } catch (e) {} }
+    return r;
+  };
+  function sample(mem) {
+    if (TC.trig.fired && performance.now() > 0) { // 트리거 뒤 화면 채우기까지만 기록하고 멈춤
+      if (TC.t >= TC.trig.fired.t + TC.span * (1 - TC.trig.pre)) { TC.rec = false; ui(); return; } }
+    const dt = (typeof scanCycleMs !== 'undefined' ? +scanCycleMs : 20) || 20; TC.t += dt;
+    const k = TC.head; TC.times[k] = TC.t; TC.scans[k] = typeof scanCount !== 'undefined' ? scanCount : 0;
+    TC.sigs.forEach((g, i) => { TC.vals[i][k] = readSig(mem, g); });
+    TC.head = (TC.head + 1) % N; TC.n = Math.min(N, TC.n + 1);
+    const tg = TC.trig; if (tg.on && tg.armed && !tg.fired && TC.sigs[tg.sig] && TC.n > 1) { const a = TC.vals[tg.sig][(k - 1 + N) % N], b = TC.vals[tg.sig][k];
+      if (!isNaN(a) && !isNaN(b) && (tg.edge === 'rise' ? (a <= 0 && b > 0) || (TC.sigs[tg.sig].kind === 'word' && b > a) : (a > 0 && b <= 0) || (TC.sigs[tg.sig].kind === 'word' && b < a))) { tg.fired = { t: TC.t }; tg.armed = false; TC.curA = TC.t; ui(); } }
+    dirty = true;
+  }
+  const at = i => (TC.head - TC.n + i + N) % N; // i 번째(오래된 순) 샘플의 위치
+
+  /* ---------- 그리기 ---------- */
+  let dirty = true, cv = null;
+  const LW = 150, LANE_B = 30, LANE_W = 50, TOP = 22;
+  const COL = ['#2fd27a', '#ffb02e', '#4db8ff', '#ff6b8b', '#c08bff', '#5ee6d0', '#ffd84d', '#ff8f4d'];
+  function laneH(g) { return g.kind === 'bit' ? LANE_B : LANE_W; }
+  function viewRange() {
+    if (!TC.n) return [0, TC.span];
+    const tEnd = TC.times[at(TC.n - 1)], t0 = TC.times[at(0)];
+    if (TC.view != null) return [TC.view - TC.span, TC.view];
+    if (TC.trig.fired) { const s = TC.trig.fired.t - TC.span * TC.trig.pre; return [s, s + TC.span]; }
+    return [Math.max(t0 - 0, tEnd - TC.span), Math.max(tEnd, t0 + TC.span)];
+  }
+  function idxAtTime(t) { // t 이하 마지막 샘플(이진 탐색)
+    let lo = 0, hi = TC.n - 1; if (!TC.n || TC.times[at(0)] > t) return -1;
+    while (lo < hi) { const m = (lo + hi + 1) >> 1; if (TC.times[at(m)] <= t) lo = m; else hi = m - 1; } return lo;
+  }
+  const fmtT = ms => (Math.abs(ms) >= 1000 ? (ms / 1000).toFixed(Math.abs(ms) >= 10000 ? 1 : 2) + ' s' : Math.round(ms) + ' ms');
+  function draw() {
+    if (!cv || !cv.isConnected) return; const wrap = cv.parentElement, W = Math.max(300, wrap.clientWidth);
+    const H = TOP + TC.sigs.reduce((s, g) => s + laneH(g), 0) + 22; const dpr = window.devicePixelRatio || 1;
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'; }
+    const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const css = getComputedStyle(document.body); const bg = '#0b1016', grid = '#1d2733', txt = '#cfe3ff', dim = '#7f93a8';
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    const [t0, t1] = viewRange(), PW = W - LW - 8, X = t => LW + (t - t0) / (t1 - t0) * PW;
+    // 시간 눈금
+    const steps = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 60000]; const st = steps.find(s => (t1 - t0) / s <= 10) || 60000;
+    g.font = '10px ui-monospace,Consolas,monospace'; g.textAlign = 'center';
+    for (let t = Math.ceil(t0 / st) * st; t <= t1; t += st) { const x = X(t); g.strokeStyle = grid; g.beginPath(); g.moveTo(x, TOP - 4); g.lineTo(x, H - 18); g.stroke(); g.fillStyle = dim; g.fillText(fmtT(t), x, H - 6); }
+    g.textAlign = 'left'; g.fillStyle = dim; g.fillText(T('PLC 시간 · 한 칸 ', 'PLC time · div ') + fmtT(st), LW, 12);
+    if (!TC.sigs.length) { g.fillStyle = dim; g.font = '12px sans-serif'; g.fillText(T('위에서 디바이스를 추가하세요 (예: X0, Y0, M0, T0, D0) — 「래더에서 쓰는 것 모두」 단추로 한 번에 넣을 수 있습니다', 'Add devices above (e.g. X0, Y0, T0, D0) — or “all used in ladder”'), LW, TOP + 24); return; }
+    const i0 = Math.max(0, idxAtTime(t0)), i1 = idxAtTime(t1);
+    let y = TOP;
+    TC.sigs.forEach((s, si) => {
+      const h = laneH(s), col = COL[si % COL.length], d = disp(s), arr = TC.vals[si];
+      g.fillStyle = si % 2 ? '#0e151d' : '#111a24'; g.fillRect(0, y, W, h); g.strokeStyle = grid; g.beginPath(); g.moveTo(0, y + h); g.lineTo(W, y + h); g.stroke();
+      g.fillStyle = col; g.fillRect(0, y, 3, h);
+      g.fillStyle = txt; g.font = 'bold 12px ui-monospace,Consolas,monospace'; g.fillText(d.name, 8, y + 13);
+      g.font = '10px sans-serif'; g.fillStyle = dim; g.fillText([d.sub, d.cm].filter(Boolean).join(' · ').slice(0, 22), 8, y + 25);
+      // 현재값(오른쪽 칸 끝)
+      if (TC.n) { const v = arr[at(TC.n - 1)]; if (!isNaN(v)) { g.fillStyle = s.kind === 'bit' ? (v ? col : dim) : txt; g.textAlign = 'right'; g.font = 'bold 11px ui-monospace,monospace'; g.fillText(s.kind === 'bit' ? (v ? 'ON' : 'OFF') : String(v), LW - 6, y + 13); g.textAlign = 'left'; } }
+      if (i1 >= 0) {
+        if (s.kind === 'bit') {
+          const yh = y + 6, yl = y + h - 6; g.strokeStyle = col; g.lineWidth = 1.6; g.beginPath(); let prev = null, started = false;
+          for (let i = i0; i <= i1; i++) { const v = arr[at(i)]; const x = Math.max(LW, X(TC.times[at(i)])); if (isNaN(v)) { started = false; prev = null; continue; } const yy = v ? yh : yl;
+            if (!started) { g.moveTo(x, yy); started = true; } else { if (prev !== yy) g.lineTo(x, prev); g.lineTo(x, yy); } prev = yy; }
+          if (started) g.lineTo(Math.min(X(t1), X(TC.times[at(i1)]) + 0.5), prev); g.stroke(); g.lineWidth = 1;
+          // ON 구간 채우기
+          g.fillStyle = col + '2e'; let on = null; for (let i = i0; i <= i1 + 1; i++) { const v = i <= i1 ? arr[at(i)] : 0, x = i <= i1 ? Math.max(LW, X(TC.times[at(i)])) : X(TC.times[at(i1)]); if (v > 0 && on == null) on = x; else if (!(v > 0) && on != null) { g.fillRect(on, yh, x - on, yl - yh); on = null; } }
+        } else {
+          let mn = Infinity, mx = -Infinity; for (let i = i0; i <= i1; i++) { const v = arr[at(i)]; if (!isNaN(v)) { mn = Math.min(mn, v); mx = Math.max(mx, v); } }
+          if (mn === Infinity) { y += h; return; } if (mx === mn) { mx += 1; mn -= 1; } const pad = (mx - mn) * 0.12, Y = v => y + h - 5 - (v - (mn - pad)) / (mx - mn + 2 * pad) * (h - 10);
+          g.fillStyle = dim; g.font = '9px ui-monospace,monospace'; g.textAlign = 'right'; g.fillText(String(Math.round(mx)), LW - 6, y + 26); g.fillText(String(Math.round(mn)), LW - 6, y + h - 4); g.textAlign = 'left';
+          g.strokeStyle = col; g.lineWidth = 1.6; g.beginPath(); let started = false, prevY = 0, lastV = null, lastX = LW;
+          for (let i = i0; i <= i1; i++) { const v = arr[at(i)], x = Math.max(LW, X(TC.times[at(i)])); if (isNaN(v)) { started = false; continue; } const yy = Y(v);
+            if (!started) { g.moveTo(x, yy); started = true; } else { g.lineTo(x, prevY); g.lineTo(x, yy); }
+            if (lastV !== null && v !== lastV && x - lastX > 34) { g.save(); g.fillStyle = col; g.font = '10px ui-monospace,monospace'; g.fillText(String(lastV), lastX + 2, Math.max(y + 10, prevY - 3)); g.restore(); lastX = x; } if (lastV === null) lastX = x; lastV = v; prevY = yy; }
+          if (started) g.lineTo(Math.min(X(t1), X(TC.times[at(i1)]) + 0.5), prevY); g.stroke(); g.lineWidth = 1;
+          if (lastV !== null) { g.fillStyle = col; g.font = '10px ui-monospace,monospace'; g.fillText(String(lastV), lastX + 2, Math.max(y + 10, prevY - 3)); }
+        }
+      }
+      if (TC.trig.on && TC.trig.sig === si) { g.fillStyle = '#ffd84d'; g.font = '11px sans-serif'; g.fillText(TC.trig.edge === 'rise' ? 'T↑' : 'T↓', W - 26, y + 13); }
+      y += h;
+    });
+    // 트리거 표시 · 커서
+    if (TC.trig.fired) { const x = X(TC.trig.fired.t); if (x >= LW) { g.strokeStyle = '#ffd84d'; g.setLineDash([2, 3]); g.beginPath(); g.moveTo(x, TOP - 4); g.lineTo(x, H - 18); g.stroke(); g.setLineDash([]); g.fillStyle = '#ffd84d'; g.fillText('T', x + 3, TOP - 8); } }
+    [['A', TC.curA, '#ff5ab4'], ['B', TC.curB, '#5ad1ff']].forEach(([n, t, c]) => { if (t == null) return; const x = X(t); if (x < LW || x > W) return; g.strokeStyle = c; g.beginPath(); g.moveTo(x, TOP - 4); g.lineTo(x, H - 18); g.stroke(); g.fillStyle = c; g.font = 'bold 11px sans-serif'; g.fillText(n, x + 3, TOP + 8); });
+    if (!TC.rec) { g.fillStyle = '#ffb02e'; g.font = 'bold 11px sans-serif'; g.textAlign = 'right'; g.fillText(TC.trig.fired ? T('⏸ 트리거로 멈춤', '⏸ stopped by trigger') : T('⏸ 기록 멈춤', '⏸ paused'), W - 8, 12); g.textAlign = 'left'; }
+    else if (typeof isRunning !== 'undefined' && !isRunning) { g.fillStyle = dim; g.font = '11px sans-serif'; g.textAlign = 'right'; g.fillText(T('PLC 가 RUN 이 아님 — RUN 하면 기록됩니다', 'PLC not in RUN — records while running'), W - 8, 12); g.textAlign = 'left'; }
+    curInfo();
+  }
+  function valAt(si, t) { const i = idxAtTime(t); if (i < 0) return '–'; const v = TC.vals[si][at(i)]; if (isNaN(v)) return '–'; return TC.sigs[si].kind === 'bit' ? (v ? '1' : '0') : String(v); }
+  function curInfo() {
+    const el = document.getElementById('tcCur'); if (!el) return;
+    if (TC.curA == null) { el.innerHTML = T('차트를 클릭하면 커서 A, Shift+클릭하면 커서 B — 두 커서 사이 시간(Δt)과 그 순간 값이 나옵니다. 휠 = 확대/축소, 끌기 = 지난 기록 보기', 'Click = cursor A, Shift+click = cursor B (Δt). Wheel = zoom, drag = scroll back'); return; }
+    let h = `<b style="color:#ff5ab4">A</b> ${fmtT(TC.curA)}`; if (TC.curB != null) h += ` · <b style="color:#5ad1ff">B</b> ${fmtT(TC.curB)} · <b>Δt = ${fmtT(Math.abs(TC.curB - TC.curA))}</b>`;
+    h += '<br>' + TC.sigs.map((s, i) => `${disp(s).name}=<b>${valAt(i, TC.curA)}</b>${TC.curB != null ? '→<b>' + valAt(i, TC.curB) + '</b>' : ''}`).join(' · ');
+    el.innerHTML = h;
+  }
+
+  /* ---------- 창 ---------- */
+  let panel = null, tab = null;
+  function build() {
+    const dock = document.getElementById('blDock'); if (!dock || document.getElementById('tcBlPanel')) return;
+    panel = document.createElement('div'); panel.className = 'bl-panel bl-panel-wide'; panel.id = 'tcBlPanel'; panel.hidden = true; panel.style.width = 'min(880px, 96vw)'; panel.style.maxHeight = 'min(76vh, 720px)';
+    panel.innerHTML = `<div class="bl-panel-head"><b id="tcTitle">📈 ${T('타이밍 차트', 'Timing chart')}</b><button class="btn ghost" id="tcClose">${T('닫기 ✕', 'Close ✕')}</button></div><div class="bl-panel-body" id="tcBody" style="font-size:.78rem;gap:6px"></div>`;
+    tab = document.createElement('button'); tab.className = 'bl-tab'; tab.id = 'tcBlTab'; tab.textContent = '📈 ' + T('타이밍 차트', 'Timing chart');
+    const dmTab = document.getElementById('dmBlTab'); dock.insertBefore(panel, dock.querySelector('.bl-tab')); if (dmTab && dmTab.nextSibling) dock.insertBefore(tab, dmTab.nextSibling); else dock.appendChild(tab);
+    try { if (typeof BL_PANEL_KEYS !== 'undefined' && !BL_PANEL_KEYS.includes('tc')) BL_PANEL_KEYS.push('tc'); } catch (e) {}
+    tab.onclick = () => { if (panel.hidden) open(); else close(); };
+    panel.querySelector('#tcClose').onclick = close;
+  }
+  function open() {
+    dockCloseOthers(); panel.hidden = false; tab.classList.add('active');
+    const l = plcList(); if (!TC.plc || !l.some(p => p.id === TC.plc)) { TC.plc = l.length ? l[0].id : null; loadSel(); }
+    render();
+  }
+  function close() { panel.hidden = true; tab.classList.remove('active'); }
+  function dockCloseOthers() { try { if (typeof closeOtherBlPanels === 'function') closeOtherBlPanels('tc'); } catch (e) {} document.querySelectorAll('#blDock .bl-panel').forEach(p => { if (p !== panel && !p.hidden) { const b = p.querySelector('.bl-panel-head button.btn'); if (b) b.click(); else p.hidden = true; } }); }
+  window.openTimingChart = open;
+  function render() {
+    const body = panel.querySelector('#tcBody'); const l = plcList();
+    panel.querySelector('#tcTitle').textContent = '📈 ' + T('타이밍 차트', 'Timing chart');
+    if (!l.length) { body.innerHTML = `<div class="ladder-legend">${T('캔버스에 PLC 를 놓으면 그 PLC 의 디바이스를 골라 타이밍 차트로 볼 수 있습니다.', 'Place a PLC to chart its devices.')}</div>`; return; }
+    const mem = TC.plc ? getPlcMem(TC.plc) : null;
+    const opt = AREAS.map(([a, k, ko]) => `<option value="${a}">${T(ko, AREAS_EN[a])}</option>`).join('');
+    body.innerHTML = `
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+        <select id="tcPlc">${l.map(p => `<option value="${p.id}" ${p.id === TC.plc ? 'selected' : ''}>${esc(p.label)} (${p.id})</option>`).join('')}</select>
+        <span style="color:var(--text-dim)">${T('디바이스', 'Device')}</span><select id="tcArea">${opt}</select><input id="tcIdx" type="number" min="0" value="0" style="width:56px">
+        <button class="btn" id="tcAdd">＋ ${T('추가', 'Add')}</button>
+        <input id="tcType" placeholder="${T('직접: X0 Y1 M3 T0 TV0 D2', 'type: X0 Y1 M3 T0 TV0 D2')}" style="width:150px">
+        <button class="btn ghost" id="tcUsed" title="${T('지금 래더 프로그램에 나오는 X · Y · M · T · C · D 를 모두 넣음', 'Add every device used in the ladder')}">🔍 ${T('래더에서 쓰는 것 모두', 'All used in ladder')}</button>
+        <button class="btn ghost" id="tcClr">🗑 ${T('목록 비우기', 'Clear list')}</button>
+      </div>
+      <div id="tcChips" style="display:flex;gap:4px;flex-wrap:wrap"></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+        <button class="btn ${TC.rec ? 'primary' : ''}" id="tcRec">${TC.rec ? '⏺ ' + T('기록 중', 'Recording') : '▶ ' + T('기록 다시 시작', 'Resume')}</button>
+        <button class="btn ghost" id="tcReset">⟲ ${T('기록 지우기', 'Clear data')}</button>
+        <span style="color:var(--text-dim)">${T('화면 폭', 'Span')}</span><select id="tcSpan">${[500, 1000, 2000, 5000, 10000, 20000, 30000, 60000, 120000].map(v => `<option value="${v}" ${TC.span === v ? 'selected' : ''}>${fmtT(v)}</option>`).join('')}</select>
+        <button class="btn ghost" id="tcLive" ${TC.view == null ? 'hidden' : ''}>⏭ ${T('최신으로', 'Live')}</button>
+        <span style="margin-left:8px;color:var(--text-dim)">${T('트리거', 'Trigger')}</span>
+        <label style="display:flex;align-items:center;gap:3px"><input type="checkbox" id="tcTrOn" ${TC.trig.on ? 'checked' : ''}>${T('켬', 'on')}</label>
+        <select id="tcTrSig">${TC.sigs.map((s, i) => `<option value="${i}" ${TC.trig.sig === i ? 'selected' : ''}>${disp(s).name}</option>`).join('')}</select>
+        <select id="tcTrEdge"><option value="rise" ${TC.trig.edge === 'rise' ? 'selected' : ''}>↑ ${T('상승', 'rising')}</option><option value="fall" ${TC.trig.edge === 'fall' ? 'selected' : ''}>↓ ${T('하강', 'falling')}</option></select>
+        <button class="btn ghost" id="tcArm" title="${T('다시 기다리기(단발)', 'Re-arm (single)')}">🎯 ${T('다시 대기', 'Re-arm')}</button>
+        <button class="btn ghost" id="tcCsv">⬇ CSV</button>
+        <span id="tcMsg" style="color:#ffb02e"></span>
+      </div>
+      <div id="tcWrap" style="overflow-x:hidden;overflow-y:auto;border:1px solid var(--border-strong,#39434f);border-radius:6px;min-height:80px;cursor:crosshair"><canvas id="tcCv" style="display:block"></canvas></div>
+      <div id="tcCur" style="color:var(--text-dim);font-size:.74rem;line-height:1.5"></div>`;
+    const $ = s => body.querySelector(s);
+    $('#tcPlc').onchange = e => { TC.plc = e.target.value; loadSel(); render(); };
+    const syncMax = () => { const a = $('#tcArea').value; $('#tcIdx').max = Math.max(0, maxIdx(mem, a) - 1); };
+    $('#tcArea').onchange = syncMax; syncMax();
+    const add = g => { if (!mem) return; if (g.idx >= maxIdx(mem, g.area)) { toastTC(T(`${g.area}${g.idx} 은(는) 이 PLC 에 없습니다(0~${maxIdx(mem, g.area) - 1})`, `${g.area}${g.idx} out of range`)); return; } if (addSig(g)) render(); };
+    $('#tcAdd').onclick = () => add({ area: $('#tcArea').value, idx: +$('#tcIdx').value || 0 });
+    $('#tcType').onkeydown = e => { if (e.key !== 'Enter') return; const bad = []; e.target.value.split(/[\s,;]+/).filter(Boolean).forEach(t => { const g = parseAddr(t); if (!g || g.idx >= maxIdx(mem, g.area)) bad.push(t); else addSig(g); }); if (bad.length) toastTC(T('알 수 없음: ', 'Unknown: ') + bad.join(' ')); render(); };
+    $('#tcUsed').onclick = () => { const u = usedDevices(TC.plc); if (!u.length) { toastTC(T('래더 프로그램에서 쓰는 디바이스가 없습니다', 'No devices used in ladder')); return; } u.forEach(g => { if (g.idx < maxIdx(mem, g.area)) addSig(g); }); render(); };
+    $('#tcClr').onclick = () => { TC.sigs = []; resetBuf(); saveSel(); render(); };
+    $('#tcRec').onclick = () => { TC.rec = !TC.rec; if (TC.rec && TC.trig.fired) { TC.trig.fired = null; TC.trig.armed = TC.trig.on; TC.view = null; } render(); };
+    $('#tcReset').onclick = () => { resetBuf(); TC.t = 0; dirty = true; render(); };
+    $('#tcSpan').onchange = e => { TC.span = +e.target.value; dirty = true; };
+    $('#tcLive').onclick = () => { TC.view = null; render(); };
+    $('#tcTrOn').onchange = e => { TC.trig.on = e.target.checked; TC.trig.armed = TC.trig.on; TC.trig.fired = null; if (TC.trig.on) { TC.rec = true; TC.view = null; } render(); };
+    $('#tcTrSig').onchange = e => { TC.trig.sig = +e.target.value; dirty = true; };
+    $('#tcTrEdge').onchange = e => { TC.trig.edge = e.target.value; dirty = true; };
+    $('#tcArm').onclick = () => { TC.trig.on = true; TC.trig.fired = null; TC.trig.armed = true; TC.rec = true; TC.view = null; render(); };
+    $('#tcCsv').onclick = csv;
+    const chips = $('#tcChips');
+    chips.innerHTML = TC.sigs.map((s, i) => { const d = disp(s); return `<span style="display:inline-flex;align-items:center;gap:3px;border:1px solid ${COL[i % COL.length]};border-radius:12px;padding:1px 4px 1px 8px;font-family:ui-monospace,monospace">
+      <button class="btn ghost" data-up="${i}" style="padding:0 3px;font-size:.7rem" title="${T('위로', 'up')}">▲</button>${esc(d.name)}${d.cm ? ' <span style="color:var(--text-dim)">' + esc(d.cm) + '</span>' : ''}<button class="btn ghost" data-del="${i}" style="padding:0 4px;font-size:.7rem">✕</button></span>`; }).join('');
+    chips.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { delSig(+b.dataset.del); render(); });
+    chips.querySelectorAll('[data-up]').forEach(b => b.onclick = () => { const i = +b.dataset.up; if (i < 1) return; [TC.sigs[i - 1], TC.sigs[i]] = [TC.sigs[i], TC.sigs[i - 1]]; [TC.vals[i - 1], TC.vals[i]] = [TC.vals[i], TC.vals[i - 1]]; saveSel(); render(); });
+    cv = $('#tcCv'); bindCanvas(cv); dirty = true; draw();
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+  function bindCanvas(c) {
+    const tAt = e => { const r = c.getBoundingClientRect(), [t0, t1] = viewRange(), x = e.clientX - r.left; return t0 + (x - LW) / (r.width - LW - 8) * (t1 - t0); };
+    let drag = null;
+    c.onpointerdown = e => { drag = { x: e.clientX, v: viewRange()[1], moved: false }; c.setPointerCapture(e.pointerId); };
+    c.onpointermove = e => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 4) drag.moved = true; if (!drag.moved) return; const r = c.getBoundingClientRect(); const dt = -dx / (r.width - LW - 8) * TC.span; const tEnd = TC.n ? TC.times[at(TC.n - 1)] : 0; TC.view = Math.min(tEnd, drag.v + dt); if (TC.view >= tEnd - 1) TC.view = null; dirty = true; const lb = document.getElementById('tcLive'); if (lb) lb.hidden = TC.view == null; };
+    c.onpointerup = e => { if (drag && !drag.moved) { const r = c.getBoundingClientRect(); if (e.clientX - r.left > LW) { const t = tAt(e); if (e.shiftKey) TC.curB = t; else { TC.curA = t; if (TC.curB != null && e.altKey) TC.curB = null; } dirty = true; } else { TC.curA = TC.curB = null; dirty = true; } } drag = null; };
+    c.onwheel = e => { e.preventDefault(); const sp = [500, 1000, 2000, 5000, 10000, 20000, 30000, 60000, 120000]; let i = sp.indexOf(TC.span); if (i < 0) i = 3; i = Math.max(0, Math.min(sp.length - 1, i + (e.deltaY > 0 ? 1 : -1))); TC.span = sp[i]; const s = document.getElementById('tcSpan'); if (s) s.value = TC.span; dirty = true; };
+  }
+  function csv() {
+    if (!TC.n || !TC.sigs.length) { toastTC(T('기록이 없습니다', 'No data')); return; }
+    const head = ['time_ms', 'scan'].concat(TC.sigs.map(s => { const d = disp(s); return (d.name + (d.cm ? '(' + d.cm + ')' : '')).replace(/,/g, ' '); }));
+    const rows = [head.join(',')]; let prev = null;
+    for (let i = 0; i < TC.n; i++) { const k = at(i); const vs = TC.sigs.map((s, si) => { const v = TC.vals[si][k]; return isNaN(v) ? '' : v; }); const key = vs.join(','); if (key === prev && i !== TC.n - 1) continue; prev = key; rows.push([TC.times[k], TC.scans[k]].concat(vs).join(',')); }
+    const blob = new Blob(['﻿' + rows.join('\r\n')], { type: 'text/csv' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `timing_${TC.plc || 'plc'}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+  function loop() { requestAnimationFrame(loop); if (!panel || panel.hidden) return; if (dirty) { dirty = false; draw(); const rb = document.getElementById('tcRec'); if (rb && (rb.classList.contains('primary') !== TC.rec)) render(); } }
+  function init() { build(); requestAnimationFrame(loop); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(init, 0)); else setTimeout(init, 0);
+  // 언어 바뀌면 다시 그림
+  document.addEventListener('click', e => { if (e.target && e.target.closest && e.target.closest('[data-lang],#langToggle,.lang-btn')) setTimeout(() => { if (tab) tab.textContent = '📈 ' + T('타이밍 차트', 'Timing chart'); if (panel && !panel.hidden) render(); }, 50); });
 })();
 
 </script>

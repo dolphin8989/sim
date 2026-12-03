@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8"><meta name="author" content="Kim,JongUk"><meta name="copyright" content="© 2026 Kim,JongUk. All rights reserved. 본 프로그램의 저작권은 개발자에게 있으며, 교육 목적으로만 사용할 수 있습니다. 무단 복제·수정·재배포를 금지합니다.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>K군의 임베디드 시뮬레이터 Ver1.45</title>
+<title>K군의 임베디드 시뮬레이터 Ver1.49</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
@@ -5566,7 +5566,7 @@ return Blockly.Msg;
   <div class="brand">
     <div class="brand-mark">U4</div>
     <div class="brand-text">
-      <b data-i18n="brand.title">K군의 시뮬레이터 Ver1.45</b>
+      <b data-i18n="brand.title">K군의 시뮬레이터 Ver1.49</b>
       <span data-i18n="brand.subtitle">Arduino GCC Toolchain &amp; Embedded Engine</span>
     </div>
   </div>
@@ -6883,7 +6883,7 @@ const STRINGS = {
   "board.esp32_8a": { ko: "ESP32 + 8인치 터치 디스플레이 (800x480)", en: "ESP32 + 8\" Touch Display (800x480)" },
   "board.esp32_8b": { ko: "ESP32 + 8인치 터치 디스플레이 (1024x600)", en: "ESP32 + 8\" Touch Display (1024x600)" },
   "brand.subtitle": { ko: "Arduino GCC Toolchain &amp; Embedded Engine", en: "Arduino GCC Toolchain &amp; Embedded Engine" },
-  "brand.title": { ko: "K군의 시뮬레이터 Ver1.45", en: "K's Simulator Ver1.45" },
+  "brand.title": { ko: "K군의 시뮬레이터 Ver1.49", en: "K's Simulator Ver1.49" },
   "comp.ap.power": { ko: "전원", en: "Power" },
   "comp.ap.sigTitle": { ko: "SIG → 보드 디지털 핀 (수신 신호)", en: "SIG → board digital pin (received signal)" },
   "comp.ap.title": { ko: "무선 AP<br>Signal Gen", en: "Wireless AP<br>Signal Gen" },
@@ -7835,7 +7835,7 @@ const STRINGS = {
   "sim.stoppedTag": { ko: "시뮬레이션 중지됨", en: "Simulation stopped" },
   "status.powerOff": { ko: "전원 꺼짐", en: "Power off" },
   "status.signalOn": { ko: "신호 송출 중", en: "Transmitting" },
-  "title.page": { ko: "K군의 임베디드 시뮬레이터 Ver1.45", en: "K's Embedded Simulator Ver1.45" },
+  "title.page": { ko: "K군의 임베디드 시뮬레이터 Ver1.49", en: "K's Embedded Simulator Ver1.49" },
   "toolbar.bom": { ko: "BOM List", en: "BOM List" },
   "toolbar.schematic": { ko: "📐 회로도 그리기", en: "📐 Draw Schematic" },
   "toolbar.openPdf": { ko: "📑 도면 PDF 보기", en: "📑 View Diagram PDF" },
@@ -9703,7 +9703,7 @@ function deployToMCU(board, rawCode) {
       function analogRead(pin) {
         __bumpApi();
         const p = __analogPinName(pin);
-        const reading = analogPinReading(boardDomId['${board}'], p);
+        const reading = (typeof __adcSample === 'function') ? __adcSample(analogPinReading(boardDomId['${board}'], p)) : analogPinReading(boardDomId['${board}'], p);
         const __bits = (mcuVM['${board}'] && mcuVM['${board}']._adcBits) || (__IS_ESP32 ? 12 : 10);
         return reading ? Math.floor(Math.min(1, Math.max(0, reading.v)) * ((1 << __bits) - 1)) : 0;
       }
@@ -9919,7 +9919,7 @@ function deployToMCU(board, rawCode) {
       // (예: "MCP_CAN CAN(10);"), 아래에서 그 경우를 감지해 이 자리를 재대입("CAN = new
       // MCP_CAN();")으로 덮어씁니다 — const로 선언하면 재대입 시 문법 오류가 나므로 let으로 둡니다.
       let CAN = {
-        begin: function(bitrate){ return true; }, // 500kbps 고정(모듈 배지 표시), bitrate 인자는 무시.
+        begin: function(bitrate){ const b = Number(bitrate); mcuVM['${board}']._canKbps = b > 2000 ? b / 1000 : (b || 500); return true; }, // 비트레이트(bps 또는 kbps)를 기억해 파형 속도에 씀
         beginPacket: function(id){ mcuVM['${board}']._canTxId = id; mcuVM['${board}']._canTxBuf = []; },
         beginExtendedPacket: function(id){ mcuVM['${board}']._canTxId = id; mcuVM['${board}']._canTxBuf = []; },
         write: function(val){
@@ -9959,7 +9959,7 @@ function deployToMCU(board, rawCode) {
       // CAN FD — API는 CAN과 완전히 같고, 한 패킷에 실을 수 있는 데이터가 최대 64바이트로 늘어난
       // 점만 다릅니다(일반 CAN은 8바이트 한계). 별도의 버스/모듈(comp-canfdmodule)을 씁니다.
       const CANFD = {
-        begin: function(bitrate){ return true; },
+        begin: function(bitrate, dataRate){ const b = Number(bitrate), d = Number(dataRate); mcuVM['${board}']._canfdKbps = b > 2000 ? b / 1000 : (b || 500); mcuVM['${board}']._canfdDkbps = d > 2000 ? d / 1000 : (d || 2000); return true; },
         beginPacket: function(id){ mcuVM['${board}']._canfdTxId = id; mcuVM['${board}']._canfdTxBuf = []; },
         beginExtendedPacket: function(id){ mcuVM['${board}']._canfdTxId = id; mcuVM['${board}']._canfdTxBuf = []; },
         write: function(val){
@@ -10011,7 +10011,7 @@ function deployToMCU(board, rawCode) {
       // 클래스 이름 mcp2515_can도 같은 클래스로 별명 처리됩니다(위 트랜스파일러 참고).
       class MCP_CAN {
         constructor(csPin) { this._lastId = 0; }
-        begin() { return CAN_OK; } // 인자(MCP_ANY/속도/클럭)는 무시 — 항상 성공.
+        begin(mode, speed) { if (typeof speed === 'number' && speed >= 5 && speed <= 1000) mcuVM['${board}']._canKbps = speed; return CAN_OK; } // 속도(CAN_500KBPS 등)를 기억 — 항상 성공.
         init_Mask() { return CAN_OK; }
         init_Filt() { return CAN_OK; }
         setMode() { return CAN_OK; }
@@ -10046,7 +10046,7 @@ function deployToMCU(board, rawCode) {
       class MCP2515 {
         constructor(csPin) {}
         reset() { return MCP2515.ERROR_OK; }
-        setBitrate() { return MCP2515.ERROR_OK; }
+        setBitrate(sp) { if (typeof sp === 'number' && sp >= 5 && sp <= 1000) mcuVM['${board}']._canKbps = sp; return MCP2515.ERROR_OK; }
         setClock() { return MCP2515.ERROR_OK; }
         setNormalMode() { return MCP2515.ERROR_OK; }
         setLoopbackMode() { return MCP2515.ERROR_OK; }
@@ -11220,6 +11220,10 @@ function togglePaletteGroup(headerEl){
 // 지금까지 이 시뮬레이터와 대화하며 추가된 버전별 변경사항을 정리해 한눈에 볼 수 있게 합니다.
 // 새 버전이 나올 때마다 이 배열 맨 앞에 항목을 추가해주면 됩니다.
 const RELEASE_NOTES = [
+  { ver: 'Ver1.49', ko: ['📡 R4 예제 「I2C 통신 디코딩」 — 택트 스위치(D2)를 누를 때마다 R4(마스터)가 I2C 로 "hello" · "hi" 를 번갈아 R3(슬레이브 주소 8)에게 보내고 R3 가 시리얼에 출력, 오실로스코프 CH1 = SDA · CH2 = SCL 에 I2C 디코드(S · ADDR 0x08 W · ACK · DATA \'h\' \'e\' … · P)가 켜진 채로 불러옴, 버튼을 누를 때마다 트리거가 다시 걸려 그 전송에서 화면이 멈춤', 'Wire.write("문자열") · Wire.write(배열, 길이) · Wire.print() · Wire.println() 지원(예전에는 문자열을 보내면 0 이 1바이트만 전송됨)'], en: ['R4 example: I2C decoding (button sends hello / hi R4 → R3, scope SDA/SCL with I2C decode and auto re-armed trigger); Wire.write(string/array) and Wire.print/println'] },
+  { ver: 'Ver1.48', ko: ['🎛 analogRead 순간값 — analogWave(DAC) 파형이 이어진 핀을 읽으면 그 순간의 전압(예전엔 2.5 V 평균만 나와 파형을 못 읽음), PWM 핀을 필터 없이 바로 읽으면 실제 보드처럼 그 순간의 0 V / 5 V(RC 필터를 거치면 평균 전압)', '📈 R4 예제 「R4 DAC(진짜 아날로그) vs R3 PWM(가짜 아날로그)」 — 오실로스코프 CH1 = A0(DAC 사인파) · CH2 = D9(PWM), A0→A1 · D9→A3 점퍼, 가변저항(A2)으로 5 ~ 50 Hz 조절, 시리얼 플로터로 두 곡선 비교 — 배선을 색깔별로 깔끔하게 정리', '🏄 R4 예제 「파도 서핑(Wave Surfer)」 미니 게임 — A0 DAC 사인파 · 구형파를 A1 로 읽어 12×8 LED 매트릭스에 파도 지형으로 그리고, 택트 스위치(D2)로 캐릭터를 점프시켜 피하기, 가변저항(A2)으로 파도 속도(난이도), 32칸마다 사인파 ↔ 구형파 절벽 교대, 스코프 CH1 에서 같은 파형 확인'], en: ['analogRead returns the instantaneous DAC/PWM level; R4 examples: DAC vs PWM with scope, Wave Surfer LED-matrix game'] },
+  { ver: 'Ver1.47', ko: ['⚙ 오실로스코프 디코드 속도 입력 — SCI·232·485(bps) · CAN(kbps) 칸, 비우면 「자동」(신호에 맞춰 해석). 값을 넣으면 실제 장비처럼 파형을 그 속도로 직접 읽어서, 보내는 속도와 다르면 「STOP ✗ 프레이밍 오류」 · 「스터프 오류」 · 「CRC ✗」 로 표시(오른쪽 위에 「수동 9600 bps」 표시)', '📘 참고자료 — 스코프 아래 「통신별 권장 TIME/DIV」 표(UART 9600 · 115200 · RS-485/Modbus · I2C · CAN · CAN FD · SPI · 1-Wire · DHT): 비트 1개 길이 · 화면에 보이는 것, TIME/DIV 단추를 누르면 바로 적용', '보내는 쪽 CAN 속도를 코드대로 반영 — CAN.begin(250E3) · CANFD.begin(500E3, 2E6) · MCP_CAN begin(…, CAN_250KBPS, …) · setBitrate · ESP32 TWAI_TIMING_CONFIG_125KBITS() 등 (예전에는 항상 500 kbps)'], en: ['Decode speed inputs (UART bps / CAN kbps; empty = auto, mismatch shows framing/stuff/CRC errors); TIME/DIV reference table with one-click apply; CAN bit rate now follows the sketch'] },
+  { ver: 'Ver1.46', ko: ['🔎 오실로스코프 디코드 줄 — 디코드 단추(CAN · 232 · I2C · 485 · 새로 SPI · 1-Wire/DHT)를 켜면 파형 바로 아래에 같은 시간축으로 필드 상자(START · DATA 0x41 \'A\' · LSB first · STOP / S · ADDR 0x27 W · ACK · DATA · P / SOF · ID · DLC · D0 · CRC15 · ACK · EOF / MOSI · MISO · CS / RESET · PRESENCE …)와 그 안의 실제 비트 값(raw 데이터)이 채널마다 한 줄씩 나옴 — 스터프 비트는 주황, 확대 · 정지 · 트리거와 함께 동작', 'Modbus RTU 는 바이트마다 국번 · FC · 주소 · 개수 · 값 · CRC 이름으로 구분', '디코드 줄이 생기거나 사라져 스코프 크기가 바뀌어도 프로브에 꽂힌 전선이 그대로 따라옴', '🐞 RS-485 모듈 · Modbus · SoftwareSerial 메시지가 디코드 글줄에 「메시지 대기 중」으로만 나오던 문제 수정'], en: ['Oscilloscope decode rows with field boxes and raw bits for CAN/UART/I2C/RS-485/SPI/1-Wire/DHT; Modbus field names; probe wires follow scope resize; RS-485/Modbus text decode fix'] },
   { ver: 'Ver1.45', ko: ['📈 오실로스코프로 통신선의 실제 비트 파형 보기 — I2C(LCD · OLED · Wire · BME280 · MPU6050 · RTC, 100 kHz START · 주소 · ACK · STOP) · UART/SCI(Serial · Serial1~3 · ESP32 UART · SoftwareSerial · 블루투스, 8N1 · 설정한 보레이트) · RS-485(DI → A/B 차동 → 상대 RO) · Modbus RTU(요청 · 응답 프레임 + CRC16) · CAN 2.0(500 kbps, 비트 스터핑 · CRC15 · ACK, CANH 3.5 V / CANL 1.5 V) · CAN FD(데이터 구간 2 Mbps) · ESP32 TWAI + SN65HVD230 · SPI(SD 카드 · SPI.transfer: SCK · MOSI · MISO · CS) · 1-Wire(DS18B20) · DHT11/22 단선 신호. 예전에는 대부분 평평한 HIGH 나 흉내 낸 무늬만 보였음', '📡 통신 애니메이션 — 통신이 일어나면 보내는 보드 · 모듈에 「▶ 보냄」, 받는 쪽에 「◀ 받음」 말풍선(프로토콜 · 주소/ID · 데이터)이 뜨고, 그 버스의 전선에 데이터가 흐르는 점선이 프로토콜 색(I2C 주황 · SPI 보라 · CAN 초록 · UART 하늘 · RS-485 청록 · Modbus 주홍)으로 지나감', '트리거: 통신 파형이 있는 채널은 첫 엣지에서 정지(엣지가 화면 왼쪽 1칸 지점) — TIME/DIV 를 비트 길이에 맞추면(I2C 20 µs · CAN 50~100 µs · UART 9600 은 1 ms) 비트를 하나하나 읽을 수 있음', '📖 동작 원리(▶) 창에 통신 규약 설명 추가 — 통신 부품은 부품 원리 애니메이션이 끝나면 이어서 그 부품의 통신 규약을 실제 비트 파형 · 프레임 필드 · 장치 사이 데이터 흐름으로 보여 줌(I2C: I2C LCD · OLED · MPU6050 · 자이로 · 가속도 · BME280 / UART: 블루투스 · 미세먼지 · RS-485 / SPI: SD · CAN 모듈 · MAX7219 / CAN · CAN FD: CAN 모듈 · SN65HVD230 / RS-485 + Modbus RTU: RS-485 모듈 · 버스 서보 / DHT 단선: 온습도 센서)', '🐞 ArduinoRS485 의 RS485.print() · println() 이 없어 실행 오류가 나던 문제 수정'], en: ['Real bit-level waveforms on the oscilloscope for I2C, UART/SCI, RS-485, Modbus RTU, CAN/CAN FD, TWAI, SPI, 1-Wire and DHT; TX/RX bubbles and animated data flow on bus wires; edge trigger for logged waveforms; RS485.print/println fix'] },
   { ver: 'Ver1.44', ko: ['🌈 네오픽셀 WS2812B 부품(표시 장치 그룹 맨 위) — 스트립 8 · 링 12 · 16 · 24 · 스트립 30 · 매트릭스 8×8, 5V · GND · DIN(직렬 저항을 거쳐도 인식), 예상 전류 표시와 보드 5V 한계 경고, 전원이 안 이어지면 꺼짐', 'Adafruit_NeoPixel 라이브러리 — begin · show · clear · setPixelColor · getPixelColor · fill · setBrightness · numPixels · Color · ColorHSV · gamma32 · gamma8 · sine8 · rainbow, Adafruit_NeoPixel::Color(…) 정적 호출, NEO_GRB · NEO_KHZ800 등 상수 (R3 · R4 · Mega · ESP32)', 'begin() 때 LED 개수(8 · 12 · 16 · 24 · 30 · 64)에 맞춰 부품 모양 자동 선택'], en: ['NeoPixel WS2812B part (strip / ring / 8x8) and Adafruit_NeoPixel library'] },
   { ver: 'Ver1.43', ko: ['🎹 R4 진짜 아날로그 출력 — analogWriteResolution(12) + analogWrite(A0, 0~4095) 이 A0 에 계단 없는 직류 전압(DAC)으로, 다른 핀은 해상도에 맞춰 PWM 듀티 환산(255 넘는 값이 100 % 로 잘리던 문제)', 'R4 analogWave 라이브러리(sine · square · saw · freq · amplitude · offset · start · stop) — A0 에 실제 파형, 오실로스코프에 매끈한 곡선, A0 가 스피커 · 수동 부저 · LM386 IN 에 이어져 있으면 그 파형 소리', '오실로스코프: TIME/DIV 5 ms 이하에서 PWM 을 실제 주파수(약 490 Hz) 펄스로 — R3 PWM 과 R4 DAC 를 나란히 비교', '⌨🖱 USB HID: Keyboard · Mouse 를 쓰면 🖥️ 가상 PC 창이 열려 방향키 · Space · Ctrl+Z · 마우스 커서 · 클릭으로 별 모으기 게임과 메모장을 조작', '📱 가상 휴대폰: <meta http-equiv=refresh> 페이지를 그 초마다 다시 불러옴(실시간 계기판), 보드 웹 페이지의 한글이 깨지던 문제(UTF-8 로 전송)', 'LM386 앰프 입력 Vpp 가 analogWave 파형을 읽음'], en: ['R4 DAC on A0 (12-bit), analogWave library with sound and scope, real-frequency PWM on fast scope, USB HID virtual PC, phone page auto-refresh and UTF-8'] },
@@ -12433,7 +12437,28 @@ function spawnComponent(type, dropX, dropY){
       <div class="scope-trigger-row">
         <span class="scope-trigger-label" data-i18n="scope.triggerLabel">트리거</span>
         <button class="scope-trigger-btn" id="${id}_triggerbtn" onclick="toggleScopeTrigger('${id}')" data-i18n-title="comp.scope.triggerTitle" title="켜면 다음 디지털 신호 변화(엣지)가 감지되는 순간 자동으로 화면이 정지합니다. 정지/재개 버튼과는 별개의 독립된 기능입니다." data-i18n="comp.scope.triggerBtn">🔺 트리거 OFF</button>
-      </div>`;
+      </div>
+      <div class="scope-dec-speed" title="비워 두면 자동(신호 속도 그대로 해석). 값을 넣으면 실제 장비처럼 그 속도로 해석해서, 보내는 쪽과 다르면 프레이밍 · 스터프 오류가 나타납니다.">
+        <span class="sds-lb">⚙ 디코드 속도</span>
+        <label>SCI·232·485 <input type="text" class="scope-baud-uart" id="${id}_baudUart" list="${id}_baudUartList" placeholder="자동" inputmode="numeric" oninput="drawScope('${id}')"> bps</label>
+        <label>CAN <input type="text" class="scope-baud-can" id="${id}_baudCan" list="${id}_baudCanList" placeholder="자동" inputmode="numeric" oninput="drawScope('${id}')"> kbps</label>
+        <datalist id="${id}_baudUartList"><option value="1200"><option value="2400"><option value="4800"><option value="9600"><option value="19200"><option value="38400"><option value="57600"><option value="115200"></datalist>
+        <datalist id="${id}_baudCanList"><option value="125"><option value="250"><option value="500"><option value="1000"></datalist>
+      </div>
+      <details class="scope-ref"><summary>📘 참고자료 — 통신별 권장 TIME/DIV (눌러서 바로 적용)</summary>
+        <table><thead><tr><th>통신</th><th>비트 1개</th><th>권장 TIME/DIV</th><th>화면에 보이는 것</th></tr></thead><tbody>
+          <tr><td>UART(SCI) 9600 bps</td><td>104 µs</td><td><button type="button" onclick="__scopeSetTimeDiv('${id}','1')">1 ms</button></td><td>한 글자(10비트) 약 1 ms</td></tr>
+          <tr><td>UART(SCI) 115200 bps</td><td>8.7 µs</td><td><button type="button" onclick="__scopeSetTimeDiv('${id}','0.1')">100 µs</button></td><td>한 글자 약 87 µs</td></tr>
+          <tr><td>RS-485 · Modbus RTU 9600</td><td>104 µs</td><td><button type="button" onclick="__scopeSetTimeDiv('${id}','1')">1 ms</button> · <button type="button" onclick="__scopeSetTimeDiv('${id}','5')">5 ms</button></td><td>바이트 · 프레임 전체(8바이트 약 8 ms)</td></tr>
+          <tr><td>I2C 100 kHz</td><td>10 µs</td><td><button type="button" onclick="__scopeSetTimeDiv('${id}','0.02')">20 µs</button></td><td>주소 · ACK · 데이터 비트</td></tr>
+          <tr><td>CAN 500 kbps</td><td>2 µs</td><td><button type="button" onclick="__scopeSetTimeDiv('${id}','0.005')">5 µs</button> ~ <button type="button" onclick="__scopeSetTimeDiv('${id}','0.02')">20 µs</button></td><td>비트 하나하나 ~ 필드(프레임 전체 약 100 µs → 10 µs/칸)</td></tr>
+          <tr><td>CAN FD 데이터 2 Mbps</td><td>0.5 µs</td><td><button type="button" onclick="__scopeSetTimeDiv('${id}','0.005')">5 µs</button></td><td>BRS 뒤 빨라진 데이터 구간</td></tr>
+          <tr><td>SPI 4 MHz</td><td>0.25 µs</td><td><button type="button" onclick="__scopeSetTimeDiv('${id}','0.002')">2 µs</button></td><td>SCK 8클록 = 1바이트</td></tr>
+          <tr><td>1-Wire(DS18B20)</td><td>슬롯 60 µs</td><td><button type="button" onclick="__scopeSetTimeDiv('${id}','0.1')">100 µs</button> ~ <button type="button" onclick="__scopeSetTimeDiv('${id}','1')">1 ms</button></td><td>리셋 480 µs · 비트 슬롯</td></tr>
+          <tr><td>DHT11/22</td><td>26 / 70 µs</td><td><button type="button" onclick="__scopeSetTimeDiv('${id}','0.5')">500 µs</button> ~ <button type="button" onclick="__scopeSetTimeDiv('${id}','5')">5 ms</button></td><td>시작 18 ms · 40비트 약 4 ms</td></tr>
+        </tbody></table>
+        <div class="scope-ref-note">· 트리거를 켜 두면 통신이 시작되는 순간 화면이 멈춰서 보기 쉽습니다. · 디코드 속도를 비우면 「자동」으로 신호에 맞춰 해석하고, 값을 넣으면 그 속도로만 해석합니다(보내는 쪽 속도와 다르면 오류로 표시 — 실제 장비와 같음). · 보내는 속도는 코드에서 정합니다: Serial.begin(9600) · CAN.begin(500E3) · CAN0.begin(MCP_ANY, CAN_500KBPS, MCP_8MHZ) · TWAI_TIMING_CONFIG_500KBITS().</div>
+      </details>`;
   } else if (type === 'breadboard'){
     div.classList.add('comp-breadboard');
     div.innerHTML = `
@@ -18823,7 +18848,7 @@ function updateMultimeter(id){
 // 오실로스코프 프로토콜 디코드용 "버스 활동 기록" — 각 통신 엔진이 실제로 메시지를 주고받을
 // 때마다 여기 남겨 두면, 오실로스코프는 파형을 비트 단위로 해석하는 대신 "그 net에서 가장
 // 최근에 오간 메시지"를 그대로 읽어 보여줄 수 있습니다(각 배열은 최근 30개까지만 보관).
-const busActivityLog = { serial: [], i2c: [], can: [], canfd: [], rs485: [] };
+const busActivityLog = { serial: [], i2c: [], can: [], canfd: [], rs485: [], rs485bus: [], modbus: [], softserial: [] };
 function logBusActivity(kind, entry){
   const arr = busActivityLog[kind];
   if (!arr) return;
@@ -18927,15 +18952,19 @@ function __i2cWaveTx(board, addr, bytes, opt){
       arr.push({ t, v });
     };
     const bit = (b) => { put(sda, b); t += Q; put(scl, 1); t += H; put(scl, 0); t += Q; };
+    const ann = [], A = (t0, t1, f, bits) => ann.push({ t0, t1, f, bits, k: 'i2c' });
     put(sda, 1); put(scl, 1); t += H;
-    put(sda, 0); t += H; put(scl, 0); t += Q;                               // START
+    let ta = t; put(sda, 0); t += H; put(scl, 0); t += Q; A(ta, t, 'S', []);  // START
     const all = [((addr & 0x7F) << 1) | (opt.read ? 1 : 0)].concat(bytes || []);
     all.forEach((b, i) => {
-      for (let k = 7; k >= 0; k--) bit((b >> k) & 1);
-      const lastRead = opt.read && i === all.length - 1 && i > 0;
-      bit(opt.nack || lastRead ? 1 : 0);                                     // ACK(0) / NACK(1)
+      ta = t; const bb = [];
+      for (let k = 7; k >= 0; k--){ bit((b >> k) & 1); bb.push((b >> k) & 1); }
+      A(ta, t, i === 0 ? `ADDR ${__i2cHex(addr & 0x7F)} ${opt.read ? 'R' : 'W'}` : `${opt.read ? 'RD' : 'DATA'} ${__i2cHex(b)}`, bb);
+      const lastRead = opt.read && i === all.length - 1 && i > 0, ak = opt.nack || lastRead ? 1 : 0;
+      ta = t; bit(ak); A(ta, t, ak ? 'NACK' : 'ACK', [ak]);                  // ACK(0) / NACK(1)
     });
-    put(sda, 0); t += Q; put(scl, 1); t += H; put(sda, 1); t += H;          // STOP
+    ta = t; put(sda, 0); t += Q; put(scl, 1); t += H; put(sda, 1); t += H; A(ta, t, 'P', []);  // STOP
+    if (window.__annAdd) window.__annAdd([{ arr: sda }, { arr: scl }], ann, 'i2c');
     [sda, scl].forEach(a => { if (a.length > 30000) a.splice(0, a.length - 24000); });
     if (mcu.loopStartPerf) mcu.cycleOffsetNs = Math.max(mcu.cycleOffsetNs || 0, (t - mcu.loopStartPerf) * 1e6);
     if (!opt.noLog) logBusActivity('i2c', { from: board, addr: __i2cHex(addr), bytes: (bytes || []).map(__i2cHex), dir: opt.read ? 'read' : 'write' });
@@ -19655,6 +19684,7 @@ function scopeProtocolMatches(probePin, proto){
 }
 // logKind(busActivityLog의 키)에 쌓인 가장 최근 메시지를 사람이 읽을 수 있는 한 줄로 만듭니다.
 function scopeDecodeText(logKind){
+  if (logKind === 'rs485bus'){ const a = busActivityLog.rs485bus || [], b = busActivityLog.modbus || []; const la = a[a.length - 1], lb = b[b.length - 1]; if (lb && (!la || lb.t > la.t)) logKind = 'modbus'; }
   const arr = busActivityLog[logKind] || [];
   if (!arr.length) return null;
   const e = arr[arr.length - 1];
@@ -21023,6 +21053,7 @@ function drawScope(id){
     drawCoarseTrace(scopeBuffers[key], voltsDiv, color);
   });
 
+  try { if (window.__drawDecode) window.__drawDecode(id, held, fullWindowMs, zLo, zHi, windowMs); } catch (e) {}
   // ---- 측정 커서(Δt·주파수) — 두 커서의 화면상 비율(a/b)에 방금 계산한 windowMs(줌 상태까지
   // 반영된 "현재 화면에 걸쳐 있는 총 시간")를 곱해 실제 시간차를 구합니다. 파형의 같은 위상
   // (예: 두 번의 상승 엣지)에 커서를 맞추면 그 Δt가 바로 신호의 주기이고, 1000/Δt(ms)가 Hz
@@ -32383,7 +32414,8 @@ XGB / XG5000 (LS ELECTRIC), MELSEC / GX Works (Mitsubishi Electric), SIMATIC / S
       if (/\bWiFi\b/.test(code || '') && __okWiFi(prefix)) lines.push(`if (typeof WiFi !== 'undefined' && __L.__wifiAugment) __L.__wifiAugment(WiFi, ${/softAP|beginAP|WiFiServer|WiFiClient|WiFiUDP|WebServer|AsyncWebServer|HTTPClient|MDNS|WiFiMulti|scanNetworks|Ethernet|WiFiEsp|WiFi\.init/.test(code || '') ? 'true' : 'false'});`);
       lines.push(`if (typeof LiquidCrystal !== 'undefined') window.__libLcdAugment(LiquidCrystal, ${JSON.stringify(board)});`);
       lines.push(`if (typeof Adafruit_SSD1306 !== 'undefined' && window.__oledAugment) window.__oledAugment(Adafruit_SSD1306, ${JSON.stringify(board)});`);   // [Ver1.33] OLED 그래픽
-      lines.push(`if (typeof Wire !== 'undefined'){ if (!Wire.setClock) Wire.setClock = function(){}; if (!Wire.end) Wire.end = function(){}; if (!Wire.onReceive) Wire.onReceive = function(fn){ this._onRx = fn; }; if (!Wire.onRequest) Wire.onRequest = function(fn){ this._onReq = fn; }; if (!Wire.setTimeout) Wire.setTimeout = function(){}; if (!Wire.peek) Wire.peek = function(){ return -1; }; }`);
+      lines.push(`if (typeof Wire !== 'undefined' && !Wire.__strw){ Wire.__strw = 1; const __ww = Wire.write; Wire.write = function(v, n){ if (typeof v === 'string'){ const b = new TextEncoder().encode(v); const k = n == null ? b.length : Math.min(b.length, n); for (let i = 0; i < k; i++) __ww.call(this, b[i]); return k; } if (v && typeof v === 'object' && v.length != null){ const k = n == null ? v.length : n; for (let i = 0; i < k; i++) __ww.call(this, typeof v[i] === 'string' ? v[i].charCodeAt(0) : (+v[i] || 0)); return k; } __ww.call(this, typeof v === 'boolean' ? +v : v); return 1; }; if (!Wire.print) Wire.print = function(v){ return Wire.write(String(v)); }; if (!Wire.println) Wire.println = function(v){ return Wire.write(String(v == null ? '' : v) + '\\r\\n'); }; }
+      if (typeof Wire !== 'undefined'){ if (!Wire.setClock) Wire.setClock = function(){}; if (!Wire.end) Wire.end = function(){}; if (!Wire.onReceive) Wire.onReceive = function(fn){ this._onRx = fn; }; if (!Wire.onRequest) Wire.onRequest = function(fn){ this._onReq = fn; }; if (!Wire.setTimeout) Wire.setTimeout = function(){}; if (!Wire.peek) Wire.peek = function(){ return -1; }; }`);
       lines.push(`if (typeof Servo !== 'undefined' && !Servo.prototype.setPeriodHertz){ Servo.prototype.setPeriodHertz = function(){}; Servo.prototype.readMicroseconds = function(){ return Math.round(544 + (this.read ? this.read() : 90) / 180 * 1856); }; }`);
       if (uses('NewSoftSerial')) lines.push(`const NewSoftSerial = SoftwareSerial;`);
       if (uses('AltSoftSerial')) lines.push(`class AltSoftSerial extends SoftwareSerial { constructor(){ super(${/^esp32/.test(board) ? 16 : 8}, ${/^esp32/.test(board) ? 17 : 9}); } }`);
@@ -35721,7 +35753,7 @@ void loop() {
       class twai_message_t { constructor(){ this.identifier = 0; this.data_length_code = 0; this.data = [0, 0, 0, 0, 0, 0, 0, 0]; this.extd = 0; this.rtr = 0; this.flags = 0; } }
       L_.twai_message_t = twai_message_t; L_.twai_general_config_t = class {}; L_.twai_timing_config_t = class {}; L_.twai_filter_config_t = class {};
       const tw = { cfg: null, on: false };
-      L_.twai_driver_install = (g) => { tw.cfg = g; return 0; }; L_.twai_driver_uninstall = () => 0;
+      L_.twai_driver_install = (g, t) => { tw.cfg = g; try { const o = t && (t.rate ? t : (t.v && t.v.rate ? t.v : (t.value && t.value.rate ? t.value : null))); const r = o ? String(o.rate) : '500KBITS'; mcuVM[board]._twaiKbps = r === '1MBITS' ? 1000 : (parseInt(r, 10) || 500); } catch (e) {} return 0; }; L_.twai_driver_uninstall = () => 0;
       L_.twai_start = () => { if (!tw.cfg) return -1; tw.on = true; canNode(board, tw.cfg.tx_io, tw.cfg.rx_io); return 0; }; L_.twai_stop = () => { tw.on = false; return 0; };
       L_.twai_transmit = (m) => { if (!tw.on) return -1; return canSend(board, { id: m.identifier, len: m.data_length_code, data: (m.data || []).slice(0, 8) }) ? 0 : -1; };
       L_.twai_receive = async (m, ticks) => { const t0 = now(); const lim = ticks == null ? 0 : ticks; for (;;){ const f = canRecv(board); if (f){ m.identifier = f.id; m.data_length_code = f.len; for (let i = 0; i < 8; i++) m.data[i] = f.data[i] || 0; return 0; } if (!alive() || now() - t0 >= lim) return 0x107; await sleepMs(1); } };
@@ -38266,6 +38298,30 @@ window.__principle = { open, attach, kinds: K, kindOf, MAP };
   const hex = (v) => (v & 0xFF).toString(16).toUpperCase().padStart(2, '0');
   const show = (bytes, max) => { const s = bytes.slice(0, max || 12).map(b => (b >= 32 && b < 127) ? String.fromCharCode(b) : (b === 10 ? '↵' : (b === 13 ? '' : '·'))).join(''); return s + (bytes.length > (max || 12) ? '…' : ''); };
 
+  /* ---------------- 디코드 주석(필드 · 비트) — 오실로스코프 디코드 줄에 그림 ----------------
+     seg = [level, ms, 필드, 스터프비트?, 반복 수, 표시 비트(undefined = level, null = 표시 안 함)] */
+  function segsAnn(t, segs, k){
+    const out = []; let cur = null;
+    for (const sg of segs){
+      const f = sg[2], d = sg[1];
+      if (f == null){ cur = null; t += d; continue; }
+      if (!cur || cur.f !== f){ cur = { t0: t, t1: t, f, bits: [], k }; out.push(cur); }
+      cur.t1 = t + d;
+      const n = sg[4] || 1, bv = sg[5] === undefined ? sg[0] : sg[5];
+      if (bv != null) for (let i = 0; i < n; i++) cur.bits.push(sg[3] ? (bv ? 3 : 2) : bv);
+      t += d;
+    }
+    return out;
+  }
+  function annAdd(lanes, list, k){
+    lanes.forEach(l => { if (!l || !l.arr) return; const a = l.arr; const kk = l.ak || k; const A = a.ann || (a.ann = []);
+      list.forEach(e => A.push(kk === e.k ? e : Object.assign({}, e, { k: kk })));
+      (a.annK || (a.annK = new Set())).add(kk);
+      if (l.v1 != null && l.v0 != null) a.sig = { thr: (l.v1 + l.v0) / 2, inv: l.v1 < l.v0 };
+      if (A.length > 6000) A.splice(0, A.length - 4500); });
+  }
+  window.__annAdd = annAdd;
+
   /* ---------------- 통신 애니메이션 (부품 말풍선 + 전선 흐름) ---------------- */
   const COL = { i2c: '#ffb454', spi: '#c792ea', can: '#57e08c', canfd: '#b494f5', uart: '#4fc3f7', rs485: '#26c6da', modbus: '#ff7043', onewire: '#fdd835', dht: '#9ccc65' };
   const NAME = { i2c: 'I2C', spi: 'SPI', can: 'CAN', canfd: 'CAN FD', uart: 'UART(SCI)', rs485: 'RS-485', modbus: 'Modbus RTU', onewire: '1-Wire', dht: 'DHT' };
@@ -38341,10 +38397,12 @@ window.__principle = { open, attach, kinds: K, kindOf, MAP };
   window.__commAnim = anim;
 
   /* ---------------- UART(SCI) 8N1 ---------------- */
-  function uartSegs(bytes, baud){ const bt = 1000 / (baud || 9600), segs = []; for (const b of bytes){ segs.push([0, bt]); for (let k = 0; k < 8; k++) segs.push([(b >> k) & 1, bt]); segs.push([1, bt]); } return segs; }
+  const chr = (b) => (b >= 32 && b < 127) ? ` '${String.fromCharCode(b)}'` : (b === 10 ? ' \\n' : (b === 13 ? ' \\r' : ''));
+  function uartSegs(bytes, baud, names){ const bt = 1000 / (baud || 9600), segs = []; let bi = 0; for (const b of bytes){ const nm = names && names[bi++]; const f = nm ? `${nm} 0x${hex(b)}` : `DATA 0x${hex(b)}${chr(b)} · LSB first`; segs.push([0, bt, 'START']); for (let k = 0; k < 8; k++) segs.push([(b >> k) & 1, bt, f]); segs.push([1, bt, 'STOP']); } return segs; }
   // 보드 TX 핀에서 시작해, 같은 선에 물린 트랜시버를 거쳐 실제로 신호가 지나가는 모든 선을 모읍니다.
   function uartLanes(board, txEl){
     const h = HI(board), lanes = [lane(txEl, h, 0)], pins = [txEl], txs = [txEl];
+    if (lanes[0]) lanes[0].ak = '232';
     let kind = 'uart';
     try {
       netOf(txEl).forEach(el => {
@@ -38353,7 +38411,7 @@ window.__principle = { open, attach, kinds: K, kindOf, MAP };
         if (m485 && /_DI$/.test(pid)){
           kind = 'rs485'; txs.push(el);
           const a = compPin(m485, 'A'), b = compPin(m485, 'B');
-          lanes.push(lane(a, 0.8, 0.2), lane(b, 0.2, 0.8)); pins.push(a, b);
+          { const la = lane(a, 0.8, 0.2), lb = lane(b, 0.2, 0.8); if (la) la.ak = '485'; if (lb) lb.ak = '485'; lanes.push(la, lb); } pins.push(a, b);
           const peers = (typeof rs485ModulePeers === 'function') ? rs485ModulePeers(m485) : [];
           peers.forEach(pm => { const ro = compPin(pm, 'RO'); if (ro){ lanes.push(lane(ro, 1, 0)); pins.push(ro); } });
           const ro0 = compPin(m485, 'RO'); if (ro0) pins.push(ro0);
@@ -38373,7 +38431,7 @@ window.__principle = { open, attach, kinds: K, kindOf, MAP };
     const el = boardPin(board, txPin); if (!el) return;
     const { lanes, pins, kind, txs } = uartLanes(board, el);
     const t0 = startT(board, lanes, 0);
-    if (!backlog(t0)) play(lanes, t0, uartSegs(bytes, baud || baudOf(board, txPin)));
+    if (!backlog(t0)){ const sg = uartSegs(bytes, baud || baudOf(board, txPin), label && label.names); play(lanes, t0, sg); annAdd(lanes, segsAnn(t0, sg, '232'), '232'); }
     anim(label && label.kind || kind, txs, pins, (label && label.text) || `${baud || baudOf(board, txPin)}bps "${show(bytes)}"`);
   }
   window.__waveUart = uartOut;
@@ -38422,10 +38480,18 @@ window.__principle = { open, attach, kinds: K, kindOf, MAP };
       depth++; try { return o.apply(this, arguments); } finally { depth--; }
     };
   }
-  function modbusFrame(board, bytes, label){
+  // Modbus RTU 바이트마다 필드 이름(디코드 줄에 표시)
+  function mbNames(bytes, reply){
+    const fc = bytes[1], n = bytes.length, o = [L('국번', 'ID'), 'FC' + String(fc).padStart(2, '0')];
+    if (reply && fc === 0x03){ o.push(L('바이트수', 'bytes')); for (let i = 3; i < n; i++) o.push(L('값', 'val') + (i % 2 ? 'H' : 'L')); }
+    else { o.push(L('주소', 'addr') + 'H', L('주소', 'addr') + 'L'); if (fc === 0x06 || n === 6 && fc === 0x10 && reply) o.push(fc === 0x06 ? L('값', 'val') + 'H' : L('개수', 'qty') + 'H', fc === 0x06 ? L('값', 'val') + 'L' : L('개수', 'qty') + 'L');
+      else { o.push(L('개수', 'qty') + 'H', L('개수', 'qty') + 'L'); if (fc === 0x10 && n > 6){ o.push(L('바이트수', 'bytes')); for (let i = 7; i < n; i++) o.push(L('값', 'val') + (i % 2 ? 'H' : 'L')); } } }
+    return o.concat(['CRC L', 'CRC H']);
+  }
+  function modbusFrame(board, bytes, label, reply){
     const tx = rs485TxPin(board) || hwTx(board);
     const fr = bytes.concat(crc16(bytes));
-    uartOut(board, tx, fr, (mcuVM[board] || {})._baud485 || 9600, { kind: 'modbus', text: label + ` [${fr.map(hex).join(' ')}]` });
+    uartOut(board, tx, fr, (mcuVM[board] || {})._baud485 || 9600, { kind: 'modbus', text: label + ` [${fr.map(hex).join(' ')}]`, names: mbNames(bytes, reply) });
   }
   const regs = (vals) => { const o = []; (vals || []).forEach(v => { v = Math.round(v) & 0xFFFF; o.push(v >> 8, v & 0xFF); }); return o; };
   if (typeof __modbusReadRegs === 'function'){
@@ -38435,7 +38501,7 @@ window.__principle = { open, attach, kinds: K, kindOf, MAP };
       try {
         modbusFrame(from, [id & 0xFF, 0x03, (addr >> 8) & 0xFF, addr & 0xFF, (qty >> 8) & 0xFF, qty & 0xFF], `ID${id} FC03 ${L('읽기', 'read')} @${addr}×${qty}`);
         const slave = (typeof __modbusFindSlave === 'function') ? __modbusFindSlave(from, id) : null;
-        if (r && slave){ const body = regs(r); setTimeout(() => { try { modbusFrame(slave, [id & 0xFF, 0x03, body.length].concat(body), `ID${id} ${L('응답', 'reply')} ${r.slice(0, 4).join(',')}`); } catch (e) {} }, 8); }
+        if (r && slave){ const body = regs(r); setTimeout(() => { try { modbusFrame(slave, [id & 0xFF, 0x03, body.length].concat(body), `ID${id} ${L('응답', 'reply')} ${r.slice(0, 4).join(',')}`, true); } catch (e) {} }, 8); }
       } catch (e) {}
       return r;
     };
@@ -38450,7 +38516,7 @@ window.__principle = { open, attach, kinds: K, kindOf, MAP };
                             : [id & 0xFF, 0x10, (addr >> 8) & 0xFF, addr & 0xFF, 0, n & 0xFF, n * 2].concat(regs(values));
         modbusFrame(from, req, `ID${id} FC${n === 1 ? '06' : '16'} ${L('쓰기', 'write')} @${addr}=${(values || []).slice(0, 4).join(',')}`);
         const slave = (typeof __modbusFindSlave === 'function') ? __modbusFindSlave(from, id) : null;
-        if (r && slave){ const ack = n === 1 ? req.slice() : req.slice(0, 6); setTimeout(() => { try { modbusFrame(slave, ack, `ID${id} ${L('응답', 'reply')} OK`); } catch (e) {} }, 8); }
+        if (r && slave){ const ack = n === 1 ? req.slice() : req.slice(0, 6); setTimeout(() => { try { modbusFrame(slave, ack, `ID${id} ${L('응답', 'reply')} OK`, true); } catch (e) {} }, 8); }
       } catch (e) {}
       return r;
     };
@@ -38461,6 +38527,7 @@ window.__principle = { open, attach, kinds: K, kindOf, MAP };
   const bitsOf = (v, n) => { const o = []; for (let k = n - 1; k >= 0; k--) o.push(Math.floor(v / 2 ** k) % 2); return o; };
   const FD_LEN = [0, 1, 2, 3, 4, 5, 6, 7, 8, 12, 16, 20, 24, 32, 48, 64];
   // 결과: [[level, ms], ...]  (level 1 = recessive, 0 = dominant)
+  // 결과: [[level, ms, 필드, 스터프?], ...]  (level 1 = recessive, 0 = dominant) — 필드는 디코드 줄에 씀
   function canSegs(id, data, opt){
     opt = opt || {};
     const nb = 1 / ((opt.kbps || 500) * 1000) * 1000, db = opt.fd ? 1 / ((opt.dkbps || 2000) * 1000) * 1000 : nb;
@@ -38469,32 +38536,35 @@ window.__principle = { open, attach, kinds: K, kindOf, MAP };
     let dlc;
     if (opt.fd){ dlc = FD_LEN.findIndex(n => n >= d.length); if (dlc < 0) dlc = 15; while (d.length < FD_LEN[dlc]) d.push(0); }
     else { d = d.slice(0, 8); dlc = d.length; }
-    const head = [0];
-    if (ext){ head.push(...bitsOf(id >>> 18 & 0x7FF, 11), 1, 1, ...bitsOf(id & 0x3FFFF, 18)); }
-    else head.push(...bitsOf(id & 0x7FF, 11));
+    const body = []; const add = (bits, f) => bits.forEach(b => body.push([b, f]));
+    add([0], 'SOF');
+    if (ext){ add(bitsOf(id >>> 18 & 0x7FF, 11), 'ID ' + hex(id >>> 21) + '…'); add([1], 'SRR'); add([1], 'IDE'); add(bitsOf(id & 0x3FFFF, 18), 'EXT ID'); }
+    else add(bitsOf(id & 0x7FF, 11), 'ID 0x' + (id & 0x7FF).toString(16).toUpperCase().padStart(3, '0'));
     let fastFrom = -1;
-    if (opt.fd){ head.push(0, ext ? 0 : 0); if (!ext) {} head.push(1, 0, 1); fastFrom = head.length; head.push(0); }   // RRS · IDE · FDF · res · BRS | ESI
-    else head.push(0, ...(ext ? [0, 0] : [0, 0]));                                                                       // RTR · (r1) · r0 / IDE · r0
-    const body = head.concat(bitsOf(dlc, 4)); d.forEach(b => body.push(...bitsOf(b, 8)));
+    if (opt.fd){ add([0], 'RRS'); if (!ext) add([0], 'IDE'); add([1], 'FDF'); add([0], 'res'); add([1], 'BRS'); fastFrom = body.length; add([0], 'ESI'); }
+    else { add([0], 'RTR'); add([0], ext ? 'r1' : 'IDE'); add([0], 'r0'); }
+    add(bitsOf(dlc, 4), 'DLC ' + dlc);
+    d.forEach((b, i) => add(bitsOf(b, 8), 'D' + i + ' 0x' + hex(b)));
     const out = []; let run = 0, last = -1, stuffCount = 0;
-    body.forEach((b, i) => {
+    body.forEach(([b, f], i) => {
       const fast = fastFrom >= 0 && i >= fastFrom;
-      out.push([b, fast ? db : nb]);
+      out.push([b, fast ? db : nb, f]);
       if (b === last) run++; else { run = 1; last = b; }
-      if (run === 5){ const sb = 1 - b; out.push([sb, fast ? db : nb]); last = sb; run = 1; stuffCount++; }
+      if (run === 5){ const sb = 1 - b; out.push([sb, fast ? db : nb, f, 1]); last = sb; run = 1; stuffCount++; }
     });
+    const bodyBits = body.map(x => x[0]);
     let crcBits;
     if (opt.fd){
-      const w = d.length > 16 ? 21 : 17, c = crc(body, w === 21 ? 0x102899 : 0x1685B, w);
+      const w = d.length > 16 ? 21 : 17, c = crc(bodyBits, w === 21 ? 0x102899 : 0x1685B, w);
       const g = [0, 1, 3, 2, 6, 7, 5, 4][stuffCount % 8], sc = bitsOf(g, 3); sc.push(sc.reduce((a, b) => a ^ b, 0));
-      const fld = sc.concat(bitsOf(c, w)); crcBits = [];
+      const fld = sc.map(b => [b, 'SBC']).concat(bitsOf(c, w).map(b => [b, 'CRC' + w + ' 0x' + c.toString(16).toUpperCase()])); crcBits = [];
       let prev = out[out.length - 1][0];
-      fld.forEach((b, i) => { if (i % 4 === 0){ crcBits.push([1 - prev, db]); } crcBits.push([b, db]); prev = b; });
+      fld.forEach(([b, f], i) => { if (i % 4 === 0){ crcBits.push([1 - prev, db, f, 1]); } crcBits.push([b, db, f]); prev = b; });
     } else {
-      const c = crc(body, 0x4599, 15); crcBits = [];
-      bitsOf(c, 15).forEach(b => { crcBits.push([b, nb]); if (b === last) run++; else { run = 1; last = b; } if (run === 5){ crcBits.push([1 - b, nb]); last = 1 - b; run = 1; } });
+      const c = crc(bodyBits, 0x4599, 15), f = 'CRC15 0x' + c.toString(16).toUpperCase(); crcBits = [];
+      bitsOf(c, 15).forEach(b => { crcBits.push([b, nb, f]); if (b === last) run++; else { run = 1; last = b; } if (run === 5){ crcBits.push([1 - b, nb, f, 1]); last = 1 - b; run = 1; } });
     }
-    const tail = [[1, opt.fd ? db : nb], [opt.ack ? 0 : 1, nb], [1, nb], [1, nb * 7], [1, nb * 3]];
+    const tail = [[1, opt.fd ? db : nb, 'CRC del'], [opt.ack ? 0 : 1, nb, opt.ack ? 'ACK' : 'NO ACK'], [1, nb, 'ACK del'], [1, nb * 7, 'EOF', 0, 7], [1, nb * 3, 'IFS', 0, 3]];
     return out.concat(crcBits, tail);
   }
   function canLanes(xcvrs, ttlEls){
@@ -38523,7 +38593,7 @@ window.__principle = { open, attach, kinds: K, kindOf, MAP };
         const lanes = canLanes(all, []);
         csPulse(board, me, 6 + ((packet.data || []).length));
         const t0 = startT(board, lanes, 0.004) + 0.012;
-        if (!backlog(t0)) play(lanes, t0, canSegs(Number(packet.id) || 0, packet.data || [], { fd, ack: !!r }));
+        if (!backlog(t0)){ const mm = mcuVM[board] || {}; const sg = canSegs(Number(packet.id) || 0, packet.data || [], { fd, ack: !!r, kbps: fd ? (mm._canfdKbps || 500) : (mm._canKbps || 500), dkbps: mm._canfdDkbps || 2000 }); play(lanes, t0, sg); annAdd(lanes, segsAnn(t0, sg, 'can'), 'can'); }
         const kind = fd ? 'canfd' : 'can';
         let csB = null; try { const be = boardEl(board); for (const el of netOf(compPin(me, 'CS'))) if (be && be.contains(el)){ csB = el; break; } } catch (e) {}
         anim(kind, [csB, compPin(me, 'CS')], all.map(m => compPin(m, 'H')).concat(all.map(m => compPin(m, 'CS'))), `ID 0x${(Number(packet.id) || 0).toString(16).toUpperCase()} [${(packet.data || []).slice(0, 8).map(hex).join(' ')}${(packet.data || []).length > 8 ? ' …' : ''}]`);
@@ -38542,7 +38612,7 @@ window.__principle = { open, attach, kinds: K, kindOf, MAP };
       const ttl = [[ctxBoard, HI(board)]]; xs.forEach(x => ttl.push([compPin(x, 'CRX'), 0.66]));
       const lanes = canLanes(xs, ttl);
       const t0 = startT(board, lanes, 0.004);
-      if (!backlog(t0)) play(lanes, t0, canSegs(Number(f.id) || 0, (f.data || []).slice(0, f.len != null ? f.len : 8), { ack: xs.length > 1 }));
+      if (!backlog(t0)){ const sg = canSegs(Number(f.id) || 0, (f.data || []).slice(0, f.len != null ? f.len : 8), { ack: xs.length > 1, kbps: (mcuVM[board] || {})._twaiKbps || 500 }); play(lanes, t0, sg); annAdd(lanes, segsAnn(t0, sg, 'can'), 'can'); }
       anim('can', [ctxBoard, ctx], [ctx, h].concat(xs.map(x => compPin(x, 'CRX'))), `TWAI ID 0x${(Number(f.id) || 0).toString(16).toUpperCase()} [${(f.data || []).slice(0, f.len != null ? f.len : 8).map(hex).join(' ')}]`);
     } catch (e) {}
   };
@@ -38583,14 +38653,17 @@ window.__principle = { open, attach, kinds: K, kindOf, MAP };
     const all = [lk, lo, li, lc].filter(Boolean); if (!lk) return;
     let t = startT(board, all, 0.002); if (backlog(t)) return;
     const Q = 0.000125;   // 4 MHz → 비트 0.25 µs
+    const csT0 = t, aO = [], aI = [];
     if (lc){ put(lc, t, 0); t += 0.001; }
     mosi.forEach((b, i) => {
-      const r = miso ? (miso[i] != null ? miso[i] : 0xFF) : 0xFF;
+      const r = miso ? (miso[i] != null ? miso[i] : 0xFF) : 0xFF, tb = t;
       for (let k = 7; k >= 0; k--){ if (lo) put(lo, t, (b >> k) & 1); if (li) put(li, t, (r >> k) & 1); t += Q; put(lk, t, 1); t += Q; put(lk, t, 0); }
+      aO.push({ t0: tb, t1: t, f: 'MOSI 0x' + hex(b), bits: bitsOf(b, 8), k: 'spi' }); aI.push({ t0: tb, t1: t, f: 'MISO 0x' + hex(r), bits: bitsOf(r, 8), k: 'spi' });
       t += 0.0004;
     });
     if (lo) put(lo, t, 1); if (li) put(li, t, 1);
-    if (lc){ t += 0.001; put(lc, t, 1); }
+    if (lc){ t += 0.001; put(lc, t, 1); annAdd([lc], [{ t0: csT0, t1: t, f: 'CS ' + L('선택', 'active') + ' · ' + mosi.length + ' B', bits: [], k: 'spi' }], 'spi'); }
+    annAdd([lk, lo].filter(Boolean), aO, 'spi'); if (li) annAdd([li], aI, 'spi');
     all.forEach(l => { if (l.arr.length > 30000) l.arr.splice(0, l.arr.length - 24000); });
     anim('spi', els.sck, [els.sck, els.mosi, els.miso, els.cs], label || `[${mosi.slice(0, 6).map(hex).join(' ')}${mosi.length > 6 ? ' …' : ''}]`);
   }
@@ -38600,10 +38673,10 @@ window.__principle = { open, attach, kinds: K, kindOf, MAP };
   function owOut(board, pin, writeBytes, readBytes, label){
     const el = boardPin(board, pinName(board, pin)); if (!el) return;
     const l = lane(el, HI(board), 0, 1); let t = startT(board, [l], 0.05); if (backlog(t)) return;
-    const segs = [[0, 0.48], [1, 0.07], [0, 0.12], [1, 0.29]];                            // 리셋 480 µs · 존재 펄스
-    (writeBytes || []).forEach(b => { for (let k = 0; k < 8; k++){ const bit = (b >> k) & 1; segs.push(bit ? [0, 0.006] : [0, 0.06], bit ? [1, 0.064] : [1, 0.01]); } });
-    (readBytes || []).forEach(b => { for (let k = 0; k < 8; k++){ const bit = (b >> k) & 1; segs.push(bit ? [0, 0.006] : [0, 0.03], bit ? [1, 0.064] : [1, 0.04]); } });
-    play([l], t, segs);
+    const segs = [[0, 0.48, 'RESET', 0, 1, null], [1, 0.07, 'RESET', 0, 1, null], [0, 0.12, 'PRESENCE', 0, 1, null], [1, 0.29, 'PRESENCE', 0, 1, null]];   // 리셋 480 µs · 존재 펄스
+    (writeBytes || []).forEach(b => { const f = 'W 0x' + hex(b) + ' · LSB first'; for (let k = 0; k < 8; k++){ const bit = (b >> k) & 1; segs.push(bit ? [0, 0.006, f, 0, 1, bit] : [0, 0.06, f, 0, 1, bit], bit ? [1, 0.064, f, 0, 1, null] : [1, 0.01, f, 0, 1, null]); } });
+    (readBytes || []).forEach(b => { const f = 'R 0x' + hex(b); for (let k = 0; k < 8; k++){ const bit = (b >> k) & 1; segs.push(bit ? [0, 0.006, f, 0, 1, bit] : [0, 0.03, f, 0, 1, bit], bit ? [1, 0.064, f, 0, 1, null] : [1, 0.04, f, 0, 1, null]); } });
+    play([l], t, segs); annAdd([l], segsAnn(t, segs, '1w'), '1w');
     anim('onewire', el, [el], label);
   }
   const lastDht = {};
@@ -38615,10 +38688,11 @@ window.__principle = { open, attach, kinds: K, kindOf, MAP };
       const l = lane(el, HI(board), 0, 1); const t = startT(board, [l], 0.05); if (backlog(t)) return;
       const h = Math.max(0, Math.round(hum || 0)), c = Math.round(Math.abs(temp || 0)), cd = Math.round((Math.abs(temp || 0) % 1) * 10);
       const bytes = [h & 0xFF, 0, c & 0xFF, cd & 0xFF]; bytes.push(bytes.reduce((a, b) => a + b, 0) & 0xFF);
-      const segs = [[0, 18], [1, 0.03], [0, 0.08], [1, 0.08]];                              // 시작 신호 18 ms · 응답 80/80 µs
-      bytes.forEach(b => { for (let k = 7; k >= 0; k--){ segs.push([0, 0.05], [1, ((b >> k) & 1) ? 0.07 : 0.026]); } });
+      const segs = [[0, 18, 'START 18ms', 0, 1, null], [1, 0.03, 'START 18ms', 0, 1, null], [0, 0.08, 'RESPONSE', 0, 1, null], [1, 0.08, 'RESPONSE', 0, 1, null]];   // 시작 신호 18 ms · 응답 80/80 µs
+      const nm = [L('습도', 'RH') + ' ', L('습도.', 'RH.') + ' ', L('온도', 'T') + ' ', L('온도.', 'T.') + ' ', L('체크섬', 'SUM') + ' '];
+      bytes.forEach((b, i) => { const f = nm[i] + b + ' (0x' + hex(b) + ')'; for (let k = 7; k >= 0; k--){ const bit = (b >> k) & 1; segs.push([0, 0.05, f, 0, 1, null], [1, bit ? 0.07 : 0.026, f, 0, 1, bit]); } });
       segs.push([0, 0.05], [1, 0.01]);
-      play([l], t, segs);
+      play([l], t, segs); annAdd([l], segsAnn(t, segs, '1w'), '1w');
       anim('dht', el, [el], `${L('습도', 'RH')} ${h}% · ${temp != null ? temp : '?'}°C [${bytes.map(hex).join(' ')}]`);
     } catch (e) {}
   };
@@ -38658,6 +38732,171 @@ window.__principle = { open, attach, kinds: K, kindOf, MAP };
       A('DallasTemperature', 'requestTemperatures', function(){ owOut(board, this.ow ? this.ow.pin : 2, [0xCC, 0x44], [], L('온도 변환 명령', 'convert T') + ' [CC 44]'); });
       A('DallasTemperature', 'getTempCByIndex', function(r){ const raw = Math.round((r || 0) * 16) & 0xFFFF; owOut(board, this.ow ? this.ow.pin : 2, [0xCC, 0xBE], [raw & 0xFF, raw >> 8, 0x4B, 0x46, 0x7F, 0xFF, 0x0C, 0x10, 0x1C], `${L('읽기', 'read')} ${r}°C`); });
     } catch (e) { console.warn('comm wave aug', e); }
+  };
+
+  /* ---------------- 오실로스코프 디코드 줄 (raw 비트 + 필드 구분) ----------------
+     디코드 버튼(CAN · 232 · I2C · 485 · SPI · 1-Wire/DHT)을 켜면, 그 규약 신호가 실린 채널마다
+     파형 아래에 같은 시간축으로 필드 상자(START · DATA · STOP, SOF · ID · DLC · CRC · ACK …)와
+     그 안의 실제 비트 값을 그립니다. 스터프 비트는 주황색으로 표시합니다. */
+  const DEC_ROW = 38;
+  const DCOL = (f) => /(오류|ERR|✗)/.test(f) ? '#dc2626' : /^(FD 프레임|ℹ)/.test(f) ? '#9a3412' : /^(START|SOF|S$|P$|RESET|PRESENCE|RESPONSE|START 18ms|CS)/.test(f) ? '#475569' : /^(STOP|EOF|IFS|CRC del|ACK del)/.test(f) ? '#334155' : /^(NACK|NO ACK)/.test(f) ? '#b91c1c' : /^ACK/.test(f) ? '#15803d'
+    : /^(ADDR|ID|EXT ID|SRR|W 0x|R 0x)/.test(f) ? '#a16207' : /^(CRC|SBC)/.test(f) ? '#0e7490' : /^(DLC|RTR|IDE|r0|r1|RRS|FDF|res|BRS|ESI)/.test(f) ? '#6d28d9' : /^MISO/.test(f) ? '#15803d' : '#1d4ed8';
+  const CHC = ['#ffd23f', '#5ad0e6', '#ff5ac8', '#7cfc8a'];
+  function ensureDecodeButtons(sc, id){
+    const row = sc.querySelector('.scope-decode-row'); if (!row || row.querySelector('[data-proto="spi"]')) return;
+    [['spi', 'SPI'], ['1w', '1-Wire/DHT']].forEach(([p, nm]) => { const b = document.createElement('button'); b.className = 'scope-decode-btn'; b.dataset.proto = p; b.textContent = nm; b.onclick = () => toggleScopeDecode(id, p); row.appendChild(b); });
+  }
+  /* ---- 실제 해석기: 디코드 속도를 직접 넣으면 기록된 주석 대신 파형 자체를 그 속도로 읽음 ---- */
+  function parseRate(str, unitK){
+    const m = String(str || '').trim().replace(/,/g, '').match(/^([\d.]+)\s*([kKmM]?)/); if (!m) return 0;
+    let v = parseFloat(m[1]); if (!(v > 0)) return 0;
+    const u = m[2].toLowerCase();
+    if (unitK){ if (u === 'm') v *= 1000; return v; }          // kbps
+    if (u === 'k') v *= 1000; else if (u === 'm') v *= 1e6; return v;   // bps
+  }
+  function idxAt(a, t){ let lo = 0, hi = a.length; while (lo < hi){ const m = (lo + hi) >> 1; if (a[m].t < t) lo = m + 1; else hi = m; } return lo; }
+  function lvlAt(a, sig, t){ let k = idxAt(a, t + 1e-9) - 1; if (k < 0) k = 0; return ((a[k].v >= sig.thr) !== !!sig.inv) ? 1 : 0; }
+  const logic = (sig, v) => ((v >= sig.thr) !== !!sig.inv) ? 1 : 0;
+  function realUart(a, sig, baud, t0, t1){
+    const bt = 1000 / baud, out = []; let busy = -Infinity;
+    for (let i = Math.max(1, idxAt(a, t0 - 12 * bt)); i < a.length && a[i].t <= t1; i++){
+      const e = a[i]; if (e.t < busy || logic(sig, a[i - 1].v) !== 1 || logic(sig, e.v) !== 0) continue;
+      const st = e.t, smp = (k) => lvlAt(a, sig, st + (k + .5) * bt);
+      if (smp(0) !== 0){ continue; }
+      let b = 0; const bits = []; for (let k = 1; k <= 8; k++){ const v = smp(k); bits.push(v); b |= v << (k - 1); }
+      const stop = smp(9);
+      out.push({ t0: st, t1: st + bt, f: 'START', bits: [0] }, { t0: st + bt, t1: st + 9 * bt, f: `DATA 0x${hex(b)}${chr(b)} · LSB first`, bits }, { t0: st + 9 * bt, t1: st + 10 * bt, f: stop ? 'STOP' : 'STOP ✗ ' + L('프레이밍 오류', 'framing error'), bits: [stop] });
+      busy = st + (stop ? 9.5 : 10) * bt;
+    }
+    return out;
+  }
+  function realCan(a, sig, kbps, t0, t1){
+    const bt = 1 / kbps, out = []; let busy = -Infinity;
+    for (let i = Math.max(1, idxAt(a, t0 - 140 * bt)); i < a.length && a[i].t <= t1; i++){
+      const e = a[i]; if (e.t < busy || logic(sig, a[i - 1].v) !== 1 || logic(sig, e.v) !== 0) continue;
+      if (lvlAt(a, sig, e.t - 3 * bt) !== 1){ continue; }   // 버스가 쉬던 중이어야 SOF
+      let pos = e.t, run = 0, last = -1, err = null; const crcB = []; let collect = true;
+      const rd = () => { const b = lvlAt(a, sig, pos + bt * .5); pos += bt; return b; };
+      const getBit = (stuff, fe) => {
+        if (stuff && run === 5){ const sb = rd(); if (sb === last){ err = { t: pos - bt, f: 'ERR ' + L('스터프 오류(같은 비트 6개)', 'stuff error') }; return null; } fe.bits.push(sb ? 3 : 2); fe.t1 = pos; last = sb; run = 1; }
+        const b = rd(); fe.bits.push(b); fe.t1 = pos; if (collect) crcB.push(b);
+        if (stuff){ if (b === last) run++; else { run = 1; last = b; } }
+        return b;
+      };
+      const fld = (name, n, stuff = true) => { const fe = { t0: pos, t1: pos, f: name, bits: [] }; let v = 0; for (let k = 0; k < n; k++){ const b = getBit(stuff, fe); if (b == null){ if (fe.bits.length) out.push(fe); return null; } v = v * 2 + b; } out.push(fe); fe.v = v; return fe; };
+      const go = () => {
+        if (!fld('SOF', 1)) return; const id = fld('ID', 11); if (!id) return; id.f = 'ID 0x' + id.v.toString(16).toUpperCase().padStart(3, '0');
+        const r1 = fld('RTR', 1); if (!r1) return; const ide = fld('IDE', 1); if (!ide) return; let rtr = r1.v;
+        if (ide.v){ r1.f = 'SRR'; const x = fld('EXT ID', 18); if (!x) return; x.f = 'EXT ID 0x' + x.v.toString(16).toUpperCase(); const r = fld('RTR', 1); if (!r) return; rtr = r.v; if (!fld('r1', 1)) return; }
+        const r0 = fld('r0', 1); if (!r0) return;
+        if (r0.v && !ide.v){ r0.f = 'FDF=1'; out.push({ t0: pos, t1: pos + 20 * bt, f: 'ℹ ' + L('r0=1 → CAN FD 프레임이거나 속도 불일치', 'r0=1 → CAN FD frame or wrong speed'), bits: [] }); pos += 150 * bt; return; }
+        const dl = fld('DLC', 4); if (!dl) return; dl.f = 'DLC ' + dl.v;
+        const n = rtr ? 0 : Math.min(8, dl.v); for (let k = 0; k < n; k++){ const d = fld('D' + k, 8); if (!d) return; d.f = 'D' + k + ' 0x' + hex(d.v); }
+        collect = false; const want = crc(crcB, 0x4599, 15);
+        const c = fld('CRC15', 15); if (!c) return; c.f = 'CRC15 0x' + c.v.toString(16).toUpperCase() + (c.v === want ? ' ✓' : ' ✗ ' + L('CRC 오류', 'CRC error'));
+        const cd = fld('CRC del', 1, false); if (cd && !cd.v) cd.f = 'CRC del ✗ ' + L('형식 오류', 'form error');
+        const ak = fld('ACK', 1, false); if (ak) ak.f = ak.v ? 'NO ACK' : 'ACK';
+        fld('ACK del', 1, false); fld('EOF', 7, false);
+      };
+      go();
+      if (err) out.push({ t0: err.t, t1: err.t + 6 * bt, f: err.f, bits: [] });
+      busy = pos + 3 * bt;
+    }
+    return out;
+  }
+  window.__scopeSetTimeDiv = function(id, v){ const s = document.getElementById(id + '_timediv'); if (!s) return; s.value = v; try { s.dispatchEvent(new Event('change')); } catch (e) {} if (typeof drawScope === 'function') drawScope(id); };
+  (function(){ if (document.getElementById('scopeDecSpeedCss')) return; const st = document.createElement('style'); st.id = 'scopeDecSpeedCss';
+    st.textContent = `.scope-dec-speed{display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; margin-top:6px; font-size:.72rem; color:var(--text-dim,#9aa4b2);}
+      .scope-dec-speed .sds-lb{font-weight:700; color:var(--text,#e6edf3);}
+      .scope-dec-speed input{width:74px; padding:2px 5px; border-radius:5px; border:1px solid #3a4250; background:#0d1117; color:#e6edf3; font:600 .74rem ui-monospace,monospace;}
+      .scope-dec-speed input:not(:placeholder-shown){border-color:#f59e0b; box-shadow:0 0 0 1px #f59e0b55;}
+      .scope-ref{margin-top:6px; font-size:.7rem; color:var(--text-dim,#9aa4b2);} .scope-ref summary{cursor:pointer; font-weight:700; color:var(--text,#e6edf3);}
+      .scope-ref table{border-collapse:collapse; width:100%; margin-top:5px;} .scope-ref th,.scope-ref td{border-bottom:1px solid #2b323d; padding:3px 6px; text-align:left; white-space:nowrap;}
+      .scope-ref th{color:#cbd5e1; font-weight:700;} .scope-ref td button{font:700 .7rem ui-monospace,monospace; padding:1px 6px; border-radius:5px; border:1px solid #22c55e; background:#052e16; color:#86efac; cursor:pointer;}
+      .scope-ref td button:hover{background:#166534; color:#fff;} .scope-ref-note{margin-top:5px; line-height:1.5; white-space:normal;}`;
+    document.head.appendChild(st); })();
+
+  window.__drawDecode = function(id, held, full, zLo, zHi, windowMs){
+    const sc = document.getElementById(id); if (!sc) return;
+    ensureDecodeButtons(sc, id);
+    const set = (typeof scopeDecodeState !== 'undefined' && scopeDecodeState[id]) || null;
+    const rows = [];
+    if (set && set.size){
+      for (let n = 1; n <= 4; n++){
+        if (typeof isScopeChannelOn === 'function' && !isScopeChannelOn(id, n)) continue;
+        const pEl = sc.querySelector(`[data-pin$="_CH${n}"]`); if (!pEl) continue;
+        const arr = (typeof __probeEdgesFor === 'function') ? __probeEdgesFor(pEl) : null;
+        if (!arr || !arr.ann || !arr.ann.length || !arr.annK || ![...set].some(k => arr.annK.has(k))) continue;
+        rows.push({ n, ann: arr.ann, arr });
+      }
+    }
+    let cv = document.getElementById(id + '_deccanvas');
+    const main = document.getElementById(id + '_canvas');
+    if (!cv){
+      if (!rows.length) return;
+      const scr = document.getElementById(id + '_screen'); if (!scr || !main) return;
+      cv = document.createElement('canvas'); cv.id = id + '_deccanvas'; cv.width = main.width; cv.height = 0;
+      cv.style.cssText = 'display:block; width:100%; height:0; background:#04100b; border-top:1px solid #1d3b2a; border-radius:0 0 4px 4px;';
+      scr.appendChild(cv);
+    }
+    const H = rows.length ? rows.length * DEC_ROW + 4 : 0;
+    if (cv.height !== H){
+      cv.height = H; cv.style.height = H ? (H * (cv.clientWidth || main.clientWidth || cv.width) / cv.width) + 'px' : '0px'; cv.style.display = H ? 'block' : 'none';
+      // 스코프가 커지거나 줄면 아래 프로브 핀 위치가 바뀌므로 배선을 다시 그림(꽂힌 프로브 선이 그대로 따라오게)
+      try { requestAnimationFrame(() => { if (typeof updateAllWires === 'function') updateAllWires(); }); } catch (e) {}
+    }
+    if (!H) return;
+    const ctx = cv.getContext('2d'), W = cv.width;
+    ctx.clearRect(0, 0, W, H);
+    const now = held ? held.perfNow : performance.now();
+    const t0 = (now - full) + zLo * full, t1 = (now - full) + zHi * full, span = t1 - t0;
+    const X = (t) => (t - t0) / span * W;
+    const uIn = document.getElementById(id + '_baudUart'), cIn = document.getElementById(id + '_baudCan');
+    const uBaud = parseRate(uIn && uIn.value, false), cKbps = parseRate(cIn && cIn.value, true);
+    rows.forEach((r, ri) => {
+      const y = 2 + ri * DEC_ROW, by = y + 13, bh = 19;
+      ctx.fillStyle = CHC[r.n - 1]; ctx.fillRect(0, y + 1, 3, DEC_ROW - 4);
+      ctx.font = '600 9px ui-monospace,monospace'; ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = CHC[r.n - 1]; ctx.fillText('CH' + r.n, 6, y + 10);
+      let A = r.ann; const labs = []; let manual = '';
+      try {
+        const sig = r.arr.sig, kinds = r.arr.annK || new Set();
+        if (sig && uBaud > 0 && (kinds.has('232') || kinds.has('485')) && (set.has('232') || set.has('485'))){ A = realUart(r.arr, sig, uBaud, t0, t1).map(e => Object.assign(e, { k: set.has('232') ? '232' : '485' })); manual = `${L('수동', 'manual')} ${uBaud} bps`; }
+        else if (sig && cKbps > 0 && kinds.has('can') && set.has('can')){ A = realCan(r.arr, sig, cKbps, t0, t1).map(e => Object.assign(e, { k: 'can' })); manual = `${L('수동', 'manual')} ${cKbps} kbps`; }
+      } catch (e) {}
+      if (manual){ ctx.font = '600 9px ui-monospace,monospace'; ctx.fillStyle = '#f59e0b'; ctx.textAlign = 'right'; ctx.fillText(manual, W - 4, y + 10); ctx.textAlign = 'left'; }
+      let i = A.length - 1; while (i > 0 && A[i].t0 > t1) i--;
+      let lo = i; while (lo > 0 && A[lo - 1].t1 >= t0 - span) lo--;
+      for (let j = lo; j < A.length; j++){
+        const e = A[j]; if (!set.has(e.k) && !(e.k === 'can' && set.has('can'))) continue;
+        if (e.t1 < t0 || e.t0 > t1) continue;
+        const x0 = X(e.t0), x1 = X(e.t1), w = x1 - x0; if (w < 0.8) continue;
+        const a = Math.max(-20, x0), b = Math.min(W + 20, x1), hw = Math.min(4, w / 3);
+        ctx.beginPath(); ctx.moveTo(a, by + bh / 2); ctx.lineTo(a + hw, by); ctx.lineTo(b - hw, by); ctx.lineTo(b, by + bh / 2); ctx.lineTo(b - hw, by + bh); ctx.lineTo(a + hw, by + bh); ctx.closePath();
+        ctx.fillStyle = DCOL(e.f); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1; ctx.stroke();
+        // 비트 칸
+        const nb = e.bits.length, bw = nb ? w / nb : 0;
+        if (nb && bw >= 7){
+          ctx.font = (bw >= 11 ? '700 11px' : '700 9px') + ' ui-monospace,monospace'; ctx.textAlign = 'center';
+          for (let k = 0; k < nb; k++){
+            const cx = x0 + bw * (k + .5); if (cx < -10 || cx > W + 10) continue;
+            if (k){ ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.beginPath(); ctx.moveTo(x0 + bw * k, by + 3); ctx.lineTo(x0 + bw * k, by + bh - 3); ctx.stroke(); }
+            const v = e.bits[k]; ctx.fillStyle = v >= 2 ? '#fdba74' : '#f8fafc'; ctx.fillText(String(v & 1), cx, by + bh / 2 + 4);
+          }
+          ctx.textAlign = 'left';
+        } else if (w > 24){
+          ctx.font = '600 9px ui-monospace,monospace'; ctx.textAlign = 'center'; ctx.fillStyle = '#f8fafc';
+          const short = e.f.replace(/ · LSB first$/, '').replace(/^DATA /, ''); const tw = ctx.measureText(short).width;
+          if (tw < w - 6) ctx.fillText(short, (a + b) / 2, by + bh / 2 + 3);
+          ctx.textAlign = 'left';
+        }
+        // 필드 이름(상자 위) — 겹치면 중요한 필드(데이터 · 주소 · ID · CRC)를 먼저
+        const lx = Math.max(a + 2, 30); if (lx < W) labs.push({ x: lx, f: e.f, p: /(오류|ERR|✗|ℹ)/.test(e.f) ? -1 : /^(START|STOP|SOF|EOF|IFS|S$|P$|CRC del|ACK del|res|RRS|ESI|SRR|IDE|r0|r1|RTR|FDF|BRS)/.test(e.f) ? 2 : /^(ACK|NACK|NO ACK|DLC|SBC|CS)/.test(e.f) ? 1 : 0 });
+      }
+      ctx.font = '600 9.5px ui-monospace,monospace'; ctx.fillStyle = '#cbd5e1';
+      const used = [];
+      labs.sort((p, q) => p.p - q.p || p.x - q.x).forEach(lb => { const tw = ctx.measureText(lb.f).width; const x2 = lb.x + tw + 6; if (used.some(([u0, u1]) => lb.x < u1 && x2 > u0)) return; used.push([lb.x, x2]); ctx.fillText(lb.f, lb.x, by - 3); });
+    });
   };
 })();
 
@@ -38924,6 +39163,83 @@ window.__principle = { open, attach, kinds: K, kindOf, MAP };
   if (!start()){ let n = 0; const h = setInterval(() => { if (start() || ++n > 40) clearInterval(h); }, 250); }
 })();
 
+</script>
+<script>
+/* =====================================================================
+   [Ver1.48] analogRead 순간값 + R4 DAC 수업 예제 2개
+   · analogRead: analogWave(DAC) 파형이 이어진 핀은 읽는 그 순간의 전압, PWM 핀을 필터 없이 바로 읽으면
+     실제 보드처럼 그 순간의 0 V 또는 5 V(예전에는 둘 다 평균값만 나왔음)
+   · 예제(R4): 📈 R4 DAC vs R3 PWM 비교(오실로스코프 CH1=A0 · CH2=D9) · 🏄 파도 서핑(Wave Surfer) 미니 게임
+   ===================================================================== */
+function __adcSample(r){
+  if (!r) return r;
+  try {
+    if (r.type === 'fn' && typeof r.fn === 'function'){
+      const volts = +r.fn(performance.now()); if (isFinite(volts)) return { type: 'analog', v: Math.max(0, Math.min(1, volts / 5)), volts };
+    }
+    if (r.type === 'pwm' && r.v > 0 && r.v < 1){
+      const hz = r.hz || 490, hi = r.volts != null && r.v ? r.volts / r.v : 5;
+      const on = ((performance.now() / 1000) * hz) % 1 < r.v;
+      return { type: 'analog', v: on ? Math.min(1, hi / 5) : 0, volts: on ? hi : 0 };
+    }
+  } catch (e) {}
+  return r;
+}
+(function(){
+  if (typeof STRINGS === 'undefined' || typeof R4_EXAMPLE_DEFS === 'undefined') return;
+  const PROJ = { dac_vs_pwm: {"app": "k-arduino-sim", "author": "Kim,JongUk", "copyright": "© 2026 Kim,JongUk. All rights reserved. 교육 목적으로만 사용할 수 있습니다.", "version": 2, "lang": "ko", "projectName": "R4 DAC vs R3 PWM 비교", "bgColor": "#0b0e12", "boards": [{"type": "r4", "left": "300px", "top": "400px", "code": "// 📈 R4 DAC(진짜 아날로그) vs R3 PWM(가짜 아날로그) 비교 — UNO R4 WiFi\n// 배선: A0(DAC) → A1 점퍼 · D9(PWM) → A3 점퍼 · 가변저항 VCC=5V · SIG=A2 · GND=GND\n//       오실로스코프 CH1 = A0(DAC 사인파) · CH2 = D9(PWM 펄스)\n// 보는 법: ▶ 시뮬레이션 → 가변저항을 돌리면 두 파형의 주파수가 함께 바뀜\n//          스코프 TIME/DIV 를 5 ms 이하로 줄이면 CH2 가 실제 PWM 펄스(0 V / 5 V)로 보임\n//          🔧 도구 → 시리얼 플로터에서 R4_DAC · R3_PWM 두 곡선을 나란히 비교\n#include \"analogWave.h\"\n\nanalogWave wave(DAC);   // R4 전용 12비트 DAC (A0 핀)\n\nconst int PIN_PWM_OUT = 9;  // R3 방식 PWM 출력 핀 (D9)\nconst int PIN_DAC_IN  = A1; // R4 DAC 측정 핀\nconst int PIN_PWM_IN  = A3; // R3 PWM 측정 핀\nconst int PIN_POT     = A2; // 주파수 조절 가변저항\n\nint currentFreq = 10;\n\nvoid setup() {\n  Serial.begin(115200);\n  analogReadResolution(12); // 12비트 해상도(0~4095)\n  pinMode(PIN_PWM_OUT, OUTPUT);\n\n  wave.sine(currentFreq);   // A0 핀에서 하드웨어 사인파 시작\n}\n\nvoid loop() {\n  // 1. 가변저항으로 주파수 조절 (5Hz ~ 50Hz: PWM과 비교하기 가장 좋은 구간)\n  int targetFreq = map(analogRead(PIN_POT), 0, 4095, 5, 50);\n  if (abs(targetFreq - currentFreq) >= 2) {\n    currentFreq = targetFreq;\n    wave.freq(currentFreq);\n  }\n\n  // 2. R3 방식(analogWrite)으로 동일한 주파수의 사인파 생성 시도\n  float t = micros() / 1000000.0;\n  int pwmDuty = (int)((sin(2.0 * PI * currentFreq * t) + 1.0) * 127.5);\n  analogWrite(PIN_PWM_OUT, pwmDuty); // D9 핀에서 0V/5V 펄스 출력\n\n  // 3. 두 신호를 동시에 계측하여 전압(V)으로 변환\n  float v_R4_DAC = (analogRead(PIN_DAC_IN) * 5.0) / 4095.0;\n  float v_R3_PWM = (analogRead(PIN_PWM_IN) * 5.0) / 4095.0;\n\n  // 4. 시리얼 플로터에 두 파형 동시 출력\n  Serial.print(\"Max:5.2,Min:-0.2,\");\n  Serial.print(\"R4_DAC(진짜아날로그):\");\n  Serial.print(v_R4_DAC);\n  Serial.print(\",R3_PWM(가짜아날로그):\");\n  Serial.println(v_R3_PWM);\n\n  delay(2);\n}\n", "rotation": "0"}], "components": [{"type": "scope", "left": "1000px", "top": "300px", "experiment": null, "pairId": null, "fields": [{"t": "value", "v": "20"}, {"t": "value", "v": "v"}, {"t": "value", "v": "1"}, {"t": "value", "v": "v"}, {"t": "value", "v": "1"}, {"t": "value", "v": "v"}, {"t": "value", "v": "1"}, {"t": "value", "v": "v"}, {"t": "value", "v": "1"}, {"t": "value", "v": ""}, {"t": "value", "v": ""}], "switches": [], "rotation": "0", "scopeChannelOn": [true, true, false, false]}, {"type": "pot", "left": "417px", "top": "901px", "experiment": null, "pairId": null, "fields": [{"t": "value", "v": "512"}], "switches": [], "rotation": "180"}], "wires": [{"from": {"kind": "component", "comp": 0, "pinSuffix": "_CH1"}, "to": {"kind": "board", "board": 0, "pin": "A0"}, "color": "#ffd23f", "points": [{"x": 1336, "y": 870}, {"x": 721, "y": 870}], "plug": false}, {"from": {"kind": "board", "board": 0, "pin": "A1"}, "to": {"kind": "board", "board": 0, "pin": "A0"}, "color": "#ffd23f", "points": [{"x": 750, "y": 830}, {"x": 721, "y": 830}], "plug": false}, {"from": {"kind": "component", "comp": 0, "pinSuffix": "_CH2"}, "to": {"kind": "board", "board": 0, "pin": "D9"}, "color": "#4fc3f7", "points": [{"x": 1368, "y": 280}, {"x": 549, "y": 280}], "plug": false}, {"from": {"kind": "board", "board": 0, "pin": "D9"}, "to": {"kind": "board", "board": 0, "pin": "A3"}, "color": "#4fc3f7", "points": [{"x": 549, "y": 370}, {"x": 940, "y": 370}, {"x": 940, "y": 845}, {"x": 808, "y": 845}], "plug": false}, {"from": {"kind": "component", "comp": 1, "pinSuffix": "_G"}, "to": {"kind": "board", "board": 0, "pin": "GND_P1"}, "color": "#263238", "points": [], "plug": false}, {"from": {"kind": "component", "comp": 1, "pinSuffix": "_W"}, "to": {"kind": "board", "board": 0, "pin": "A2"}, "color": "#3ddc84", "points": [{"x": 473, "y": 900}, {"x": 779, "y": 900}], "plug": false}, {"from": {"kind": "component", "comp": 1, "pinSuffix": "_V"}, "to": {"kind": "board", "board": 0, "pin": "5V"}, "color": "#e53935", "points": [{"x": 495, "y": 915}, {"x": 545, "y": 915}, {"x": 545, "y": 1080}, {"x": 400, "y": 1080}, {"x": 400, "y": 830}, {"x": 422, "y": 830}], "plug": false}], "schematic": null}, wave_surfer: {"app": "k-arduino-sim", "author": "Kim,JongUk", "copyright": "© 2026 Kim,JongUk. All rights reserved. 교육 목적으로만 사용할 수 있습니다.", "version": 2, "lang": "ko", "projectName": "파도 서핑 Wave Surfer (R4 WiFi)", "bgColor": "#0b0e12", "boards": [{"type": "r4", "left": "300px", "top": "400px", "code": "// 🏄 파도 서핑(Wave Surfer) — UNO R4 WiFi 전용 미니 게임\n// A0(DAC)에서 만든 사인파 · 구형파를 A1(ADC)이 읽어서 12×8 LED 매트릭스에 「파도 지형」으로 그립니다.\n// 왼쪽 열의 내 캐릭터(점 1개)를 버튼으로 점프시켜 다가오는 파도 · 절벽을 피하세요!\n// 배선: A0 → A1 점퍼 · 가변저항 SIG = A2(파도 주파수 = 게임 속도) · 택트 스위치 D2 ↔ GND\n//       오실로스코프 CH1 = A0 → 매트릭스의 파도와 스코프 파형을 나란히 비교\n// 조작: ▶ 시뮬레이션 → 택트 스위치를 눌러 점프(꾹 누르면 연속 점프), 부딪히면 끝 → 버튼으로 다시 시작\n//       가변저항을 돌리면 파도가 빨라짐(난이도 ↑) · 32칸마다 사인파 ↔ 구형파 교대\n#include \"Arduino_LED_Matrix.h\"\n#include \"analogWave.h\"\n\nArduinoLEDMatrix matrix;\nanalogWave wave(DAC);              // A0: 파도 신호(12비트 DAC)\n\nconst int PIN_WAVE_IN = A1;        // A0 → A1 점퍼로 파도를 다시 읽음(ADC)\nconst int PIN_POT     = A2;        // 가변저항: 파도 주파수\nconst int PIN_JUMP    = 2;         // 점프 버튼(INPUT_PULLUP: 누르면 LOW)\n\nint colsPerWave = 16;              // 파도 한 주기 = 매트릭스 칸 수(사인파 16 · 구형파 12)\nconst int PX = 1;                  // 캐릭터가 있는 열\nconst int JUMP_H[] = {1, 2, 3, 4, 4, 4, 4, 3, 2, 1};   // 점프 높이 변화(칸)\nconst int JUMP_LEN = 10;\n\nuint8_t frame[8][12];\nint ground[12];                    // 열마다 파도 높이(0 = 바닥, 1~4 = 파도)\nfloat freqHz = 0.6;\nbool squareMode = false;\nint jumpT = -1;                    // 점프 진행 단계(-1 = 땅 위)\nunsigned long lastStep = 0;\nint score = 0, best = 0;\nbool over = false;\nbool released = false;             // 게임 끝난 뒤 버튼을 한 번 뗐는지\n\n// A1 로 읽은 전압(0~4095)을 파도 높이(0~4칸)로 바꿈: 위쪽 40 % 정도만 파도가 솟음\nint heightOf(int adc) {\n  int h = map(adc, 0, 4095, -6, 4);\n  return constrain(h, 0, 4);\n}\n\nvoid setWave() {\n  if (squareMode) { colsPerWave = 12; wave.amplitude(0.8); wave.square(freqHz); }   // 구형파 = 높이 2칸 · 6칸 폭 절벽\n  else            { colsPerWave = 16; wave.amplitude(1.0); wave.sine(freqHz); }     // 사인파 = 최고 4칸 파도\n}\n\nint playerH() { return jumpT < 0 ? 0 : JUMP_H[jumpT]; }\n\nvoid draw() {\n  for (int y = 0; y < 8; y++)\n    for (int x = 0; x < 12; x++) frame[y][x] = 0;\n  for (int x = 0; x < 12; x++)                       // 파도: 아래에서부터 높이만큼 채움\n    for (int h = 0; h < ground[x]; h++) frame[7 - h][x] = 1;\n  int py = 7 - playerH();                            // 캐릭터\n  if (!over || (millis() / 200) % 2 == 0) frame[py][PX] = 1;   // 부딪히면 깜빡깜빡\n  matrix.renderBitmap(frame, 8, 12);\n}\n\nvoid newGame() {\n  for (int x = 0; x < 12; x++) ground[x] = 0;\n  score = 0; jumpT = -1; over = false; squareMode = false;\n  setWave();\n  Serial.println(\"🏄 새 게임! 버튼을 눌러 점프하세요\");\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  analogReadResolution(12);\n  pinMode(PIN_JUMP, INPUT_PULLUP);\n  matrix.begin();\n  newGame();\n}\n\nvoid loop() {\n  bool pressed = digitalRead(PIN_JUMP) == LOW;\n\n  if (over) {                                        // 게임 끝: 버튼을 떼었다 누르면 다시 시작\n    if (!pressed) released = true;\n    if (pressed && released) { released = false; newGame(); }\n    draw();\n    return;\n  }\n\n  // 1) 가변저항 → 파도 주파수(0.3 ~ 1.5 Hz) → 한 칸 움직이는 시간\n  float f = 0.3 + analogRead(PIN_POT) * 1.2 / 4095.0;\n  if (abs(f - freqHz) > 0.08) { freqHz = f; wave.freq(freqHz); }\n  unsigned long stepMs = 1000.0 / (freqHz * colsPerWave);\n\n  if (pressed && jumpT < 0) jumpT = 0;               // 땅에 있을 때만 점프 시작\n\n  if (millis() - lastStep >= stepMs) {\n    lastStep = millis();\n    // 2) 화면을 왼쪽으로 한 칸 밀고, 오른쪽 끝에 A1 로 읽은 새 파도를 넣음\n    for (int x = 0; x < 11; x++) ground[x] = ground[x + 1];\n    ground[11] = heightOf(analogRead(PIN_WAVE_IN));\n    if (jumpT >= 0) { jumpT++; if (jumpT >= JUMP_LEN) jumpT = -1; }\n\n    // 3) 충돌: 캐릭터 높이가 그 열의 파도보다 낮으면 끝\n    if (ground[PX] > playerH()) {\n      over = true; released = false;\n      if (score > best) best = score;\n      Serial.print(\"💥 쾅! 점수 \"); Serial.print(score);\n      Serial.print(\"  (최고 \"); Serial.print(best); Serial.println(\")  — 버튼을 눌러 다시 시작\");\n    } else {\n      score++;\n      if (score % 32 == 0) {                         // 32칸(파도 2번)마다 모양 교대\n        squareMode = !squareMode; setWave();\n        Serial.print(\"점수 \"); Serial.print(score);\n        Serial.println(squareMode ? \"  → ⬛ 구형파 절벽 구간!\" : \"  → 🌊 사인파 파도 구간!\");\n      }\n    }\n  }\n  draw();\n}\n", "rotation": "0"}], "components": [{"type": "scope", "left": "1000px", "top": "300px", "experiment": null, "pairId": null, "fields": [{"t": "value", "v": "200"}, {"t": "value", "v": "v"}, {"t": "value", "v": "1"}, {"t": "value", "v": "v"}, {"t": "value", "v": "1"}, {"t": "value", "v": "v"}, {"t": "value", "v": "1"}, {"t": "value", "v": "v"}, {"t": "value", "v": "1"}, {"t": "value", "v": ""}, {"t": "value", "v": ""}], "switches": [], "rotation": "0", "scopeChannelOn": [true, false, false, false]}, {"type": "pot", "left": "417px", "top": "901px", "experiment": null, "pairId": null, "fields": [{"t": "value", "v": "512"}], "switches": [], "rotation": "180"}, {"type": "btn", "left": "725px", "top": "297px", "experiment": null, "pairId": null, "fields": [{"t": "checkbox", "v": false}], "switches": [], "rotation": "0"}], "wires": [{"from": {"kind": "component", "comp": 0, "pinSuffix": "_CH1"}, "to": {"kind": "board", "board": 0, "pin": "A0"}, "color": "#ffd23f", "points": [{"x": 1336, "y": 870}, {"x": 721, "y": 870}], "plug": false}, {"from": {"kind": "board", "board": 0, "pin": "A1"}, "to": {"kind": "board", "board": 0, "pin": "A0"}, "color": "#ffd23f", "points": [{"x": 750, "y": 830}, {"x": 721, "y": 830}], "plug": false}, {"from": {"kind": "component", "comp": 2, "pinSuffix": "_T2"}, "to": {"kind": "board", "board": 0, "pin": "D2"}, "color": "#4fc3f7", "points": [], "plug": false}, {"from": {"kind": "component", "comp": 2, "pinSuffix": "_T1"}, "to": {"kind": "board", "board": 0, "pin": "GND_D"}, "color": "#263238", "points": [{"x": 725, "y": 360}, {"x": 377, "y": 360}], "plug": false}, {"from": {"kind": "component", "comp": 1, "pinSuffix": "_G"}, "to": {"kind": "board", "board": 0, "pin": "GND_P1"}, "color": "#263238", "points": [], "plug": false}, {"from": {"kind": "component", "comp": 1, "pinSuffix": "_W"}, "to": {"kind": "board", "board": 0, "pin": "A2"}, "color": "#3ddc84", "points": [{"x": 473, "y": 900}, {"x": 779, "y": 900}], "plug": false}, {"from": {"kind": "component", "comp": 1, "pinSuffix": "_V"}, "to": {"kind": "board", "board": 0, "pin": "5V"}, "color": "#e53935", "points": [{"x": 495, "y": 915}, {"x": 545, "y": 915}, {"x": 545, "y": 1080}, {"x": 400, "y": 1080}, {"x": 400, "y": 830}, {"x": 422, "y": 830}], "plug": false}], "schematic": null} };
+  Object.assign(STRINGS, {
+    'gallery.r4dacSection': { ko: '📈 R4 DAC 수업 (회로 + 코드 · 깔끔한 배선)', en: '📈 R4 DAC lessons (circuit + code)' },
+    'gallery.dac_vs_pwm': { ko: '📈 R4 DAC(진짜 아날로그) vs R3 PWM(가짜 아날로그) — 스코프 CH1=A0 · CH2=D9 · 가변저항으로 주파수', en: '📈 R4 DAC vs R3 PWM — scope CH1=A0 · CH2=D9 · pot sets frequency' },
+    'gallery.wave_surfer': { ko: '🏄 파도 서핑(Wave Surfer) 게임 — DAC 파도를 A1 로 읽어 LED 매트릭스에 · 버튼 점프', en: '🏄 Wave Surfer game — DAC wave read on A1, LED matrix, jump button' },
+  });
+  try { R4_EXAMPLE_DEFS.push({ sectionLabel: 'gallery.r4dacSection' }, { key: 'dac_vs_pwm', titleKey: 'gallery.dac_vs_pwm' }, { key: 'wave_surfer', titleKey: 'gallery.wave_surfer' }); } catch (e) {}
+  if (typeof runCodeExample === 'function'){
+    const _rce = runCodeExample;
+    runCodeExample = function(board, key){
+      if (!PROJ[key]) return _rce.apply(this, arguments);
+      try { if (typeof isSimulating !== 'undefined' && isSimulating) toggleSimulation(); } catch (e) {}
+      restoreProjectState(JSON.parse(JSON.stringify(PROJ[key])));
+      try { const sc = document.querySelector('.comp-scope'); if (sc) drawScope(sc.id); } catch (e) {}
+      document.querySelectorAll('#examplePanel, .board-popup-examples').forEach(el => { try { if (el.id === 'examplePanel') el.hidden = true; } catch (e) {} });
+      try { showToast(key === 'wave_surfer' ? '🏄 불러옴 — ▶ 시뮬레이션 시작 후 택트 스위치로 점프!' : '📈 불러옴 — ▶ 시뮬레이션 시작 후 가변저항을 돌려 보세요'); } catch (e) {}
+    };
+  }
+})();
+</script>
+<script>
+/* =====================================================================
+   [Ver1.49] R4 예제: 📡 I2C 통신 디코딩 — 버튼을 누르면 R4(마스터)가 "hello" / "hi" 를 번갈아 R3(슬레이브 8)에게,
+   오실로스코프 CH1 = SDA · CH2 = SCL, I2C 디코드 켜짐 + 트리거(버튼을 누를 때마다 다시 걸림)
+   ===================================================================== */
+(function(){
+  if (typeof STRINGS === 'undefined' || typeof R4_EXAMPLE_DEFS === 'undefined') return;
+  const PROJ = { i2c_hello: {"app": "k-arduino-sim", "author": "Kim,JongUk", "copyright": "© 2026 Kim,JongUk. All rights reserved. 교육 목적으로만 사용할 수 있습니다.", "version": 2, "lang": "ko", "projectName": "R4 → R3 I2C 디코딩 (hello / hi)", "bgColor": "#0b0e12", "boards": [{"type": "r4", "left": "300px", "top": "420px", "code": "// 📡 I2C 통신 디코딩 — R4(마스터) 쪽\n// 버튼(D2)을 누를 때마다 I2C 로 \"hello\" 와 \"hi\" 를 번갈아 R3(슬레이브 주소 8)에게 보냅니다.\n// 배선: SDA = A4 ↔ R3 A4 · SCL = A5 ↔ R3 A5 (오실로스코프 CH1 · CH2 를 거쳐 감) · GND ↔ GND\n//       택트 스위치 D2 ↔ GND (INPUT_PULLUP, 누르면 LOW)\n// 보는 법: ▶ 시뮬레이션 → 버튼 누르기 → 스코프가 트리거로 멈추고 디코드 줄에\n//          S · ADDR 0x08 W · ACK · DATA 0x68 'h' · 0x65 'e' … · P 가 비트 단위로 나옴\n//          (버튼을 누를 때마다 트리거가 다시 걸림 · TIME/DIV 100 µs)\n#include <Wire.h>\n\nconst int PIN_BTN = 2;\nconst byte SLAVE_ADDR = 8;\n\nbool sendHello = true;   // true 면 \"hello\", false 면 \"hi\"\nint lastBtn = HIGH;\n\nvoid setup() {\n  Serial.begin(9600);\n  Wire.begin();                    // 주소 없이 → 마스터\n  pinMode(PIN_BTN, INPUT_PULLUP);\n  Serial.println(\"R4(I2C 마스터): 버튼을 누르면 hello / hi 를 번갈아 보냅니다\");\n}\n\nvoid loop() {\n  int btn = digitalRead(PIN_BTN);\n  if (lastBtn == HIGH && btn == LOW) {          // 눌리는 순간(하강 엣지)에 한 번만\n    Wire.beginTransmission(SLAVE_ADDR);\n    if (sendHello) Wire.write(\"hello\");\n    else           Wire.write(\"hi\");\n    byte err = Wire.endTransmission();          // 0 = 슬레이브가 ACK\n\n    Serial.print(\"R4 → 주소 8: \");\n    Serial.print(sendHello ? \"hello\" : \"hi\");\n    Serial.println(err == 0 ? \"  (ACK 받음)\" : \"  (NACK — 슬레이브 없음)\");\n    sendHello = !sendHello;\n    delay(30);                                  // 채터링 방지\n  }\n  lastBtn = btn;\n}\n", "rotation": "0"}, {"type": "r3", "left": "1000px", "top": "20px", "code": "// 📡 I2C 통신 디코딩 — R3(슬레이브, 주소 8) 쪽\n// R4 가 보낸 글자를 받아 시리얼 모니터에 한 줄로 출력합니다.\n// (이 시뮬레이터는 Wire.onReceive() 콜백 대신 loop 에서 Wire.available() 로 확인합니다)\n#include <Wire.h>\n\nvoid setup() {\n  Serial.begin(9600);\n  Wire.begin(8);                   // I2C 슬레이브 주소 8\n  Serial.println(\"R3(I2C 슬레이브 주소 8): 받을 준비 완료\");\n}\n\nvoid loop() {\n  if (Wire.available() > 0) {\n    Serial.print(\"R3 ← 받음: \");\n    while (Wire.available() > 0) {\n      char c = Wire.read();\n      Serial.print(c);\n    }\n    Serial.println();\n  }\n  delay(10);\n}\n", "rotation": "0"}], "components": [{"type": "scope", "left": "480px", "top": "950px", "experiment": null, "pairId": null, "fields": [{"t": "value", "v": "0.1"}, {"t": "value", "v": "v"}, {"t": "value", "v": "1"}, {"t": "value", "v": "v"}, {"t": "value", "v": "1"}, {"t": "value", "v": "v"}, {"t": "value", "v": "1"}, {"t": "value", "v": "v"}, {"t": "value", "v": "1"}, {"t": "value", "v": ""}, {"t": "value", "v": ""}], "switches": [], "rotation": "0", "scopeChannelOn": [true, true, false, false]}, {"type": "btn", "left": "725px", "top": "297px", "experiment": null, "pairId": null, "fields": [{"t": "checkbox", "v": false}], "switches": [], "rotation": "0"}], "wires": [{"from": {"kind": "board", "board": 0, "pin": "A4"}, "to": {"kind": "component", "comp": 0, "pinSuffix": "_CH1"}, "color": "#ffd23f", "points": [{"x": 837, "y": 895}, {"x": 816, "y": 895}], "plug": false}, {"from": {"kind": "board", "board": 0, "pin": "A5"}, "to": {"kind": "component", "comp": 0, "pinSuffix": "_CH2"}, "color": "#4fc3f7", "points": [{"x": 866, "y": 915}, {"x": 848, "y": 915}], "plug": false}, {"from": {"kind": "board", "board": 1, "pin": "A4"}, "to": {"kind": "component", "comp": 0, "pinSuffix": "_CH1"}, "color": "#ffd23f", "points": [{"x": 1536, "y": 1100}, {"x": 1240, "y": 1100}], "plug": false}, {"from": {"kind": "board", "board": 1, "pin": "A5"}, "to": {"kind": "component", "comp": 0, "pinSuffix": "_CH2"}, "color": "#4fc3f7", "points": [{"x": 1565, "y": 1130}, {"x": 1240, "y": 1130}], "plug": false}, {"from": {"kind": "board", "board": 0, "pin": "GND_D"}, "to": {"kind": "board", "board": 1, "pin": "GND_D"}, "color": "#263238", "points": [{"x": 377, "y": 270}, {"x": 1196, "y": 270}], "plug": false}, {"from": {"kind": "component", "comp": 1, "pinSuffix": "_T2"}, "to": {"kind": "board", "board": 0, "pin": "D2"}, "color": "#ff8a65", "points": [], "plug": false}, {"from": {"kind": "component", "comp": 1, "pinSuffix": "_T1"}, "to": {"kind": "board", "board": 0, "pin": "GND_D"}, "color": "#263238", "points": [{"x": 725, "y": 360}, {"x": 377, "y": 360}], "plug": false}], "schematic": null} };
+  Object.assign(STRINGS, {
+    'gallery.r4commSection': { ko: '📡 R4 통신 디코딩 (오실로스코프)', en: '📡 R4 comm decoding (oscilloscope)' },
+    'gallery.i2c_hello': { ko: '📡 I2C 디코딩 — 버튼을 누르면 R4 → R3 로 hello / hi 번갈아 전송 · 스코프 CH1=SDA · CH2=SCL', en: '📡 I2C decoding — button sends hello / hi from R4 to R3 · scope CH1=SDA · CH2=SCL' },
+  });
+  try { R4_EXAMPLE_DEFS.push({ sectionLabel: 'gallery.r4commSection' }, { key: 'i2c_hello', titleKey: 'gallery.i2c_hello' }); } catch (e) {}
+  let demoScope = null;
+  const scopeEl = () => demoScope && document.getElementById(demoScope);
+  function arm(){ const sc = scopeEl(); if (!sc) { demoScope = null; return; } try { if (typeof armedScopes !== 'undefined' && !armedScopes.has(sc.id)) toggleScopeTrigger(sc.id); } catch (e) {} }
+  // 버튼을 누를 때마다 트리거를 다시 걸어 새 전송 파형에서 멈추게 함
+  ['mousedown', 'touchstart', 'pointerdown'].forEach(ev => document.addEventListener(ev, (e) => { try { if (demoScope && e.target && e.target.closest && e.target.closest('.comp-btn')) arm(); } catch (_) {} }, true));
+  if (typeof runCodeExample === 'function'){
+    const _rce = runCodeExample;
+    runCodeExample = function(board, key){
+      if (!PROJ[key]) return _rce.apply(this, arguments);
+      try { if (typeof isSimulating !== 'undefined' && isSimulating) toggleSimulation(); } catch (e) {}
+      restoreProjectState(JSON.parse(JSON.stringify(PROJ[key])));
+      try {
+        const sc = document.querySelector('.comp-scope');
+        if (sc){ demoScope = sc.id; const st = scopeDecodeState[sc.id]; if (!(st && st.has('i2c'))) toggleScopeDecode(sc.id, 'i2c'); arm(); drawScope(sc.id); }
+      } catch (e) {}
+      const panel = document.getElementById('examplePanel'); if (panel) panel.hidden = true;
+      try { showToast('📡 불러옴 — ▶ 시뮬레이션 시작 후 택트 스위치를 누르면 스코프에 I2C 디코드가 나옵니다'); } catch (e) {}
+    };
+  }
+})();
 </script>
 </body>
 </html>
