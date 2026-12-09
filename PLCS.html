@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<title>K군의 PLC 시뮬레이터 Ver1.27</title>
+<title>한국폴리텍VII대학 메카트로닉스공학과 K군의 PLC 시뮬레이터 Ver1.28</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
   :root{
@@ -2331,7 +2331,7 @@ html.sk #cv{border-left:2px dashed rgba(59,56,51,.3)}
   <div class="brand">
     <div class="brand-mark">P1</div>
     <div class="brand-text">
-      <b data-i18n="brand.title">K군의 PLC 시뮬레이터 Ver1.27</b>
+      <b data-i18n="brand.title">한국폴리텍VII대학 메카트로닉스공학과 K군의 PLC 시뮬레이터 Ver1.28</b>
       <span data-i18n="brand.subtitle">Multi-Vendor PLC / HMI Virtual Commissioning</span>
     </div>
   </div>
@@ -2469,7 +2469,7 @@ html.sk #cv{border-left:2px dashed rgba(59,56,51,.3)}
 <!-- 안내(About) 팝업 -->
 <div class="rn-overlay" id="aboutOverlay" hidden onclick="if(event.target===this) document.getElementById('aboutOverlay').hidden=true">
   <div class="rn-modal">
-    <div class="rn-head"><b data-i18n="about.title">K군의 PLC 시뮬레이터 안내</b><button class="btn ghost" onclick="document.getElementById('aboutOverlay').hidden=true" data-i18n="popup.close">닫기 ✕</button></div>
+    <div class="rn-head"><b data-i18n="about.title">한국폴리텍VII대학 메카트로닉스공학과 K군의 PLC 시뮬레이터 안내</b><button class="btn ghost" onclick="document.getElementById('aboutOverlay').hidden=true" data-i18n="popup.close">닫기 ✕</button></div>
     <div class="rn-body" data-i18n="about.body" style="font-size:.8rem; line-height:1.7; color:var(--text-dim);">
       이 시뮬레이터는 산업용 PLC·HMI·전기/공압 회로를 브라우저에서 실습할 수 있도록 만든 교육용 도구입니다.
       부품을 드래그해서 배치하고 단자를 클릭해 배선한 뒤, PLC를 더블클릭해 래더 프로그램을 작성하고 RUN을 누르면 실제로 동작합니다.
@@ -2507,8 +2507,8 @@ html.sk #cv{border-left:2px dashed rgba(59,56,51,.3)}
 
 <script>
 /* ============================================================
-   K군의 PLC 시뮬레이터 Ver0.1
-   기존 "K군의 임베디드 시뮬레이터"의 UI/UX(헤더/팔레트/캔버스/배선/범례/줌뱃지/
+   한국폴리텍VII대학 메카트로닉스공학과 K군의 PLC 시뮬레이터 Ver0.1
+   기존 "한국폴리텍VII대학 메카트로닉스공학과 K군의 임베디드 시뮬레이터"의 UI/UX(헤더/팔레트/캔버스/배선/범례/줌뱃지/
    릴리즈노트 패턴)를 그대로 계승해 산업용 PLC/HMI/전기공압 가상 시운전 툴로 새로 만든
    버전입니다. 이번 Ver0.1은 사용자가 확인한 범위(Phase 1~3: 전기·공압 회로 엔진,
    LS ELECTRIC/Mitsubishi 래더 스캔 엔진+에디터, 간이 HMI 에디터, 자동화산업기사형
@@ -2516,11 +2516,11 @@ html.sk #cv{border-left:2px dashed rgba(59,56,51,.3)}
    에이전트·실제 산업통신 프로토콜은 다음 버전으로 미룹니다(팔레트에는 자리를 잡아
    두고 "다음 버전에서 지원" 안내만 뜨게 해 확장 지점을 명확히 남겨둡니다).
    ============================================================ */
-const APP_VERSION = 'Ver1.27';
+const APP_VERSION = 'Ver1.28';
 
 /* ---------------- i18n ---------------- */
 const STRINGS = {
-  "brand.title": { ko: "K군의 PLC 시뮬레이터 Ver1.27", en: "K's PLC Simulator Ver1.27" },
+  "brand.title": { ko: "한국폴리텍VII대학 메카트로닉스공학과 K군의 PLC 시뮬레이터 Ver1.28", en: "Korea Polytechnics VII Mechatronics · K's PLC Simulator Ver1.28" },
   "brand.subtitle": { ko: "Multi-Vendor PLC / HMI Virtual Commissioning", en: "Multi-Vendor PLC / HMI Virtual Commissioning" },
   "toolbar.newProject": { ko: "🆕 새 프로젝트", en: "🆕 New Project" },
   "toolbar.projectNameTitle": { ko: "프로젝트 이름", en: "Project name" },
@@ -2560,7 +2560,7 @@ const STRINGS = {
   "footer.scope": { ko: "4개 PLC사 래더 + CALL 서브프로그램 + HMI + 가상 산업통신(Modbus TCP/CAN) + 3D 로봇 OLP(기본형) + 규칙 기반 오프라인 AI 도우미까지 구현 완료.", en: "All 4 PLC vendors' ladder + CALL subroutines + HMI + simulated industrial comms (Modbus TCP/CAN) + a basic-tier 3D robot OLP + a rule-based offline AI assistant are now all implemented." },
   "rn.title": { ko: "릴리즈 노트", en: "Release Notes" },
   "popup.close": { ko: "닫기 ✕", en: "Close ✕" },
-  "about.title": { ko: "K군의 PLC 시뮬레이터 안내", en: "About K's PLC Simulator" },
+  "about.title": { ko: "한국폴리텍VII대학 메카트로닉스공학과 K군의 PLC 시뮬레이터 안내", en: "About Korea Polytechnics VII Mechatronics · K's PLC Simulator" },
   "vendor.stubTitle": { ko: "다음 버전에서 지원 예정", en: "Coming in a future version" },
   "vendor.stubBody": { ko: "팔레트에 자리만 마련해 둔 상태이며, 실제 동작은 다음 버전에서 지원될 예정입니다.", en: "This is a placeholder — real functionality is planned for a future version." },
   "vendor.stubBadge": { ko: "준비중", en: "Coming soon" },
@@ -5401,7 +5401,7 @@ function vcGatewayRender(id, def){
   </div>`;
 }
 function netBridgeRender(id, def){
-  // [Ver0.70] 통합 시뮬레이터(K군의 통합 시뮬레이터) 2단계 — 아두이노/ESP32 쪽 엔진과 이
+  // [Ver0.70] 통합 시뮬레이터(한국폴리텍VII대학 메카트로닉스공학과 K군의 통합 시뮬레이터) 2단계 — 아두이노/ESP32 쪽 엔진과 이
   // PLC 시뮬레이터가 서로 다른 문서(iframe)로 완전히 분리되어 있어도, 통합 셸(바깥 페이지)이
   // 이 부품의 LAN 단자가 실제로 배선된 PLC를 직접 읽고 강제 입력을 걸 수 있게 해주는 "외부 연동
   // 브릿지"입니다. VC 연동 게이트웨이와 완전히 같은 원칙(LAN 단자를 통신 모듈을 거쳐 실제
@@ -7385,7 +7385,7 @@ const COMP_HELP_BLURB = {
   'comm-switch': {ko:'이더넷 스위칭 허브입니다. P1~P5 다섯 포트가 모두 같은 네트워크로 묶입니다. PLC의 LAN, HMI의 LAN, VC 연동 게이트웨이의 LAN을 각각 아무 포트에나 꽂으면 HMI와 VC를 한 PLC에 동시에 연결할 수 있습니다(PLC 여러 대도 가능).', en:'Ethernet switching hub. Ports P1–P5 are all on the same network. Plug the PLC LAN, HMI LAN and VC gateway LAN into any ports to use HMI and VC with one PLC at the same time (multiple PLCs also work).'},
   'comm-serial': {ko:'CAN/RS-485 통신 모듈입니다. P1/P2 포트로 PLC의 LAN 단자를 배선하면, 더블클릭해 두 PLC 사이의 가상 CAN 데이터 링크(D레지스터 교환)를 설정하고 패킷 모니터로 볼 수 있습니다(실제 시리얼 통신이 아닌 시뮬레이션입니다).', en:'CAN/RS-485 comm module. Wire PLC LAN terminals into P1/P2, then double-click to set up a simulated CAN data link (D-register exchange) between two PLCs and watch it in the packet monitor (a simulation, not a real serial port).'},
   'vc-gateway': {ko:'VC(Visual Components) 연동 게이트웨이입니다. 이 부품의 LAN 단자를 통신 모듈(🌐 Ethernet 또는 🔗 CAN/RS-485)을 거쳐 대상 PLC의 LAN 단자와 같은 네트워크로 실제 배선해야, 좌측 하단 "🔌 VC 연동" 패널에서 그 PLC의 상태를 외부 WebSocket 서버로 실제로 주고받습니다. 배선이 안 되어 있으면 WebSocket 자체는 연결되어도 데이터는 오가지 않습니다(실제 산업 현장에서 SCADA/OPC UA 게이트웨이가 PLC 네트워크에 물려 있어야 하는 것과 같은 개념).', en:'A VC (Visual Components) link gateway. Wire this part\'s LAN terminal through a comm module (🌐 Ethernet or 🔗 CAN/RS-485) into the same network as the target PLC\'s LAN terminal — only then does the "🔌 VC Link" panel (bottom-left) actually exchange that PLC\'s state with the external WebSocket server. Without that wiring, the WebSocket itself can still connect, but no data flows (the same idea as a real SCADA/OPC UA gateway needing to actually be on the PLC network).'},
-  'net-bridge': {ko:'K군의 통합 시뮬레이터에서 이 PLC 시뮬레이터를 아두이노/ESP32 시뮬레이터와 연동시키는 외부 브릿지입니다. 이 부품의 LAN 단자를 통신 모듈(🌐 Ethernet 또는 🔗 CAN/RS-485)을 거쳐 대상 PLC의 LAN 단자와 같은 네트워크로 실제 배선해야, 통합 셸(바깥 페이지)의 "🌉 PLC 연동" 패널이 그 PLC의 X/Y/M/D 값을 읽고 강제 입력을 걸 수 있습니다. 이 PLC 시뮬레이터 단독 실행(통합 셸 없이)에서는 이 부품이 있어도 아무 동작도 하지 않습니다.', en:'An external bridge that lets K\'s Integrated Simulator connect this PLC simulator with the Arduino/ESP32 simulator. Wire this part\'s LAN terminal through a comm module (🌐 Ethernet or 🔗 CAN/RS-485) into the same network as the target PLC\'s LAN terminal — only then can the outer shell\'s "🌉 PLC Link" panel read that PLC\'s X/Y/M/D values and force inputs on it. Running this PLC simulator standalone (outside the integrated shell) does nothing with this part.'},
+  'net-bridge': {ko:'한국폴리텍VII대학 메카트로닉스공학과 K군의 통합 시뮬레이터에서 이 PLC 시뮬레이터를 아두이노/ESP32 시뮬레이터와 연동시키는 외부 브릿지입니다. 이 부품의 LAN 단자를 통신 모듈(🌐 Ethernet 또는 🔗 CAN/RS-485)을 거쳐 대상 PLC의 LAN 단자와 같은 네트워크로 실제 배선해야, 통합 셸(바깥 페이지)의 "🌉 PLC 연동" 패널이 그 PLC의 X/Y/M/D 값을 읽고 강제 입력을 걸 수 있습니다. 이 PLC 시뮬레이터 단독 실행(통합 셸 없이)에서는 이 부품이 있어도 아무 동작도 하지 않습니다.', en:'An external bridge that lets K\'s Integrated Simulator connect this PLC simulator with the Arduino/ESP32 simulator. Wire this part\'s LAN terminal through a comm module (🌐 Ethernet or 🔗 CAN/RS-485) into the same network as the target PLC\'s LAN terminal — only then can the outer shell\'s "🌉 PLC Link" panel read that PLC\'s X/Y/M/D values and force inputs on it. Running this PLC simulator standalone (outside the integrated shell) does nothing with this part.'},
   'hmi-panel': {ko:'HMI 터치패널입니다. 더블클릭하면 화면 편집기가 열리고, PLC의 X/Y/M/T/C/D 메모리에 위젯을 매핑할 수 있습니다. 다만 화면 편집기에서 "연결할 PLC"를 고르는 것은 설정일 뿐이며, 실제로 값을 읽고 제어하려면 이 HMI의 LAN 단자를 통신 모듈(🌐/🔗)을 거쳐 그 PLC의 LAN 단자와 배선해야 합니다 — 실제 산업 현장의 HMI가 통신 케이블이 꽂혀 있어야 동작하는 것과 같습니다.', en:'HMI touch panel. Double-click opens the screen editor to bind widgets to PLC memory (X/Y/M/T/C/D). Choosing a "PLC to bind to" in that editor is just configuration, though — to actually read and control values, this HMI\'s LAN terminal must be wired through a comm module (🌐/🔗) into the same network as that PLC\'s LAN terminal, just like a real industrial HMI needs its communication cable actually connected.'},
   'robot-arm': {ko:'3축 로봇 암(OLP) 기본형입니다. 더블클릭하면 3D 스테이지에서 각 관절을 움직이고 포인트를 가르친 뒤 순서대로 재생할 수 있습니다. TRIG+/− 배선의 상승 엣지, 또는 편집기에서 지정한 PLC Y출력으로 재생을 시작할 수 있으며, 재생 중에는 BUSY 핀이 24V를 출력합니다(실제 3D 엔진/역기구학/충돌검사가 아닌 CSS 3D 기반 교육용 근사치입니다).', en:'A basic-tier 3-axis robot arm (OLP). Double-click to move each joint in the 3D stage, teach points, and play them back in sequence. Playback starts on a rising edge of the TRIG+/− wiring, or via a PLC Y output configured in the editor; the BUSY pin outputs 24V while playing (a CSS-3D-based educational approximation, not a real 3D engine, inverse kinematics, or collision detection).'},
   'conveyor-sensor': {ko:'센서 연동 스마트 컨베이어입니다. M+/M-에 24V를 걸면 벨트가 돌며 "🔩 금속"/"◽ 비금속" 버튼으로 원하는 재질의 워크피스를 투입할 수 있습니다(회색=금속, 갈색=비금속). 벨트 중간의 내장 센서(SEN)는 종류를 광전형/유도형/정전형 중에서 선택할 수 있으며, 유도형은 금속 워크피스만 감지하고 광전형·정전형은 재질과 무관하게 모두 감지합니다(NPN/PNP 출력 방식도 별도 선택). 센서가 감지해 SEN_OUT으로 신호를 보내는 그 순간 G+/G-가 여자되어 있으면 워크피스가 아래 갈래길로 분류되어 나가며, 아니면 그대로 직진합니다 — PLC 래더로 M+ 를 껐다 켜면 실제로 벨트 위에서 워크피스가 멈췄다 다시 움직이는 "자동 정지" 도 구현됩니다(단, 재질에 따른 색상 구분 외에 크기/무게 차이는 없으며, 실제 산업용 컨베이어의 물리 엔진이 아닌 단순 위치 보간 기반 교육용 근사치입니다).', en:'A sensor-linked smart conveyor. Energize M+/M- to run the belt; the "🔩 Metal"/"◽ Non-metal" buttons add a workpiece of the chosen material (gray = metal, tan = non-metal). The built-in sensor (SEN) can be set to photoelectric, inductive, or capacitive — inductive detects only metal workpieces, while photoelectric and capacitive detect either material (the NPN/PNP output style is a separate selector). The instant the sensor detects a workpiece and drives SEN_OUT, if G+/G- is energized the workpiece is diverted down the branch lane, otherwise it continues straight. Toggling M+ off/on from PLC ladder logic really does stop and resume the workpiece on the belt ("auto-stop"). Note: aside from the material color difference, workpieces have no size/weight distinction, and this is a simple position-interpolation educational approximation, not a real conveyor physics engine.'},
@@ -10204,6 +10204,7 @@ setTimeout(plcCheckpoint, 600);
 
 /* ---------------- 릴리즈 노트 ---------------- */
 const RELEASE_NOTES = [
+  { ver:'Ver1.28', items:{ ko:['🏫 이름 변경 — 「K군의 …」 → 「한국폴리텍VII대학 메카트로닉스공학과 K군의 …」(창 제목 · 화면 위쪽 이름 · 안내 문구 · 저장 파일 정보 모두)'], en:['Renamed to “Korea Polytechnics VII Mechatronics · K’s …”'] } },
   { ver:'Ver1.27', items:{ ko:['📈 타이밍 차트 — 왼쪽 아래 「📈 타이밍 차트」 탭. PLC 를 고르고 결과를 볼 디바이스(X 입력 · Y 출력 · M · T 접점 · T 현재값 · C 접점 · C 현재값 · D · AI)를 골라 넣으면 스캔마다 기록해 시간축 파형으로 보여 줌 — 비트는 ON/OFF 파형, 워드는 계단 그래프와 값', '「래더에서 쓰는 것 모두」 단추로 래더 프로그램의 디바이스를 한 번에 추가, 디바이스 코멘트 · 벤더 표기(P00000 등) 함께 표시, 고른 목록은 PLC 마다 기억', '커서 A(클릭) · B(Shift+클릭)로 Δt 와 그 순간 값, 휠 = 확대/축소(0.5 s ~ 2 분), 끌기 = 지난 기록 보기, 트리거(고른 신호 ↑/↓ 에서 화면 고정 · 다시 대기), CSV 저장. 시간축은 PLC 시간(스캔 주기 합) — 일시정지 · 1스텝에서도 정확'], en:['Timing chart panel: pick devices (X/Y/M/T/C/D/AI, timer/counter values) and view them as waveforms per scan; cursors with Δt, zoom/scroll, edge trigger, CSV export'] } },
   { ver:'Ver1.26', items:{ ko:['📡 통신 애니메이션 — 통신 모듈(🌐 Ethernet = Modbus TCP · 🔗 CAN/RS-485)로 PLC 데이터 링크가 오갈 때 보내는 PLC 에 「▶ 보냄」, 받는 PLC 에 「◀ 받음」, 통신 모듈에 「⇄ 중계」 말풍선(프로토콜 · D 주소 범위 · 값)이 뜨고, 그 네트워크 케이블에 데이터가 흐르는 점선이 프로토콜 색으로 지나감', 'HMI 가 네트워크로 PLC 를 읽고 쓰는 동안 HMI 「⇆ 폴링」 · PLC 「◀ 받음」 말풍선과 케이블 흐름 표시', '📖 동작 원리(▶) 창에 통신 규약 설명 추가 — 🌐 Ethernet · 스위칭 허브 · HMI 는 Modbus TCP 패킷(MBAP 헤더 + PDU) 구조, 🔗 CAN/RS-485 모듈은 CAN 프레임 · RS-485 + Modbus RTU 비트 파형을 단계별 애니메이션으로 보여 줌'], en:['Communication animation: TX/RX/relay bubbles on PLCs, comm modules and HMIs with protocol, address range and values; animated data flow on network cables'] } },
   { ver:'Ver1.25', items:{ ko:['🪜 RUN 중 래더 고치기가 바로 반영 — 코일 주소 · 종류를 바꾸거나 랑을 지우면, 이제 아무 코일도 쓰지 않는 출력(Y) · 내부 릴레이(M)를 그 자리에서 끔(예: Y0 → Y1 로 바꾸면 Y0 이 켜진 채 남아 VC 연동 설비가 계속 돌던 문제). STOP → RUN 을 다시 누르지 않아도 됨', '실제 PLC 처럼 STOP 하면 모든 출력 Y 가 꺼지고(VC 연동 중이면 꺼진 상태를 한 번 보냄), RUN 을 시작하면 Y · M · 타이머 · 카운터 · 엣지 기억을 초기화'], en:['Online ladder edits during RUN apply immediately (outputs no longer driven are turned off); STOP turns all outputs off, RUN start initializes Y/M/T/C'] } },
@@ -10213,7 +10214,7 @@ const RELEASE_NOTES = [
   { ver:'Ver1.21', items:{ ko:['🪜 래더 화면을 도면처럼 깔끔하게 — 왼쪽 모선 · 접점 사이 가로선 · OR 분기의 위아래 세로선 · 코일까지 선이 끊김 없이 검정 한 색으로 이어짐(흰 선 · 흐린 회색 선 없앰), 접점 · 코일 기호도 검정, 코일은 첫 줄 높이에 맞춤', '이름(코멘트)이 없는 접점도 같은 높이에 놓여 가로선이 꺾이지 않음', '편집 단추(+ · +비교 · ✕OR · ✕ · ⇄ · + OR · 직렬 접점 · + 출력 분기)는 마우스를 올린 랑에서만 보임 — 위 「✏️ 편집 단추 보기」 로 늘 보이게 바꿀 수 있음', 'RUN 중 전류가 흐르는 접점은 초록색 그대로'], en:['Cleaner ladder drawing: continuous black wires, rails and OR branches; edit buttons appear on hover'] } },
   { ver:'Ver1.20', items:{ ko:['🖥 전기기능장 공개 1 ~ 10 에 PLC 예상 과제 · 모범 래더(답안) · 타임차트 · 자동 채점 추가 — 공개문제에는 PLC 과제가 없어(시험 당일 제시) 기출 유형으로 문제마다 하나씩: ① 지연 · 한시 동작 + 램프 시험 ② 누른 횟수 표시(카운터) · 입력 잠금 ③ Y-Δ 기동 표시 + 비상 경보 ④ 정역 인터록 · 운전 표시 ⑤ 순차 점등 · 역순 소등 + 플리커 ⑥ 순환 점등(링 카운터) ⑦ 선입력 우선 ⑧ 후입력 우선 + 지연 표시 · 경보 ⑨ 컨베이어 3 개 세기 ⑩ 셀렉터 모드 토글 · 3 번 누름', '배선도(📐) 의 동작 설명 · 타임차트에 PLC 과제, 📘 모범 래더 = 답안, ✅ 채점에 PLC 동작 6 ~ 9 항목', '예제 갤러리 「⚡ 기능사 · 기능장」 에서 기능장 문제를 열면 모범 배선 · 모범 래더가 들어간 채 전원이 켜져 PB_A ~ C · SS_A ~ C 로 바로 동작 확인'], en:['Expected PLC tasks with model ladder answers, time charts and auto-grading for master electrician problems 1-10'] } },
   { ver:'Ver1.19', items:{ ko:['왼쪽 부품 상자: 언어를 바꾸면(한국어 ↔ English) 그룹 제목이 두 칸씩 밀려 「시퀀스회로 실습」 자리에 「전기기능사」 내용이 보이는 등 제목과 부품이 뒤섞이던 문제 수정(Ver1.13 부터)', '부품 검색칸이 상자 밖으로 삐져나오던 것 수정, 아래 도움말은 「💡 도움말 ▸」 로 접어 두어 부품 목록이 넓게', '위 툴바를 한 줄로 — 「☰ 더보기」 를 맨 앞으로, 전력 투입 · 예제 갤러리 · RUN 은 늘 보이게'], en:['Palette group titles no longer shift after switching language', 'Search box fits the palette, help folded', 'Toolbar fits one row'] } },
-  { ver:'Ver1.18', items:{ ko:['🧰 위 툴바를 한 줄로 — 공유압 회로 작도실 · 실물 보기 · 공유압 실습 · 랙 배경 · 실물 케이블 · 실물 부품 · 안내를 「🧰 실습 도구 ▾」 로, 넘치면 「⋯ 더보기」', '🔍 부품 상자 검색(예: 타이머 · 실린더 · LS) — 맞는 부품만 보이고 그룹이 저절로 펼쳐짐', '🗺 미니맵 + ⛶ 화면 맞춤', '전선을 누르면 색 · 굵기 · 삭제 막대가 화면 위 가운데가 아니라 누른 자리 옆에 뜸', '연결 현황 범례가 아래 도크(AI 도우미 · 릴리즈 노트 …)와 겹치면 옆으로 비킴', '🤖 로봇 연동(아래 도크) — 같은 브라우저의 K군의 로봇 시뮬레이터와 PLC 출력 Y(8 개) → 로봇 DI0~7, 로봇 DO0~7 → PLC 입력 X(시작 번호 선택)를 실시간으로 주고받음'], en:['One-row toolbar with a training-tools menu', 'Palette search', 'Minimap and fit-to-view', 'Wire tools open next to the click', 'Legend no longer overlaps the bottom dock', 'Live I/O link with the K robot simulator'] } },
+  { ver:'Ver1.18', items:{ ko:['🧰 위 툴바를 한 줄로 — 공유압 회로 작도실 · 실물 보기 · 공유압 실습 · 랙 배경 · 실물 케이블 · 실물 부품 · 안내를 「🧰 실습 도구 ▾」 로, 넘치면 「⋯ 더보기」', '🔍 부품 상자 검색(예: 타이머 · 실린더 · LS) — 맞는 부품만 보이고 그룹이 저절로 펼쳐짐', '🗺 미니맵 + ⛶ 화면 맞춤', '전선을 누르면 색 · 굵기 · 삭제 막대가 화면 위 가운데가 아니라 누른 자리 옆에 뜸', '연결 현황 범례가 아래 도크(AI 도우미 · 릴리즈 노트 …)와 겹치면 옆으로 비킴', '🤖 로봇 연동(아래 도크) — 같은 브라우저의 한국폴리텍VII대학 메카트로닉스공학과 K군의 로봇 시뮬레이터와 PLC 출력 Y(8 개) → 로봇 DI0~7, 로봇 DO0~7 → PLC 입력 X(시작 번호 선택)를 실시간으로 주고받음'], en:['One-row toolbar with a training-tools menu', 'Palette search', 'Minimap and fit-to-view', 'Wire tools open next to the click', 'Legend no longer overlaps the bottom dock', 'Live I/O link with the K robot simulator'] } },
   { ver:'Ver1.17', items:{ ko:['⛶ 화면 맞춤 버튼(오른쪽 아래 확대율 옆) — 놓인 부품이 모두 한 화면에 들어오게, 시퀀스 실습보드 · 공유압 실습판 · 랙을 놓거나 예제 · 파일을 열면 저절로 맞춤', '배선이 많을 때 부드럽게 — 끌기 · 휠 확대 중에는 전선 그림자를 잠깐 끔', '부품 상자 묶음 개수 배지 자동 계산'], en:['Fit-to-view button, automatic fit when a big training board is placed', 'Smoother dragging and zooming with many wires', 'Palette group counts computed automatically'] } },
   { ver:'Ver1.16', items:{ ko:['🔩 제어판 실습실: 배선을 마친 뒤 빈 소켓을 누르면 그 기기(MC · EOCR · 릴레이 · 타이머 · 플리커 · FLS)가 하나씩 꽂힘 — 소켓에 마우스를 올리면 테두리 표시, 위 「🔩 기기 꽂기」 버튼은 남은 개수를 보여 주고 한 번에 모두 꽂기 / 빼기', '문제를 열면 메시지 창에 꽂는 방법 안내'], en:['Control panel lab: click an empty socket to plug in that device; the toolbar button plugs or unplugs all and shows how many remain'] } },
   { ver:'Ver1.15', items:{ ko:['🖥 제어판 실습실 위쪽에 「PLC 기종」 선택 — 판 PLC 를 LS XGB(기본 · 기능장 시험장), 미쓰비시, 지멘스, 옴론 중에서 고르면 판 PLC 의 단자 이름(P00 · X0 · I0.0 · 0.00 …)과 래더 편집기 주소 표기가 그 회사 방식으로 바뀜(래더 내용은 그대로)', '🔗 메인 화면에 놓아 둔 PLC(LS · 미쓰비시 · 지멘스 · 옴론)를 골라 그 PLC 의 래더로 제어판을 돌릴 수 있음 — 판 입력 8 점 · 출력 8 점을 그 PLC 의 첫 입력 · 출력 8 점에 연결, 채점도 그 래더로', '왼쪽 메뉴: 공압 · 유압 실습 설명이 전기기능장 칸에 섞여 보이던 문제 수정, 공개문제 카드 간단히(부품 목록은 마우스를 올리면)'], en:['PLC model selector on the control panel lab (LS XGB default, Mitsubishi, Siemens, Omron) changes terminal names and ladder addressing', 'Drive the panel from any PLC already placed on the main canvas', 'Fixed pneumatic lab text appearing inside the master electrician menu'] } },
@@ -10235,7 +10236,7 @@ const RELEASE_NOTES = [
   { ver:'Ver0.999', items:{ ko:['실린더에 부착된 리밋스위치·근접센서를 실린더 아래에 매달도록 변경 — 위쪽 모듈 랙 회로·배선을 가리지 않음, 롤러가 위를 향해 로드 끝 캡에 아래에서 눌림', '0~49% 위치는 롤러가 스위치 왼쪽, 50~100%는 오른쪽 — 두 스위치가 서로와 실린더 배관구를 가리지 않음', '실습 배치와 예제에서 실린더를 다시 판 위쪽으로 올려 공간 정리'], en:['Mounted limit switches / proximity sensors now hang under the cylinder so they no longer cover the rack wiring above', 'Roller side follows position so switches and ports stay visible'] } },
   { ver:'Ver0.998', items:{ ko:['공압·유압 실습을 실제 실습장치처럼 — 리밋스위치(롤러 레버)·근접센서가 실린더 위에 직접 부착되어, 로드 끝 캡이 롤러를 밀면 레버가 눌리고 초록 LED가 켜짐', '부착된 센서 본체를 실린더 방향으로 끌어 감지 위치(0~100%) 조정 — 모듈 위에 0% 같은 위치 표시, 저장 파일에 함께 저장', '판·랙 위 배선을 실물처럼: 바나나 플러그 전기 케이블이 늘어진 곡선, 공압은 파란 우레탄 호스·유압은 검정 고압 호스(화면 위 🔌 실물 케이블 버튼으로 직각 배선과 전환)', '실린더에 고정 브래킷·타이로드·푸시인 피팅 표시, 판에 그림자로 입체감', '실습 예제 7개를 새 배치(센서가 실린더 위에 올라가는 자리)로 다시 만듦'], en:['Lab benches look like the real trainer: limit switches / proximity sensors mounted on the cylinder, pushed by the rod-end cap', 'Drag a mounted sensor along the cylinder to change its sensing position', 'Realistic sagging banana-plug cables and air/oil hoses on the bench (toggle with the cable button)', 'Cylinder brackets, tie rods and push-in fittings'] } },
   { ver:'Ver0.997', items:{ ko:['공압·유압 실습 실린더에 센서 레일 추가 — 로드 끝이 지나가는 구간 위 알루미늄 레일에 연결된 리밋스위치(롤러 레버)·근접센서가 실제 부착 위치에 붙어 보이고, 로드 끝이 닿으면 레버가 눌리며 초록색으로 켜짐', '레일 위 스위치를 마우스로 끌어 감지 위치를 0~100% 어디로든 옮길 수 있음(예: 50%에서 되돌아오는 회로) — 리밋스위치 모듈에도 \"📍 실린더 A · 50% (중간)\"처럼 위치 표시, 저장 파일에 함께 저장', '감지할 실린더를 다시 고르면 위치는 그 끝(후진 끝 0% / 전진 끝 100%)으로 돌아감'], en:['Sensor rail on lab cylinders showing attached limit switches/proximity sensors at their real position, lit when the rod end reaches them', 'Drag a switch along the rail to change its sensing position (0-100%)'] } },
-  { ver:'Ver0.996', items:{ ko:['부품 상자 맨 위에 🧰 시퀀스회로 실습 → 💨 공압제어 실습 → 🛢️ 유압제어 실습 순서로 표시, 각 탭에 사용 순서 설명 추가', '실습장치 판·모듈 랙에 올린 부품은 배선 중 끌려가지 않도록 고정 — 옮길 때는 부품 왼쪽 위 청록색 ✎ 버튼을 끌기(그냥 누르면 이름 바꾸기), 판·랙은 위쪽 손잡이로만 이동', '공압·유압 전기 유닛(비상정지·푸시버튼·릴레이·타이머·카운터·리밋스위치) 접점마다 접점 기호 + NO(초록)/NC(빨강) 표시, 접점이 닫히면 노랗게 켜짐', '예제 갤러리 맨 앞에 실습장치 예제 8개 — 공압: 두 실린더 순차(A+ A− B+ B−, 선생님 제공) · 자기유지 · 자동 1회 왕복 · 연속 5회(카운터) · 3초 정지 후 복귀(타이머) · 디지털 트윈 / 유압: 4/3 밸브 자동 1회 / 시퀀스: 전동기 자기유지(EZT)', '⑦ 탭에 🧊 3D 모델(CAD 디지털 트윈) 부품 — K군의 CAD에서 디지털 트윈(.json)으로 저장한 모델을 불러와 부품마다 Y출력 ON 이동 · 실린더 위치 따라 이동 · Y출력 ON 회전, 끌어서 시점 회전·휠 확대'], en:['Lab tabs first with how-to notes', 'Parts on a board/rack are locked; drag the ✎ button to move', 'NO/NC contact marks on lab units, lit while closed', '8 lab examples in the gallery', '3D model part (CAD digital twin) driven by Y outputs or cylinders'] } },
+  { ver:'Ver0.996', items:{ ko:['부품 상자 맨 위에 🧰 시퀀스회로 실습 → 💨 공압제어 실습 → 🛢️ 유압제어 실습 순서로 표시, 각 탭에 사용 순서 설명 추가', '실습장치 판·모듈 랙에 올린 부품은 배선 중 끌려가지 않도록 고정 — 옮길 때는 부품 왼쪽 위 청록색 ✎ 버튼을 끌기(그냥 누르면 이름 바꾸기), 판·랙은 위쪽 손잡이로만 이동', '공압·유압 전기 유닛(비상정지·푸시버튼·릴레이·타이머·카운터·리밋스위치) 접점마다 접점 기호 + NO(초록)/NC(빨강) 표시, 접점이 닫히면 노랗게 켜짐', '예제 갤러리 맨 앞에 실습장치 예제 8개 — 공압: 두 실린더 순차(A+ A− B+ B−, 선생님 제공) · 자기유지 · 자동 1회 왕복 · 연속 5회(카운터) · 3초 정지 후 복귀(타이머) · 디지털 트윈 / 유압: 4/3 밸브 자동 1회 / 시퀀스: 전동기 자기유지(EZT)', '⑦ 탭에 🧊 3D 모델(CAD 디지털 트윈) 부품 — 한국폴리텍VII대학 메카트로닉스공학과 K군의 CAD에서 디지털 트윈(.json)으로 저장한 모델을 불러와 부품마다 Y출력 ON 이동 · 실린더 위치 따라 이동 · Y출력 ON 회전, 끌어서 시점 회전·휠 확대'], en:['Lab tabs first with how-to notes', 'Parts on a board/rack are locked; drag the ✎ button to move', 'NO/NC contact marks on lab units, lit while closed', '8 lab examples in the gallery', '3D model part (CAD digital twin) driven by Y outputs or cylinders'] } },
   { ver:'Ver0.995', items:{ ko:['ST(구조화 텍스트)에 CASE ~ OF ~ END_CASE 분기 추가 — 값 1개, 여러 값(2, 3), 범위(10..20), ELSE 지원', 'ST에 VAR ~ END_VAR 지역변수 선언 추가 — BOOL/INT/DINT/TIME (스캔 사이에 값 유지)', 'ST에 상승·하강 엣지 함수블록 R_TRIG / F_TRIG 추가 — 상승1(CLK := X0); IF 상승1.Q THEN ...', '래더·IL에 펄스 출력 명령 PLSY(주파수 Hz, 펄스 수, Y출력) 추가 — Y출력에 배선된 서보/스텝·전동실린더 PULSE 입력만 지정한 펄스 수만큼 움직임(스캔 주기와 무관하게 최대 100kHz)'], en:['ST: CASE..OF..END_CASE', 'ST: VAR..END_VAR locals (BOOL/INT/DINT/TIME)', 'ST: R_TRIG / F_TRIG edge function blocks', 'Ladder/IL: PLSY pulse-train output to wired servo/stepper and electric cylinder'] } },
   { ver:'Ver0.994', items:{ ko:['부품 상자 맨 아래에 「⑪ 공압제어 실습」 「⑫ 유압제어 실습」 탭 추가(기본 접힘) — 학교 전기-공압/전기-유압 실습장치 구성', '상단 랙 모듈: DC24V 전원·비상정지·푸시버튼(램프 내장)·릴레이(K1~K3 4c)·디지털 타이머(ON/OFF 딜레이)·카운터·부저&램프 — +24V/0V 버스 점퍼 연결', '프로파일 판 부품: FRL·분배기·복동/단동 실린더·5/2 양솔·5/2 편솔·3/2 편솔·5/3 양솔·리밋스위치·근접센서 / 유압 파워유닛·4/3 솔레노이드(중립 형식 선택)·4/2 편솔·4/2 양솔·유압 실린더 등', '「실습장치 배치」 카드 한 번으로 랙+판+배관까지 사진처럼 자동 구성, 리밋스위치는 실린더 끝 위치를 자동 감지', '전력 투입만으로(RUN 없이) 릴레이·타이머·카운터·밸브·실린더가 실제처럼 동작, 공압(하늘색)/유압(황갈색) 배관 구분'], en:['Electro-pneumatic / electro-hydraulic lab tabs'] } },
   { ver:'Ver0.993', items:{ ko:['확장 카드 크기를 회사별 PLC 높이에 맞춤 — PLC 오른쪽에 틈 없이 딱 붙음(LS·미쓰비시·지멘스·옴론 카드 폭도 회사별로 다름)', '카드를 PLC 쪽으로 끌어오면 자석처럼 붙고(초록 테두리) 슬롯 번호가 정해짐 · 멀리 떼면 분리(미장착)', 'PLC를 옮기면 장착된 카드도 함께 이동', '같은 회사 PLC 없이 카드를 놓으면 알림 창 — 꼭 같은 제조회사 PLC를 선택하도록 안내, 버튼 한 번으로 맞는 PLC 배치·장착', '다른 회사 PLC에 붙이려 하면 빨간 테두리와 경고 문구, 미장착 카드는 빨간 점선과 「PLC에 장착하세요」 표시'], en:['Expansion cards sized to each vendor PLC and docked flush; magnetic snap; no-PLC notice'] } },
@@ -12225,7 +12226,7 @@ init();
   function openSeqGroup(){ const g = q('.palette-group.sq-pgroup'); if (g && g.classList.contains('collapsed')){ g.classList.remove('collapsed'); seqOpened = g; } }
   /* ---------------- 안내 내용 ---------------- */
   const S_EMB = [
-    { title:'👋 K군의 임베디드 시뮬레이터에 오신 것을 환영합니다', html:`브라우저만으로 <b>부품 배치 → 배선 → 코딩 → 실행</b>까지 실제 아두이노 실습처럼 해 볼 수 있는 프로그램입니다.<br><br>
+    { title:'👋 한국폴리텍VII대학 메카트로닉스공학과 K군의 임베디드 시뮬레이터에 오신 것을 환영합니다', html:`브라우저만으로 <b>부품 배치 → 배선 → 코딩 → 실행</b>까지 실제 아두이노 실습처럼 해 볼 수 있는 프로그램입니다.<br><br>
       지금부터 화면의 주요 기능을 <b>순서대로</b> 짚어 드립니다(약 2분).<br>
       <span class="kg-key">→</span> 다음 · <span class="kg-key">←</span> 이전 · <span class="kg-key">Esc</span> 닫기` },
     { sel:'.palette', title:'① 부품 상자', html:`왼쪽 목록에서 부품을 <b>캔버스로 끌어다 놓거나 클릭</b>하면 배치됩니다.<br>
@@ -12259,7 +12260,7 @@ init();
   ];
 
   const S_PLC = [
-    { title:'👋 K군의 PLC 시뮬레이터에 오신 것을 환영합니다', html:`LS · 미쓰비시 · 지멘스 · 옴론 PLC와 센서·밸브·모터·시퀀스 기기를 배치하고 <b>배선 → 래더 프로그램 → RUN</b>까지 실제처럼 실습하는 프로그램입니다.<br><br>
+    { title:'👋 한국폴리텍VII대학 메카트로닉스공학과 K군의 PLC 시뮬레이터에 오신 것을 환영합니다', html:`LS · 미쓰비시 · 지멘스 · 옴론 PLC와 센서·밸브·모터·시퀀스 기기를 배치하고 <b>배선 → 래더 프로그램 → RUN</b>까지 실제처럼 실습하는 프로그램입니다.<br><br>
       주요 기능을 순서대로 안내합니다(약 2분).<br><span class="kg-key">→</span> 다음 · <span class="kg-key">←</span> 이전 · <span class="kg-key">Esc</span> 닫기` },
     { sel:'.palette', title:'① 부품 상자', html:`부품을 <b>캔버스로 끌어다 놓거나 클릭</b>하면 배치됩니다. 그룹 이름을 눌러 펼치세요.<br>
       · <b>시퀀스회로 실습</b> — 교재 실습장치 부품<br>
@@ -12294,7 +12295,7 @@ init();
   ];
 
   const S_ITS = [
-    { title:'👋 K군의 통합 시뮬레이터에 오신 것을 환영합니다', html:`<b>아두이노 시뮬레이터 + PLC 시뮬레이터</b>를 하나로 합친 프로그램입니다. 두 화면을 오가며 쓰고, 릴레이 인터페이스로 <b>아두이노 ↔ PLC 신호를 연동</b>할 수 있습니다.<br><br>
+    { title:'👋 한국폴리텍VII대학 메카트로닉스공학과 K군의 통합 시뮬레이터에 오신 것을 환영합니다', html:`<b>아두이노 시뮬레이터 + PLC 시뮬레이터</b>를 하나로 합친 프로그램입니다. 두 화면을 오가며 쓰고, 릴레이 인터페이스로 <b>아두이노 ↔ PLC 신호를 연동</b>할 수 있습니다.<br><br>
       주요 기능을 순서대로 안내합니다(약 2분).<br><span class="kg-key">→</span> 다음 · <span class="kg-key">←</span> 이전 · <span class="kg-key">Esc</span> 닫기` },
     { sel:'#modeSwitch', title:'① 모드 전환', html:`<b>아두이노</b> 화면과 <b>PLC</b> 화면을 바꿉니다. 두 화면의 작업은 각각 그대로 유지됩니다.<br>
       PLC 모드에서는 PLC 시뮬레이터의 모든 기능(래더 · 시퀀스 실습장치 · 확장 카드 · AI 도우미 등)을 그대로 쓸 수 있습니다.` },
@@ -12575,7 +12576,7 @@ XGB / XG5000 (LS ELECTRIC), MELSEC / GX Works (Mitsubishi Electric), SIMATIC / S
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 
-/* [PLC Ver1.18] 🤖 로봇 연동 — 같은 브라우저에 열어 둔 K군의 로봇 시뮬레이터와 신호 주고받기(BroadcastChannel 'k-sim-bus')
+/* [PLC Ver1.18] 🤖 로봇 연동 — 같은 브라우저에 열어 둔 한국폴리텍VII대학 메카트로닉스공학과 K군의 로봇 시뮬레이터와 신호 주고받기(BroadcastChannel 'k-sim-bus')
    PLC 출력 Y(시작 번호부터 8 개) → 로봇 DI0~DI7, 로봇 DO0~DO7 → PLC 입력 X(시작 번호부터 8 개, 실제 배선 대신 들어감) */
 (function(){
   if (!window.KUI || !KUI.bus || !KUI.bus.ok || typeof applyForceToMem !== 'function' || typeof getPlcMem !== 'function') return;
@@ -12613,7 +12614,7 @@ XGB / XG5000 (LS ELECTRIC), MELSEC / GX Works (Mitsubishi Electric), SIMATIC / S
         <span>PLC 출력 → 로봇 DI0~7</span><select id="rlY">${[0, 8].map(n => `<option value="${n}" ${R.yBase === n ? 'selected' : ''}>${disp('Y' + n)} ~ ${disp('Y' + (n + 7))}</option>`).join('')}</select>
         <span>로봇 DO0~7 → PLC 입력</span><select id="rlX">${[0, 8].map(n => `<option value="${n}" ${R.xBase === n ? 'selected' : ''}>${disp('X' + n)} ~ ${disp('X' + (n + 7))}</option>`).join('')}</select></div>
       <div id="rlLive" style="font-family:monospace"></div>
-      <div style="color:var(--text-dim);margin-top:6px">같은 브라우저에서 <b>K군의 로봇 시뮬레이터</b>를 열고 🔌 I/O 신호 탭의 「🔗 PLC 시뮬레이터와 연동」을 켜세요. 로봇 프로그램의 「DI 기다리기」 · 「DO 켜기」 줄과 래더가 서로 신호를 주고받습니다. 로봇 입력으로 쓰는 X 는 실제 배선 대신 로봇 값이 들어갑니다.</div>
+      <div style="color:var(--text-dim);margin-top:6px">같은 브라우저에서 <b>한국폴리텍VII대학 메카트로닉스공학과 K군의 로봇 시뮬레이터</b>를 열고 🔌 I/O 신호 탭의 「🔗 PLC 시뮬레이터와 연동」을 켜세요. 로봇 프로그램의 「DI 기다리기」 · 「DO 켜기」 줄과 래더가 서로 신호를 주고받습니다. 로봇 입력으로 쓰는 X 는 실제 배선 대신 로봇 값이 들어갑니다.</div>
       <div style="margin-top:6px"><button class="btn ghost" id="rlPing">📡 로봇 시뮬레이터 찾기</button> <span id="rlPingRes"></span></div>`;
     body.querySelector('#rlOn').onchange = (e) => { R.on = e.target.checked; save(); live(); };
     body.querySelector('#rlPlc').onchange = (e) => { R.plc = e.target.value; save(); render(); };
@@ -18154,7 +18155,7 @@ XGB / XG5000 (LS ELECTRIC), MELSEC / GX Works (Mitsubishi Electric), SIMATIC / S
      | {"type":"MOV","src":"K100","dst":"D0"} | {"type":"ADD"|"SUB"|"MUL"|"DIV","src1":"D0","src2":"K1","dst":"D1"} | {"type":"INC"|"DEC","dst":"D0"}
 타이머/카운터 접점은 {"addr":"T0"} / {"addr":"C0"}. 같은 Y 출력을 OUT 코일로 두 번 쓰지 마세요(이중 코일).`;
   function systemPrompt(mode){
-    const base = `당신은 한국 직업계 고등학교 PLC·시퀀스 수업을 돕는 조교입니다. 사용자는 브라우저 기반 "K군의 PLC 시뮬레이터"를 쓰고 있습니다.
+    const base = `당신은 한국 직업계 고등학교 PLC·시퀀스 수업을 돕는 조교입니다. 사용자는 브라우저 기반 "한국폴리텍VII대학 메카트로닉스공학과 K군의 PLC 시뮬레이터"를 쓰고 있습니다.
 LS ELECTRIC XGB / 미쓰비시 MELSEC-Q / 지멘스 S7-1200 / 옴론 CP1E PLC와 회사별 확장 카드(릴레이·TR 싱크/소스·SSR(트라이악) 출력, AD/DA)를 지원합니다.
 확장 카드: 출력카드 슬롯k → Y(16k)~Y(16k+15). AD카드 슬롯k → D(16+4(k-1))~ 디지털값(LS·미쓰비시 0~4000, 지멘스 0~27648, 옴론 0~6000), DA카드 슬롯k → 같은 D 범위 값을 0~10V로 출력.
 TR 싱크(NPN)는 COM=0V, TR 소스(PNP)는 COM=+24V, SSR은 AC 부하 전용, 릴레이는 AC/DC 모두 가능.
@@ -20612,7 +20613,7 @@ body.lab-photo #wireCanvas .rc-fit{r:7px; fill:#e9edf0; stroke:#3d444a; stroke-w
     if (win){
       doc = win.document;
       if (doc.getElementById('fdHost') && win.__fdApp){ win.focus(); return win.__fdApp; }
-      doc.open(); doc.write(`<!doctype html><html><head><meta charset="utf-8"><title>공유압 회로 작도실 — K군의 시뮬레이터</title><style>html,body{margin:0;height:100%;overflow:hidden;background:#eef1f4}</style></head><body><div id="fdHost" style="position:fixed;inset:0"></div></body></html>`); doc.close();
+      doc.open(); doc.write(`<!doctype html><html><head><meta charset="utf-8"><title>공유압 회로 작도실 — 한국폴리텍VII대학 메카트로닉스공학과 K군의 시뮬레이터</title><style>html,body{margin:0;height:100%;overflow:hidden;background:#eef1f4}</style></head><body><div id="fdHost" style="position:fixed;inset:0"></div></body></html>`); doc.close();
       host = doc.getElementById('fdHost');
     } else {
       const ov = document.createElement('div'); ov.id = 'fdOverlay'; ov.style.cssText = 'position:fixed;inset:16px;z-index:9600;border:2px solid #1f6fb8;border-radius:8px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.6)';
@@ -20634,7 +20635,7 @@ body.lab-photo #wireCanvas .rc-fit{r:7px; fill:#e9edf0; stroke:#3d444a; stroke-w
   setTimeout(addBtn, 1000);
 })();
 
-/* [PLC Ver0.996] 🧊 3D 모델 (CAD 디지털 트윈) — K군의 CAD에서 "디지털 트윈 (.json)"으로 저장한 부품/어셈블리를 불러와
+/* [PLC Ver0.996] 🧊 3D 모델 (CAD 디지털 트윈) — 한국폴리텍VII대학 메카트로닉스공학과 K군의 CAD에서 "디지털 트윈 (.json)"으로 저장한 부품/어셈블리를 불러와
    PLC 신호로 움직여 봅니다. 기구 설계(CAD) → 배선·시퀀스 제어(PLC)를 한 화면에서 확인하는 교육용 기능입니다.
    - 3D 라이브러리 없이 캔버스에 직접 그립니다(면 밝기만 계산하는 단순 렌더링, 삼각형 약 4천 개).
    - 부품마다 동작: 없음 · Y출력 ON이면 이동(축·거리·속도) · 실린더 위치 따라 이동(실린더 0~100% × 거리) · Y출력 ON이면 회전(축·rpm)
@@ -20662,7 +20663,7 @@ body.lab-photo #wireCanvas .rc-fit{r:7px; fill:#e9edf0; stroke:#3d444a; stroke-w
         <button type="button" onclick="twinSetup('${id}')">⚙ 동작 설정</button>
         <button type="button" onclick="twinResetView('${id}')" title="처음 시점">⟲</button>
       </div>
-      <div class="twin-info" id="${id}_info">K군의 CAD → 파일 저장 → "디지털 트윈 (.json)"으로 저장한 파일을 불러오세요.</div>
+      <div class="twin-info" id="${id}_info">한국폴리텍VII대학 메카트로닉스공학과 K군의 CAD → 파일 저장 → "디지털 트윈 (.json)"으로 저장한 파일을 불러오세요.</div>
       <input type="hidden" data-persist="twin" id="${id}_data" value="">
       <div class="comp-label">${labelOf(def)}</div>
     </div>`;
@@ -20671,7 +20672,7 @@ body.lab-photo #wireCanvas .rc-fit{r:7px; fill:#e9edf0; stroke:#3d444a; stroke-w
   try {
     const cat = PALETTE_CATEGORIES.find(c => c.key === 'robot');
     if (cat && !cat.types.includes('twin-3d')){ cat.types.push('twin-3d'); cat.titleKo = '⑦ 3D 로봇(OLP) · 3D 모델'; cat.titleEn = '⑦ 3D Robot (OLP) · 3D Model'; }
-    if (typeof COMP_HELP_BLURB !== 'undefined') COMP_HELP_BLURB['twin-3d'] = { ko:'K군의 CAD에서 [파일 저장 → 디지털 트윈 (.json)]으로 저장한 부품·어셈블리를 불러와, 부품마다 PLC Y출력이나 실린더 위치에 따라 움직이게 합니다. ⚙ 동작 설정에서 부품별로 이동/회전을 정하고, 캔버스를 끌어 시점을 돌립니다(휠: 확대).', en:'Load a part/assembly saved from K-CAD as "Digital twin (.json)" and move each part from PLC Y outputs or a cylinder position.' };
+    if (typeof COMP_HELP_BLURB !== 'undefined') COMP_HELP_BLURB['twin-3d'] = { ko:'한국폴리텍VII대학 메카트로닉스공학과 K군의 CAD에서 [파일 저장 → 디지털 트윈 (.json)]으로 저장한 부품·어셈블리를 불러와, 부품마다 PLC Y출력이나 실린더 위치에 따라 움직이게 합니다. ⚙ 동작 설정에서 부품별로 이동/회전을 정하고, 캔버스를 끌어 시점을 돌립니다(휠: 확대).', en:'Load a part/assembly saved from K-CAD as "Digital twin (.json)" and move each part from PLC Y outputs or a cylinder position.' };
     if (typeof buildPalette === 'function') buildPalette();
   } catch(e){}
 
@@ -20709,7 +20710,7 @@ body.lab-photo #wireCanvas .rc-fit{r:7px; fill:#e9edf0; stroke:#3d444a; stroke-w
       rd.onload = () => {
         try {
           const o = JSON.parse(rd.result);
-          if (o.format !== 'kcad-twin' || !Array.isArray(o.parts)) throw new Error('K군의 CAD "디지털 트윈 (.json)" 파일이 아닙니다');
+          if (o.format !== 'kcad-twin' || !Array.isArray(o.parts)) throw new Error('한국폴리텍VII대학 메카트로닉스공학과 K군의 CAD "디지털 트윈 (.json)" 파일이 아닙니다');
           window.twinSetModel(id, o);
         } catch(e){ alert('불러오지 못했습니다: ' + e.message); }
       };
@@ -20902,7 +20903,7 @@ body.lab-photo #wireCanvas .rc-fit{r:7px; fill:#e9edf0; stroke:#3d444a; stroke-w
     { key:'pn_ABBA', category:'pneu', nameKo:'공압 ⓗ 순차 A+ → B+ → B− → A− (스텝 릴레이)',
       descKo:'릴레이 하나가 한 단계를 기억하는 캐스케이드 회로. PB1 → K1(A+) → S2에서 K2(B+) → S4에서 K3(B−) → S3에서 RY2 K1(A−) → S1에서 RY2 K2가 켜져 K1 자기유지를 끊고 전체 리셋. 각 단계의 NC 접점(41-42)으로 앞 단계 밸브를 끊어 양솔 밸브에 두 코일이 동시에 들어가지 않게 했습니다. 운전 중 L1, PB2 = 정지.' },
     { key:'pn_twin', category:'pneu', nameKo:'디지털 트윈 ⓐ CAD 모델을 실린더로 움직이기 (A+ A− B+ B−)',
-      descKo:'공압 ⓐ와 같은 회로에 K군의 CAD에서 내보낸 3D 모델(플랜지+핀)을 붙였습니다. 핀은 실린더 A 위치를 따라 위로 35mm, 플랜지는 실린더 B를 따라 X로 40mm 움직입니다. ⚡ 전력 투입 → PB1. 3D 모델의 ⚙ 동작 설정에서 연결을 바꿔 보고, 내 CAD 파일(파일 저장 → 디지털 트윈)을 📂로 불러와 보세요.' },
+      descKo:'공압 ⓐ와 같은 회로에 한국폴리텍VII대학 메카트로닉스공학과 K군의 CAD에서 내보낸 3D 모델(플랜지+핀)을 붙였습니다. 핀은 실린더 A 위치를 따라 위로 35mm, 플랜지는 실린더 B를 따라 X로 40mm 움직입니다. ⚡ 전력 투입 → PB1. 3D 모델의 ⚙ 동작 설정에서 연결을 바꿔 보고, 내 CAD 파일(파일 저장 → 디지털 트윈)을 📂로 불러와 보세요.' },
     { key:'hy_cycle', category:'hyd', nameKo:'유압 ⓐ 4/3 밸브 자동 1회 — 전진 → 후진 → 중립 정지',
       descKo:'⚡ 전력 투입(파워 유닛 펌프 기동됨) → PB1: K1 자기유지 → Y1(전진). 전진 끝 S2(COM-NO)가 K2를 켜면 K2 NC가 K1을 끊고 K2 NO로 Y2(후진), K2는 자기유지. 후진 끝 S1(COM-NC)이 열려 K2가 풀리면 4/3 밸브가 스프링 중립으로 돌아가 정지합니다.' },
     { key:'hy_jog', category:'hyd', nameKo:'유압 ⓑ 인칭(촌동) 운전 — 누르는 동안만 움직임',
