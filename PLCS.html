@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<title>한국폴리텍VII대학 메카트로닉스공학과 K군의 PLC 시뮬레이터 Ver1.28</title>
+<title>한국폴리텍VII대학 메카트로닉스공학과 K군의 PLC 시뮬레이터 Ver1.32</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
   :root{
@@ -2331,7 +2331,7 @@ html.sk #cv{border-left:2px dashed rgba(59,56,51,.3)}
   <div class="brand">
     <div class="brand-mark">P1</div>
     <div class="brand-text">
-      <b data-i18n="brand.title">한국폴리텍VII대학 메카트로닉스공학과 K군의 PLC 시뮬레이터 Ver1.28</b>
+      <b data-i18n="brand.title">한국폴리텍VII대학 메카트로닉스공학과 K군의 PLC 시뮬레이터 Ver1.32</b>
       <span data-i18n="brand.subtitle">Multi-Vendor PLC / HMI Virtual Commissioning</span>
     </div>
   </div>
@@ -2516,11 +2516,11 @@ html.sk #cv{border-left:2px dashed rgba(59,56,51,.3)}
    에이전트·실제 산업통신 프로토콜은 다음 버전으로 미룹니다(팔레트에는 자리를 잡아
    두고 "다음 버전에서 지원" 안내만 뜨게 해 확장 지점을 명확히 남겨둡니다).
    ============================================================ */
-const APP_VERSION = 'Ver1.28';
+const APP_VERSION = 'Ver1.32';
 
 /* ---------------- i18n ---------------- */
 const STRINGS = {
-  "brand.title": { ko: "한국폴리텍VII대학 메카트로닉스공학과 K군의 PLC 시뮬레이터 Ver1.28", en: "Korea Polytechnics VII Mechatronics · K's PLC Simulator Ver1.28" },
+  "brand.title": { ko: "한국폴리텍VII대학 메카트로닉스공학과 K군의 PLC 시뮬레이터 Ver1.32", en: "Korea Polytechnics VII Mechatronics · K's PLC Simulator Ver1.32" },
   "brand.subtitle": { ko: "Multi-Vendor PLC / HMI Virtual Commissioning", en: "Multi-Vendor PLC / HMI Virtual Commissioning" },
   "toolbar.newProject": { ko: "🆕 새 프로젝트", en: "🆕 New Project" },
   "toolbar.projectNameTitle": { ko: "프로젝트 이름", en: "Project name" },
@@ -10204,6 +10204,10 @@ setTimeout(plcCheckpoint, 600);
 
 /* ---------------- 릴리즈 노트 ---------------- */
 const RELEASE_NOTES = [
+  { ver:'Ver1.32', items:{ ko:['📚 시험 세트: 여러 문제(최대 10개)를 묶어 차례로 보기 — 문제마다 제한 시간이 끝나면 답안 자동 저장 후 다음 문제로 자동 이동(📤 제출로 일찍 넘어가기도 가능), 중간에 꺼져도 이어서 풀기', '🧑\u200d🏫 교사 모드 「📚 시험 세트」 탭: 정답 파일을 순서대로 넣어 「시험세트_이름.json」(학생용) + 「정답세트_이름.json」(교사용) 저장, 문제당 시간 설정', '✍ 학생은 이름만 적으면 시작(학번은 선택), 답안 파일 이름은 「홍길동_문제1_답안(A1).json」처럼 자동', '📊 채점: 정답세트 파일도 넣을 수 있고, 표 · CSV 에 세트 · 문제 순서 열 추가'], en:['Exam sets: up to 10 problems taken in order with auto-submit and auto-advance per time limit; set builder in teacher mode; answer files named by student and problem'] } },
+  { ver:'Ver1.31', items:{ ko:['📝 시험을 교사 채점 방식으로 변경: 학생은 시험 파일(.json)만 받아 풀고, 시간이 끝나면(또는 📤 제출) 답안 파일(.json)이 자동 저장됨 — 학생 PC 에서는 채점 · 점수 표시 · 연습 채점을 하지 않음', '🔑 교사 모드(비밀번호) — 「시험 만들기」와 「채점」은 교사 모드에서만 보임', '💾 시험 저장 시 번호별로 「시험_번호_제목.json」(학생용, 채점 순서 없음)과 「정답_번호_제목.json」(교사용) 두 파일 생성', '📊 채점: 정답 파일 여러 개(번호별) + 학생 답안 여러 개를 넣으면 시험별로 맞춰 하나씩 실행해 채점 → 표 · 문항별 점수 · CSV (예전 .kexam 도 정답 파일로 사용 가능)'], en:['Exams are now teacher-graded: students get a .json exam and auto-save a .json answer when time runs out; teacher mode (password) for making and grading with per-number answer-key files'] } },
+  { ver:'Ver1.30', items:{ ko:['✏ 시험: 학생이 직접 적는 「답」 문항(답 "질문" = 값 ±오차 · 글자 답) — 오실로스코프 측정 문제용, 시험 막대 「📄 문제 · ✏ 답」에서 입력 · 자동 저장, 채점함 재채점에도 반영', '🙈 시험 옵션 「코드 가리기(측정 문제용)」 — 시험 중 코드 창을 흐리게 하고 코드 내보내기 · 저장을 잠금', '📝 채점 명령 추가: 시리얼입력 "ON"(시리얼 모니터에서 보낸 것처럼), 확인 D9:% (PWM 듀티 %), 설정 센서#1 값(실제 눈금 값 · 50% 처럼 비율도), 확인 시리얼은 마지막 동작 뒤에 나온 글자만 봄'], en:['Exam: student-entered answers (for oscilloscope measurement), hide-code option, serial input / PWM duty / raw sensor value commands, 10 R4 exams'] } },
+  { ver:'Ver1.29', items:{ ko:['📝 시험 시스템 — 위쪽 「📝 시험」 단추: ①🧑\u200d🏫 시험 만들기(지금 화면을 시작 상태로 + 한글 채점 순서 「누르기 · 대기 · 확인」 + 제한 시간 → 시험 파일 .kexam), ②✍ 시험 보기(학번 · 이름 → 시간 막대 · 문제 보기 · 연습 채점 · 제출 → 자동 채점 + 답안 파일 .kres, 30초마다 자동 저장 · 이어서 풀기, 시험 중 예제 갤러리 잠금), ③📊 채점함(답안 여러 개를 교사 PC에서 다시 실행해 채점 → 학생 화면 점수와 비교 · 변조 의심 표시 · 점수표 CSV)', '🏷 부품 이름표 — 채점 순서에 쓰는 부품 이름(btn#1 · PB1 등)을 부품 위에 표시, 📚 예시 시험(자기유지 회로 래더) 내장'], en:['Exam system: make exams (start state + Korean grading script + time limit), take exams with auto-grading and result files, and a grading box that re-runs every answer with CSV export'] } },
   { ver:'Ver1.28', items:{ ko:['🏫 이름 변경 — 「K군의 …」 → 「한국폴리텍VII대학 메카트로닉스공학과 K군의 …」(창 제목 · 화면 위쪽 이름 · 안내 문구 · 저장 파일 정보 모두)'], en:['Renamed to “Korea Polytechnics VII Mechatronics · K’s …”'] } },
   { ver:'Ver1.27', items:{ ko:['📈 타이밍 차트 — 왼쪽 아래 「📈 타이밍 차트」 탭. PLC 를 고르고 결과를 볼 디바이스(X 입력 · Y 출력 · M · T 접점 · T 현재값 · C 접점 · C 현재값 · D · AI)를 골라 넣으면 스캔마다 기록해 시간축 파형으로 보여 줌 — 비트는 ON/OFF 파형, 워드는 계단 그래프와 값', '「래더에서 쓰는 것 모두」 단추로 래더 프로그램의 디바이스를 한 번에 추가, 디바이스 코멘트 · 벤더 표기(P00000 등) 함께 표시, 고른 목록은 PLC 마다 기억', '커서 A(클릭) · B(Shift+클릭)로 Δt 와 그 순간 값, 휠 = 확대/축소(0.5 s ~ 2 분), 끌기 = 지난 기록 보기, 트리거(고른 신호 ↑/↓ 에서 화면 고정 · 다시 대기), CSV 저장. 시간축은 PLC 시간(스캔 주기 합) — 일시정지 · 1스텝에서도 정확'], en:['Timing chart panel: pick devices (X/Y/M/T/C/D/AI, timer/counter values) and view them as waveforms per scan; cursors with Δt, zoom/scroll, edge trigger, CSV export'] } },
   { ver:'Ver1.26', items:{ ko:['📡 통신 애니메이션 — 통신 모듈(🌐 Ethernet = Modbus TCP · 🔗 CAN/RS-485)로 PLC 데이터 링크가 오갈 때 보내는 PLC 에 「▶ 보냄」, 받는 PLC 에 「◀ 받음」, 통신 모듈에 「⇄ 중계」 말풍선(프로토콜 · D 주소 범위 · 값)이 뜨고, 그 네트워크 케이블에 데이터가 흐르는 점선이 프로토콜 색으로 지나감', 'HMI 가 네트워크로 PLC 를 읽고 쓰는 동안 HMI 「⇆ 폴링」 · PLC 「◀ 받음」 말풍선과 케이블 흐름 표시', '📖 동작 원리(▶) 창에 통신 규약 설명 추가 — 🌐 Ethernet · 스위칭 허브 · HMI 는 Modbus TCP 패킷(MBAP 헤더 + PDU) 구조, 🔗 CAN/RS-485 모듈은 CAN 프레임 · RS-485 + Modbus RTU 비트 파형을 단계별 애니메이션으로 보여 줌'], en:['Communication animation: TX/RX/relay bubbles on PLCs, comm modules and HMIs with protocol, address range and values; animated data flow on network cables'] } },
@@ -11506,11 +11510,11 @@ init();
     const bar = $('header .toolbar'); if (!bar || bar.dataset.kuiG) return; bar.dataset.kuiG = '1';
     if (IS_PLC){
       group(bar, ['#btnFluidDraw', '#btnRealLook', '#btnFluidLab', '#rackThemeBtn', '#labRealCableBtn', '#labPhotoBtn'].map($).concat([byClick('openHelpAbout')]), '🧰 실습 도구 ▾', $('#kGuideBtn'));
-      KUI.overflow(bar, { keep: '.kui-more,#btnRun,#btnUndo,#btnRedo,[onclick^="saveProjectToFile"],#btnPause,:has(> input[type=checkbox]),[onclick^="openExampleGallery"]', label: '☰ 더보기', first: true });
+      KUI.overflow(bar, { keep: '.kui-more,#btnRun,#btnUndo,#btnRedo,[onclick^="saveProjectToFile"],#btnPause,:has(> input[type=checkbox]),[onclick^="openExampleGallery"],#kxBtn', label: '☰ 더보기', first: true });
     } else {
       const tools = [byClick('clearSerial'), byClick('openBomList'), byClick('openSchematicView'), $('#btnPcbArt'), $('#btnVirtualPhone'), $('#btnOrthoAssist'), (() => { const x = $('#pdfViewerFileInput'); return x ? x.previousElementSibling : null; })(), $('#btnPinNumbers'), $('#btnBusHighlight'), byClick('openCanAnalyzer'), byClick('openFreeRTOSMonitor'), $('#btnExamMode')];
       group(bar, tools, '🧰 도구 ▾', $('#btnGallery'));
-      KUI.overflow(bar, { keep: '.kui-more,#btnSim,#btnUndo,#btnRedo,[onclick^="saveProjectToFile"],[onclick^="openMainEditor"],#btnGallery', label: '☰ 더보기', first: true });
+      KUI.overflow(bar, { keep: '.kui-more,#btnSim,#btnUndo,#btnRedo,[onclick^="saveProjectToFile"],[onclick^="openMainEditor"],#btnGallery,#kxBtn', label: '☰ 더보기', first: true });
     }
   }
 
@@ -22961,6 +22965,969 @@ window.__principle = { open, attach, kinds: K, kindOf, MAP };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(init, 0)); else setTimeout(init, 0);
   // 언어 바뀌면 다시 그림
   document.addEventListener('click', e => { if (e.target && e.target.closest && e.target.closest('[data-lang],#langToggle,.lang-btn')) setTimeout(() => { if (tab) tab.textContent = '📈 ' + T('타이밍 차트', 'Timing chart'); if (panel && !panel.hidden) render(); }, 50); });
+})();
+
+</script>
+<script>
+/* =====================================================================
+   📝 K군의 시험 시스템 (임베디드 Ver1.52 · PLC Ver1.29 공통)
+   [Ver1.59 · 교사 채점 방식]
+   · 교사 모드(비밀번호): 시험 만들기 → 번호별로 「시험 파일(학생용 .json, 채점 순서 없음)」 + 「정답 파일(교사용 .json)」
+   · 시험 보기(학생): 시험 파일(.json) 열기 → 학번·이름 → 풀기 → 시간이 끝나면(또는 📤 제출) 답안 파일(.json) 자동 저장. 학생 PC 에서는 채점하지 않음
+   · 채점(교사): 정답 파일(여러 번호) + 학생 답안 파일 여러 개 → 교사 PC 에서 하나씩 실행해 채점 → 표 · CSV
+   ===================================================================== */
+(function(){
+'use strict';
+const APP = (typeof plcSnapshot === 'function' && typeof plcApplyState === 'function') ? 'plc'
+          : (typeof serializeProject === 'function' && typeof restoreProjectState === 'function') ? 'embedded' : null;
+if (!APP || window.KEXAM) return;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const $ = id => document.getElementById(id);
+const now = () => new Date();
+const fmtTime = d => { const p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`; };
+const fmtDur = s => { s = Math.max(0, Math.round(s)); return `${Math.floor(s/60)}분 ${String(s%60).padStart(2,'0')}초`; };
+const LS = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k, v){ try { localStorage.setItem(k, v); } catch(e){} }, del(k){ try { localStorage.removeItem(k); } catch(e){} } };
+const toast = (m) => { try { if (typeof showToast === 'function') return showToast(m); } catch(e){} console.log(m); };
+
+/* ---------------- 앱별 연결부 ---------------- */
+const ON_CLASSES = ['on', 'lit', 'sounding', 'running', 'active', 'is-on'];
+function elOn(root){
+  if (!root) return false;
+  if (ON_CLASSES.some(c => root.classList && root.classList.contains(c))) return true;
+  return !!root.querySelector(ON_CLASSES.map(c => '.' + c).join(',') + ',[data-on="1"],[data-lit="1"]');
+}
+function setRange(c, sub, val, pct){
+  const inp = sub ? (document.getElementById(c.el.id + '_' + sub) || c.el.querySelector(`input[type=range][id$="_${sub}"]`)) : c.el.querySelector('input[type=range]');
+  if (!inp || inp.type !== 'range') throw new Error(c.name + (sub ? '.' + sub : '') + ' 에 돌릴 손잡이(슬라이더)가 없음');
+  const mn = inp.min === '' ? 0 : +inp.min, mx = inp.max === '' ? 100 : +inp.max;
+  const v = pct ? mn + (mx - mn) * Math.max(0, Math.min(100, val)) / 100 : Math.max(mn, Math.min(mx, val));
+  inp.value = String(v);
+  inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true }));
+}
+function fireDown(el){ if (el.classList && el.classList.contains('dsensor-trig') && !el.querySelector('*') && el.getAttribute('onclick')){ if (el.dataset.active !== '1') el.click(); return; } ['pointerdown', 'mousedown'].forEach(t => el.dispatchEvent(new MouseEvent(t, { bubbles: true, cancelable: true, view: window }))); try { el.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, cancelable: true })); } catch(e){} }
+function fireUp(el){ if (el.classList && el.classList.contains('dsensor-trig') && el.getAttribute('onclick')){ if (el.dataset.active === '1') el.click(); return; } ['pointerup', 'mouseup'].forEach(t => el.dispatchEvent(new MouseEvent(t, { bubbles: true, cancelable: true, view: window }))); try { el.dispatchEvent(new TouchEvent('touchend', { bubbles: true, cancelable: true })); } catch(e){} el.dispatchEvent(new MouseEvent('mouseleave', { bubbles: false })); }
+
+const A_EMB = {
+  appName: '임베디드 시뮬레이터',
+  serialize(){ const d = serializeProject(); delete d.savedAt; return JSON.parse(JSON.stringify(d)); },
+  async restore(d){
+    if (isSimulating) { toggleSimulation(); await sleep(250); }
+    restoreProjectState(JSON.parse(JSON.stringify(d)));
+    await sleep(1600);
+  },
+  running(){ return !!isSimulating; },
+  async start(){
+    if (!isSimulating) toggleSimulation();
+    for (let i = 0; i < 80 && !isSimulating; i++) await sleep(100);
+    await sleep(1000);
+    if (!isSimulating) throw new Error('시뮬레이션이 시작되지 않음(코드 오류?)');
+  },
+  async stop(){ if (isSimulating) { toggleSimulation(); await sleep(250); } },
+  boards(){ try { return Object.keys(boardInstances || {}); } catch(e){ return []; } },
+  comps(){
+    const cnt = {}, out = [];
+    document.querySelectorAll('.placed-component').forEach(el => {
+      const m = /^comp_(.+)_(\d+)$/.exec(el.id); if (!m) return;
+      const t = m[1]; cnt[t] = (cnt[t] || 0) + 1; out.push({ name: t + '#' + cnt[t], names: [t + '#' + cnt[t]], el, type: t });
+    });
+    return out;
+  },
+  serialSend(board, text){ board = board || this.boards()[0]; if (typeof serialRxBuffer === 'undefined') throw new Error('시리얼 입력 통로 없음'); serialRxBuffer[board] = (serialRxBuffer[board] || '') + text + '\n'; },
+  serialText(board){
+    const bs = board ? [board] : this.boards();
+    return bs.map(b => (typeof serialBuf !== 'undefined' && serialBuf[b]) || '').join('\n');
+  },
+  readPin(board, pin, mode){
+    const volts = mode === 'V';
+    board = board || this.boards()[0];
+    if (!board) throw new Error('보드가 없음');
+    if (/^\d+$/.test(pin)) pin = 'D' + pin;
+    pin = pin.toUpperCase();
+    const vm = (typeof mcuVM !== 'undefined') && mcuVM[board];
+    const ps = vm && vm.pinState && vm.pinState[pin];
+    if (mode === '%'){ if (ps && ps.type === 'pwm') return Math.round(ps.v * 1000) / 10; if (ps && ps.type === 'digital') return ps.v ? 100 : 0; }
+    if (ps && !volts){
+      if (ps.type === 'digital') return ps.v ? 1 : 0;
+      if (ps.type === 'pwm') return ps.v > 0 ? 1 : 0;
+    }
+    let r = null;
+    try { r = analogPinReading(boardDomId[board], pin); } catch(e){}
+    let v = r ? (r.volts != null ? r.volts : (r.v != null ? r.v * 5 : 0)) : (ps && ps.volts != null ? ps.volts : 0);
+    if (r && r.type === 'fn' && typeof r.fn === 'function') v = +r.fn(performance.now());
+    if (mode === '%') return v > 2.5 ? 100 : 0;
+    return volts ? Math.round(v * 100) / 100 : (v > 2.5 ? 1 : 0);
+  },
+  readComp(c, sub){
+    const g = (suf) => document.getElementById(c.el.id + '_' + suf);
+    if (/^lcd/.test(c.type) && g('screen')) { const tx = g('screen').textContent || ''; return { text: tx, v: tx.trim().length, on: !!tx.trim() }; }
+    if (c.type === 'servo' && g('angle')) { const a = parseFloat(g('angle').textContent) || 0; return { v: a, on: true }; }
+    if (/^(fan|dcmotor)/.test(c.type) && g('speed')) { const sp = parseFloat(g('speed').textContent) || 0; return { v: sp, on: sp > 0 }; }
+    const val = document.getElementById(c.el.id + '_val');
+    if (val && /%/.test(val.textContent)) { const p = parseFloat(val.textContent) || 0; return { v: p, on: p >= 5 }; }
+    const root = sub ? c.el.querySelector(`[id^="${c.el.id}_${sub}"]`) : c.el;
+    const on = elOn(root); return { v: on ? 1 : 0, on };
+  },
+  pressEl(c, sub){ if (sub === 'swtrig' || sub === 'sw'){ const b = document.getElementById(c.el.id + '_swbtn'); if (b) return b; sub = 'swtrig'; }
+    if (sub) return c.el.querySelector(`[id^="${c.el.id}_${sub}"]`); return c.el.querySelector('[id$="_cap"]') || c.el.querySelector('.dsensor-trig') || c.el.querySelector('[onclick]:not(.comp-help-btn):not(.dock-toggle-btn)') || c.el.querySelector('.btn-cap'); },
+  setValue(c, sub, val, pct){ setRange(c, sub, val, pct); },
+  lockTargets: ['toggleExampleGallery', 'runCodeExample', 'loadExampleCode', 'runCommExample', 'runPeripheralExample', 'submitAiCircuitRequest', 'generateCodeFromCurrentCircuit'],
+  galleryBtn(){ return $('btnGallery'); },
+};
+
+const A_PLC = {
+  appName: 'PLC 시뮬레이터',
+  serialize(){
+    const s = JSON.parse(plcSnapshot());
+    s.powerOn = !!powerOn; s.scanCycleMs = scanCycleMs;
+    s.projectName = ($('projectNameInput') || {}).value || '';
+    return s;
+  },
+  async restore(d){
+    if (isRunning) toggleRun();
+    Object.keys(FORCE_STATE).forEach(k => delete FORCE_STATE[k]);
+    plcApplyState(JSON.stringify(d));
+    Object.keys(PLC_MEM).forEach(k => delete PLC_MEM[k]);
+    if (d.scanCycleMs){ scanCycleMs = d.scanCycleMs; const s = $('scanCycleSelect'); if (s) s.value = String(scanCycleMs); }
+    if ($('projectNameInput') && d.projectName != null) $('projectNameInput').value = d.projectName;
+    try { evaluateElectricalNets(); updateAllWires(); } catch(e){}
+    await sleep(300);
+  },
+  running(){ return !!isRunning; },
+  async start(){
+    if (!powerOn){ powerOn = true; const p = $('powerSwitch'); if (p) p.checked = true; try { togglePower(true); } catch(e){} }
+    if (!isRunning) toggleRun();
+    await sleep(Math.max(300, scanCycleMs * 6));
+  },
+  async stop(){ if (isRunning) toggleRun(); Object.keys(FORCE_STATE).forEach(k => delete FORCE_STATE[k]); await sleep(100); },
+  plcs(){ return $all('.placed-component').filter(c => VENDOR_META[c.dataset.type] && !VENDOR_META[c.dataset.type].stub); },
+  comps(){
+    const cnt = {}, out = [];
+    $all('.placed-component').forEach(el => {
+      const t = el.dataset.type; if (!t) return;
+      cnt[t] = (cnt[t] || 0) + 1;
+      const alias = t + '#' + cnt[t];
+      const lab = (el.dataset.label || '').trim();
+      const names = [alias]; if (lab) { names.unshift(lab); const short = lab.replace(/\(.*\)$/, '').trim(); if (short && short !== lab) names.push(short); }
+      out.push({ name: names[0], names, el, type: t });
+    });
+    return out;
+  },
+  findPlc(name){
+    const ps = this.plcs();
+    if (!name) { if (!ps.length) throw new Error('PLC가 없음'); return ps[0]; }
+    const c = this.comps().find(c => c.names.some(n => n.toLowerCase() === name.toLowerCase()) && ps.includes(c.el));
+    if (!c) throw new Error('PLC 「' + name + '」을(를) 찾을 수 없음');
+    return c.el;
+  },
+  readMem(plcName, area, idx){
+    const plc = this.findPlc(plcName); const mem = getPlcMem(plc.id); area = area.toUpperCase();
+    if (area === 'T') return mem.T[idx] && mem.T[idx].out ? 1 : 0;
+    if (area === 'TV') return mem.T[idx] ? mem.T[idx].elapsed : 0;
+    if (area === 'C') return mem.C[idx] && mem.C[idx].out ? 1 : 0;
+    if (area === 'CV') return mem.C[idx] ? mem.C[idx].count : 0;
+    const arr = mem[area]; if (!arr) throw new Error('모르는 주소 ' + area + idx);
+    const v = arr[idx]; return typeof v === 'boolean' ? (v ? 1 : 0) : (+v || 0);
+  },
+  force(plcName, area, idx, val){
+    const plc = this.findPlc(plcName); const f = getForceState(plc.id); area = area.toUpperCase();
+    if (!f[area]) throw new Error(area + ' 는 강제할 수 없음(X · Y · M · D 만)');
+    if (val === null) delete f[area][idx]; else f[area][idx] = area === 'D' ? +val : !!val;
+  },
+  unforceAll(){ Object.keys(FORCE_STATE).forEach(k => delete FORCE_STATE[k]); },
+  readComp(c, sub){
+    let root = c.el;
+    if (sub){ root = c.el.querySelector(`[id^="${c.el.id}_${sub}_"], #${CSS.escape(c.el.id + '_' + sub)}`); if (!root) throw new Error(c.name + '.' + sub + ' 를 찾을 수 없음'); }
+    if (!sub){ const dot = document.getElementById(c.el.id + '_dot'); if (dot) { const on = dot.classList.contains('on'); return { v: on ? 1 : 0, on }; } }
+    const on = elOn(root); return { v: on ? 1 : 0, on };
+  },
+  pressEl(c, sub){
+    const scope = sub ? (c.el.querySelector(`[id^="${c.el.id}_${sub}"]`) || null) : c.el;
+    if (!scope) return null;
+    if (scope.matches && scope.matches('[onmousedown],[onpointerdown]')) return scope;
+    return scope.querySelector('[onmousedown],[onpointerdown]') || scope.querySelector('.comp-toggle-btn, button:not(.comp-help-btn):not(.comp-rename-btn)');
+  },
+  setValue(c, sub, val, pct){ setRange(c, sub, val, pct); },
+  lockTargets: ['openExampleGallery', 'loadGalleryExample', 'toggleAiPanel', 'aiSendMessage', 'aiAskQuick'],
+  galleryBtn(){ return document.querySelector('button[onclick="openExampleGallery()"]'); },
+};
+const A = APP === 'plc' ? A_PLC : A_EMB;
+
+/* ---------------- 채점 순서(한글 명령) 해석 ---------------- */
+const KW = {
+  wait: ['대기', 'wait'], press: ['누르기', '누름', 'press'], release: ['떼기', 'release'], click: ['클릭', '딸깍', 'click', 'toggle'],
+  set: ['설정', '돌리기', 'set'], serialsend: ['시리얼입력', '시리얼보내기', 'serialsend'], answer: ['답', '정답', 'answer'], force: ['강제', 'force'], unforce: ['강제해제', 'unforce'], restart: ['재시작', 'restart'],
+  expect: ['확인', 'expect', 'check'], waitfor: ['대기확인', '기다려확인', 'waitfor', 'until'],
+};
+const kwOf = w => { w = w.toLowerCase(); for (const k in KW) if (KW[k].includes(w)) return k; return null; };
+function parseMs(s){ const m = /^(\d+(?:\.\d+)?)\s*(ms|초|s|sec)?$/i.exec(String(s || '').trim()); if (!m) return null; const n = +m[1]; return (m[2] && /^(초|s|sec)$/i.test(m[2])) ? n * 1000 : n; }
+function tokenize(line){ const out = []; const re = /"([^"]*)"|'([^']*)'|(>=|<=|!=|<>|==|=|>|<)|([^\s"'=<>!]+)/g; let m; while ((m = re.exec(line))) out.push(m[1] != null ? { s: m[1], q: true } : m[2] != null ? { s: m[2], q: true } : m[3] ? { s: m[3], op: true } : { s: m[4] }); return out; }
+function parseValue(t){
+  if (!t) return null;
+  if (t.q) return { text: t.s };
+  const w = t.s.toLowerCase();
+  if (['켜짐', '켜져', 'on', 'high', 'true', '참'].includes(w)) return { on: true };
+  if (['꺼짐', '꺼져', 'off', 'low', 'false', '거짓'].includes(w)) return { on: false };
+  if (/^-?\d+(\.\d+)?$/.test(w)) return { num: +w };
+  return { text: t.s };
+}
+function parseExpect(toks, from){
+  const tgt = toks[from]; if (!tgt) return { err: '확인할 대상이 없음' };
+  let i = from + 1, op = '=';
+  if (/^(시리얼|serial)$/i.test(tgt.s)){
+    let board = null;
+    if (toks[i] && !toks[i].q && !/^(포함|contains)$/i.test(toks[i].s)) { board = toks[i].s.toLowerCase(); i++; }
+    if (toks[i] && /^(포함|contains)$/i.test(toks[i].s)) i++;
+    const neg = toks[i] && /^(없음|not|없다)$/i.test(toks[i].s) ? (i++, true) : false;
+    const tx = toks[i]; if (!tx) return { err: '시리얼에서 찾을 글자를 "..." 로 적어 주세요' };
+    const neg2 = toks[i + 1] && /^(없음|not|없다)$/i.test(toks[i + 1].s);
+    return { target: { serial: true, board }, op: (neg || neg2) ? 'notcontains' : 'contains', value: { text: tx.s } };
+  }
+  if (toks[i] && toks[i].op) { op = toks[i].s === '==' ? '=' : toks[i].s === '<>' ? '!=' : toks[i].s; i++; }
+  const v = parseValue(toks[i]); if (!v) return { err: '기댓값이 없음(예: 확인 Y0 = 1)' };
+  return { target: { ref: tgt.s }, op, value: v };
+}
+function parseStep(line){
+  const toks = tokenize(line); if (!toks.length) return null;
+  const k = kwOf(toks[0].s); if (!k) return { err: '모르는 명령 「' + toks[0].s + '」' };
+  const a = toks.slice(1);
+  switch (k){
+    case 'wait': { const ms = parseMs(a.map(t => t.s).join('')); if (ms == null) return { err: '대기 시간(ms)을 적어 주세요(예: 대기 500)' }; return { k, ms }; }
+    case 'press': case 'release': case 'click': { if (!a[0]) return { err: '누를 부품 이름이 없음' }; const ms = a[1] ? parseMs(a.slice(1).map(t => t.s).join('')) : null; return { k, ref: a[0].s, ms }; }
+    case 'set': { if (!a[0] || !a[1]) return { err: '「설정 부품 값」 또는 「설정 부품 50%」 형식' }; const raw = a.slice(1).map(t => t.s).join(''); const v = parseFloat(raw); if (isNaN(v)) return { err: '설정 값이 숫자가 아님' }; return { k, ref: a[0].s, val: v, pct: /%$/.test(raw) }; }
+    case 'serialsend': { const q = a.find(t => t.q); if (!q) return { err: '「시리얼입력 "ON"」 처럼 보낼 글자를 따옴표로' }; const bd = a[0] && !a[0].q ? a[0].s.toLowerCase() : null; return { k, board: bd, text: q.s }; }
+    case 'answer': {
+      const lab = a[0]; if (!lab || !lab.q) return { err: '「답 "질문" = 값 ±오차」 형식(질문은 따옴표로)' };
+      let i = 1; if (a[i] && a[i].op) i++;
+      const v = a[i]; if (!v) return { err: '정답이 없음' };
+      if (v.q) return { k, label: lab.s, text: v.s, alts: a.slice(i + 1).filter(t => t.q).map(t => t.s) };
+      const num = parseFloat(v.s); if (isNaN(num)) return { err: '정답 숫자가 아님(글자면 따옴표로)' };
+      const rest = a.slice(i + 1).map(t => t.s).join(''); const tm = /^±?(\d+(?:\.\d+)?)(%)?$/.exec(rest.replace(/^\+-|^\+\/-/, ''));
+      return { k, label: lab.s, num, tol: tm ? +tm[1] : num * 0.02, tolPct: !!(tm && tm[2]) };
+    }
+    case 'force': { if (!a[0] || !a[1]) return { err: '「강제 X0 1」 형식' }; const v = parseValue(a[a.length - 1]); return { k, ref: a[0].s, val: v.on != null ? (v.on ? 1 : 0) : v.num }; }
+    case 'unforce': return { k, ref: a[0] ? a[0].s : '모두' };
+    case 'restart': return { k };
+    case 'expect': { const e = parseExpect(toks, 1); return e.err ? e : Object.assign({ k }, e); }
+    case 'waitfor': { const ms = parseMs(a[0] && a[0].s); if (ms == null) return { err: '「대기확인 3000 Y0 = 1」 형식(최대 기다릴 ms 먼저)' }; const e = parseExpect(toks, 2); return e.err ? e : Object.assign({ k, ms }, e); }
+  }
+  return { err: '해석 실패' };
+}
+function parseScript(text){
+  const items = [], errs = []; let cur = null;
+  String(text || '').split(/\r?\n/).forEach((raw, i) => {
+    let line = raw.replace(/\s\/\/.*$|^\s*\/\/.*$/, '').replace(/^\s*#.*$/, '').replace(/\s#\s.*$/, '').trim();
+    if (!line) return;
+    const h = /^\[\s*(\d+(?:\.\d+)?)\s*(점)?\s*(부분)?\s*\]\s*(.*)$/.exec(line);
+    if (h){ cur = { points: +h[1], partial: !!h[3], title: h[4] || ('문항 ' + (items.length + 1)), steps: [], line: i + 1 }; items.push(cur); return; }
+    if (!cur){ cur = { points: 0, partial: false, title: '준비 동작', steps: [], line: i + 1 }; items.push(cur); }
+    const st = parseStep(line); if (!st) return;
+    if (st.err) errs.push(`${i + 1}번째 줄 「${line}」: ${st.err}`); else { st.src = line; st.line = i + 1; cur.steps.push(st); }
+  });
+  return { items, errs, total: items.reduce((s, it) => s + it.points, 0) };
+}
+
+function answerSteps(script){ const out = [], seen = new Set(); parseScript(script).items.forEach(it => it.steps.forEach(st => { if (st.k === 'answer' && !seen.has(st.label)){ seen.add(st.label); out.push(st); } })); return out; }
+function correctAnswers(script){ const m = {}; answerSteps(script).forEach(st => m[st.label] = st.text != null ? st.text : String(st.num)); return m; }
+/* ---------------- 실행 ---------------- */
+function findComp(ref){
+  const [nm, sub] = splitRef(ref);
+  const c = A.comps().find(c => c.names.some(n => n.toLowerCase() === nm.toLowerCase()));
+  return c ? { c, sub } : null;
+}
+function splitRef(ref){ const i = ref.lastIndexOf('.'); if (i > 0 && !/^\d/.test(ref.slice(i + 1)) ) return [ref.slice(0, i), ref.slice(i + 1)]; return [ref, null]; }
+const SERIAL_MARK = {};
+function markSerial(){ Object.keys(SERIAL_MARK).forEach(k => delete SERIAL_MARK[k]); try { SERIAL_MARK['*'] = A.serialText(null).length; A.boards && A.boards().forEach(b => SERIAL_MARK[b] = A.serialText(b).length); } catch(e){} }
+function readTarget(t){
+  if (t.serial){ const all = A.serialText(t.board); const mk = SERIAL_MARK[t.board || '*'] || 0; return { text: all.length >= mk ? all.slice(mk) : all }; }
+  const ref = t.ref;
+  if (APP === 'plc'){
+    const m = /^(?:(.+)\.)?(TV|CV|AI|X|Y|M|D|T|C)(\d+)$/i.exec(ref);
+    if (m && !findComp(ref)) return { num: A.readMem(m[1] || null, m[2], +m[3]) };
+  } else {
+    const m = /^(?:([a-z0-9]+)\.)?((?:D|A|GPIO)?\d+)(:V|:전압|:%|:듀티)?$/i.exec(ref);
+    if (m && !findComp(ref)) return { num: A.readPin(m[1] ? m[1].toLowerCase() : null, m[2], m[3] ? (/V|전압/i.test(m[3]) ? 'V' : '%') : null) };
+  }
+  const f = findComp(ref); if (!f) throw new Error('「' + ref + '」을(를) 찾을 수 없음 — 🏷 부품 이름표에서 이름 확인');
+  const r = A.readComp(f.c, f.sub); return { num: r.v, on: r.on, text: r.text };
+}
+function evalCheck(st){
+  const got = readTarget(st.target); const v = st.value; let ok, gotTxt, wantTxt;
+  if (st.op === 'contains' || st.op === 'notcontains'){
+    const has = (got.text || '').includes(v.text); ok = st.op === 'contains' ? has : !has;
+    gotTxt = ok ? (has ? '있음' : '없음') : (has ? '있음' : '없음'); wantTxt = (st.op === 'contains' ? '「' + v.text + '」 있음' : '「' + v.text + '」 없음');
+    return { ok, msg: `${st.src} → 시리얼에 「${v.text}」 ${has ? '있음' : '없음'}` };
+  }
+  let g = got.num, w;
+  if (v.on != null){ const isOn = got.on != null ? got.on : g > 0; ok = st.op === '!=' ? isOn !== v.on : isOn === v.on; gotTxt = isOn ? '켜짐(1)' : '꺼짐(0)'; wantTxt = (st.op === '!=' ? '아님 ' : '') + (v.on ? '켜짐' : '꺼짐'); }
+  else if (v.num != null){
+    w = v.num; const eps = 1e-6;
+    ok = st.op === '=' ? Math.abs(g - w) < eps : st.op === '!=' ? Math.abs(g - w) >= eps : st.op === '>' ? g > w : st.op === '<' ? g < w : st.op === '>=' ? g >= w - eps : g <= w + eps;
+    gotTxt = String(Math.round(g * 1000) / 1000); wantTxt = st.op + ' ' + w;
+  } else if (got.text != null){ const nz = x => String(x).replace(/\s+/g, ' ').trim(); ok = nz(got.text).includes(nz(v.text)); if (st.op === '!=') ok = !ok; gotTxt = '「' + nz(got.text) + '」'; wantTxt = (st.op === '!=' ? '없음 ' : '포함 ') + '「' + v.text + '」'; }
+  else { ok = String(g) === v.text; gotTxt = String(g); wantTxt = v.text; }
+  return { ok, msg: `${st.src} → 실제 ${gotTxt}` + (ok ? '' : ` (기대 ${wantTxt})`) };
+}
+async function runScript(parsed, opt){
+  opt = opt || {}; const prog = opt.onProgress || (() => {});
+  const results = parsed.items.map(it => ({ title: it.title, points: it.points, got: 0, checks: [], line: it.line }));
+  let fatal = null;
+  Object.keys(SERIAL_MARK).forEach(k => delete SERIAL_MARK[k]);
+  try { await A.start(); } catch(e){ fatal = e.message; }
+  Object.keys(SERIAL_MARK).forEach(k => delete SERIAL_MARK[k]);
+  const held = new Set();
+  for (let ii = 0; ii < parsed.items.length; ii++){
+    const it = parsed.items[ii], R = results[ii]; let pass = 0, cnt = 0;
+    prog(ii, parsed.items.length, it.title);
+    for (const st of it.steps){
+      if (fatal && st.k !== 'answer'){ if (st.k === 'expect' || st.k === 'waitfor'){ cnt++; R.checks.push({ ok: false, msg: st.src + ' → ' + fatal }); } continue; }
+      try {
+        if (st.k === 'wait') await sleep(st.ms);
+        else if (st.k === 'press' || st.k === 'release' || st.k === 'click'){
+          markSerial();
+          const f = findComp(st.ref); if (!f) throw new Error('부품 「' + st.ref + '」 없음');
+          const el = A.pressEl(f.c, f.sub); if (!el) throw new Error(st.ref + ' 에 누를 곳이 없음');
+          if (st.k === 'click') el.click();
+          else if (st.k === 'press'){ fireDown(el); held.add(el); if (st.ms){ await sleep(st.ms); fireUp(el); held.delete(el); } }
+          else { fireUp(el); held.delete(el); }
+        }
+        else if (st.k === 'set'){ markSerial(); const f = findComp(st.ref); if (!f) throw new Error('부품 「' + st.ref + '」 없음'); A.setValue(f.c, f.sub, st.val, st.pct); }
+        else if (st.k === 'serialsend'){ if (!A.serialSend) throw new Error('시리얼입력은 임베디드 시험에서만 씀'); markSerial(); A.serialSend(st.board, st.text); }
+        else if (st.k === 'answer'){
+          cnt++; const given = (opt.answers || {})[st.label]; let ok = false, shown = given == null || given === '' ? '(빈칸)' : String(given);
+          if (given != null && given !== ''){
+            if (st.text != null){ const norm = x => String(x).replace(/\s+/g, '').toLowerCase(); ok = [st.text].concat(st.alts || []).some(t => norm(t) === norm(given)); }
+            else { const g = parseFloat(String(given).replace(/,/g, '').match(/-?\d+(\.\d+)?/) || 'NaN'); const tol = st.tolPct ? Math.abs(st.num) * st.tol / 100 : st.tol; ok = !isNaN(g) && Math.abs(g - st.num) <= tol + 1e-9; }
+          }
+          if (ok) pass++;
+          R.checks.push({ ok, msg: `답 「${st.label}」 → 적은 답 ${shown}` + (ok ? '' : (opt.teacher ? ` (정답 ${st.text != null ? st.text : st.num + ' ±' + st.tol + (st.tolPct ? '%' : '')})` : '')) });
+        }
+        else if (st.k === 'force' || st.k === 'unforce'){
+          if (APP !== 'plc') throw new Error('강제 명령은 PLC 시험에서만 씀');
+          if (st.k === 'unforce' && /^(모두|all)$/i.test(st.ref)) A.unforceAll();
+          else { const m = /^(?:(.+)\.)?(X|Y|M|D)(\d+)$/i.exec(st.ref); if (!m) throw new Error('강제할 주소 형식: X0 · Y0 · M0 · D0'); A.force(m[1] || null, m[2], +m[3], st.k === 'unforce' ? null : st.val); }
+        }
+        else if (st.k === 'restart'){ Object.keys(SERIAL_MARK).forEach(k => delete SERIAL_MARK[k]); held.forEach(el => fireUp(el)); held.clear(); await A.stop(); await sleep(200); await A.start(); }
+        else if (st.k === 'expect'){ cnt++; const r = evalCheck(st); if (r.ok) pass++; R.checks.push(r); }
+        else if (st.k === 'waitfor'){
+          cnt++; const t0 = performance.now(); let r;
+          do { r = evalCheck(st); if (r.ok) break; await sleep(25); } while (performance.now() - t0 < st.ms);
+          r.msg += r.ok ? ` (${Math.round(performance.now() - t0)} ms 만에)` : ` (${st.ms} ms 동안 안 됨)`;
+          if (r.ok) pass++; R.checks.push(r);
+        }
+      } catch(e){
+        if (st.k === 'expect' || st.k === 'waitfor') cnt++;
+        R.checks.push({ ok: false, msg: st.src + ' → ⚠ ' + e.message });
+      }
+    }
+    R.got = cnt === 0 ? (fatal ? 0 : it.points) : (it.partial ? Math.round(it.points * pass / cnt * 10) / 10 : (pass === cnt ? it.points : 0));
+  }
+  held.forEach(el => fireUp(el));
+  try { await A.stop(); } catch(e){}
+  if (APP === 'plc') A.unforceAll();
+  const score = Math.round(results.reduce((s, r) => s + r.got, 0) * 10) / 10;
+  return { score, total: parsed.total, items: results, fatal };
+}
+
+/* ---------------- 파일 ---------------- */
+const enc = (s, key) => { const b = new TextEncoder().encode(s), k = new TextEncoder().encode(key); for (let i = 0; i < b.length; i++) b[i] ^= k[i % k.length] ^ (i * 31 & 255); let bin = ''; for (let i = 0; i < b.length; i += 0x8000) bin += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(bin); };
+const dec = (s, key) => { const bin = atob(s), b = new Uint8Array(bin.length), k = new TextEncoder().encode(key); for (let i = 0; i < b.length; i++) b[i] = bin.charCodeAt(i) ^ k[i % k.length] ^ (i * 31 & 255); return new TextDecoder().decode(b); };
+async function sha256(s){ try { const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return Array.from(new Uint8Array(h)).map(x => x.toString(16).padStart(2, '0')).join(''); } catch(e){ let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return 'h' + (h >>> 0).toString(16); } }
+function download(name, text, type){
+  const blob = new Blob([text], { type: type || 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name.replace(/[\\/:*?"<>|]/g, '_');
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+function pickFiles(accept, multiple){
+  return new Promise(res => { const i = document.createElement('input'); i.type = 'file'; i.accept = accept; i.multiple = !!multiple; i.style.display = 'none';
+    i.onchange = async () => { const out = []; for (const f of i.files) out.push({ name: f.name, text: await f.text() }); i.remove(); res(out); };
+    document.body.appendChild(i); i.click(); });
+}
+const TEACHER_PW = '7777';
+function ansList(ex){ if (Array.isArray(ex.answerLabels)) return ex.answerLabels; if (ex.script) return answerSteps(ex.script).map(st => ({ label: st.label, text: st.text != null })); return []; }
+function checkApp(d){ if (d.app !== APP) throw new Error(`이 파일은 「${d.app === 'plc' ? 'PLC 시뮬레이터' : '임베디드 시뮬레이터'}」용입니다`); }
+// 학생이 여는 시험 파일 — 시험 세트 · 새 형식(채점 순서 없음) · 예전 형식(.kexam) · 정답 파일 모두 받음
+function readExam(text){
+  const d = JSON.parse(text);
+  if (d.format === 'kexam-result') throw new Error('이것은 학생 답안 파일입니다 — 시험 파일(.json)을 여세요');
+  if (d.format === 'kexam-set' || d.format === 'kexam-setkey'){ checkApp(d); const list = (d.problems || d.keys || []).map(x => { const e = Object.assign({}, x); delete e.script; delete e.scriptEnc; if (!e.answerLabels && x.scriptEnc) e.answerLabels = buildStudent(x).answerLabels; if (d.perMin) e.timeLimitMin = d.perMin; return e; }); return { isSet: true, id: d.id, name: d.name, perMin: d.perMin, list }; }
+  if (d.format !== 'kexam' && d.format !== 'kexam-key') throw new Error('시험 파일이 아님');
+  checkApp(d);
+  if (d.scriptEnc && d.script == null) d.script = dec(d.scriptEnc, d.id);
+  return d;
+}
+// 교사 정답 파일 — 채점 순서가 들어 있어야 함(예전 .kexam 도 됨). 정답 세트 파일은 readKeys 로
+function readKeys(text){ const d = JSON.parse(text); if (d.format === 'kexam-setkey'){ checkApp(d); return d.keys.map(k => readKey(JSON.stringify(k))); } if (d.format === 'kexam-set') throw new Error('학생용 시험 세트 파일입니다 — 「정답세트_…json」 또는 「정답_…json」을 넣으세요'); return [readKey(text)]; }
+function readKey(text){
+  const d = JSON.parse(text);
+  if (d.format === 'kexam-result') throw new Error('이것은 학생 답안 파일입니다');
+  if (d.format !== 'kexam-key' && d.format !== 'kexam') throw new Error('정답 파일이 아님');
+  checkApp(d);
+  if (d.scriptEnc && d.script == null) d.script = dec(d.scriptEnc, d.id);
+  if (!d.script) throw new Error('채점 순서가 없는 학생용 시험 파일입니다 — 「정답_…json」 파일을 넣으세요');
+  return d;
+}
+function newId(){ return 'EX' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 6).toUpperCase(); }
+// 교사용 정답 파일(시험 내용 전체 + 채점 순서)
+function buildExam(f){
+  const id = f.id || newId(); const o = f.options || {};
+  return { format: 'kexam-key', version: 2, app: APP, id, no: f.no || '', title: f.title, desc: f.desc, timeLimitMin: +f.timeLimitMin || 0,
+    options: { lock: o.lock !== false, hideCode: !!o.hideCode }, author: f.author || '', createdAt: fmtTime(now()),
+    start: f.start, scriptEnc: enc(f.script, id), total: parseScript(f.script).total };
+}
+// 학생용 시험 파일 — 채점 순서는 빼고 「✏ 답」 칸 이름만
+function buildStudent(key){
+  const script = key.script != null ? key.script : dec(key.scriptEnc, key.id);
+  return { format: 'kexam', version: 2, app: key.app, id: key.id, no: key.no || '', title: key.title, desc: key.desc, timeLimitMin: key.timeLimitMin,
+    options: { lock: key.options ? key.options.lock !== false : true, hideCode: !!(key.options && key.options.hideCode) }, author: key.author, createdAt: key.createdAt,
+    start: key.start, answerLabels: answerSteps(script).map(st => ({ label: st.label, text: st.text != null })), total: key.total };
+}
+const noTxt = no => no ? String(no).padStart(2, '0') + '_' : '';
+const sidOf = st => st.no || st.name;   // 학번이 없으면 이름으로 구분
+// 시험 세트(최대 10문제) — 학생용 / 교사용
+function buildSet(name, keys, perMin){
+  const id = 'SET' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 5).toUpperCase();
+  return { student: { format: 'kexam-set', version: 2, app: APP, id, name, perMin: +perMin || 10, createdAt: fmtTime(now()), problems: keys.map(k => buildStudent(k)) },
+           key: { format: 'kexam-setkey', version: 2, app: APP, id, name, perMin: +perMin || 10, createdAt: fmtTime(now()), keys: keys.map(k => { const c = Object.assign({}, k); delete c.script; return c; }) } };
+}
+
+/* ---------------- 화면 ---------------- */
+const CSS_TXT = `
+#kxBtn{margin-left:4px}
+.kx-modal{position:fixed;inset:0;background:rgba(10,14,20,.55);z-index:100000;display:flex;align-items:center;justify-content:center;font-family:inherit}
+.kx-box{background:#fffdf7;color:#22252a;width:min(980px,96vw);max-height:92vh;display:flex;flex-direction:column;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.35);border:2px solid #3b3833;overflow:hidden}
+.kx-head{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#0f766e;color:#fff}
+.kx-head b{font-size:16px;flex:1}
+.kx-head button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:8px;padding:5px 10px;cursor:pointer;font:inherit}
+.kx-tabs{display:flex;gap:4px;padding:8px 12px 0;background:#f1ede2;border-bottom:1px solid #d8d2c2}
+.kx-tabs button{border:1px solid #d8d2c2;border-bottom:0;background:#e8e3d5;border-radius:9px 9px 0 0;padding:7px 14px;cursor:pointer;font:inherit;color:#333}
+.kx-tabs button.on{background:#fffdf7;font-weight:700;color:#0f766e}
+.kx-body{padding:14px 16px;overflow:auto;flex:1;font-size:14px;line-height:1.5}
+.kx-body h4{margin:14px 0 6px;font-size:14px;color:#0f766e}
+.kx-body input[type=text],.kx-body input[type=number],.kx-body textarea{width:100%;box-sizing:border-box;border:1px solid #c9c2b0;border-radius:8px;padding:6px 8px;font:inherit;background:#fff;color:#222}
+.kx-body textarea{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.kx-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.kx-row>label{display:flex;gap:5px;align-items:center}
+.kx-b{border:1px solid #b9b19c;background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit;color:#222}
+.kx-b.p{background:#0f766e;color:#fff;border-color:#0f766e}
+.kx-b.w{background:#b45309;color:#fff;border-color:#b45309}
+.kx-b:disabled{opacity:.5;cursor:default}
+.kx-note{color:#6b665b;font-size:12.5px}
+.kx-help{background:#f6f2e7;border:1px dashed #c9c2b0;border-radius:8px;padding:8px 10px;font-size:12.5px;max-height:300px;overflow:auto}
+.kx-help .kx-hl{margin:2px 0}.kx-help .kx-hl span{color:#5b5648}.kx-help code{font-family:ui-monospace,Consolas,monospace !important;background:#fff;border:1px solid #e2dccb;border-radius:4px;padding:0 4px;white-space:nowrap;font-size:12px}
+.kx-body textarea{font-family:ui-monospace,Consolas,monospace !important}
+.kx-tbl{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+.kx-tbl th,.kx-tbl td{border:1px solid #d8d2c2;padding:4px 6px;text-align:left;vertical-align:top}
+.kx-tbl th{background:#efe9da}
+.kx-ok{color:#15803d}.kx-ng{color:#b91c1c}
+.kx-score{font-size:28px;font-weight:800;color:#0f766e}
+.kx-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.kx-chips button{border:1px solid #c9c2b0;background:#fff;border-radius:99px;padding:2px 9px;font:12px ui-monospace,Consolas,monospace;cursor:pointer;color:#333}
+#kxBar{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99990;background:#1f2937;color:#fff;border-radius:12px;padding:6px 10px;display:flex;gap:8px;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.35);font-size:14px;max-width:96vw;flex-wrap:wrap}
+#kxBar b{color:#fde68a}
+#kxBar .t{font:700 16px ui-monospace,Consolas,monospace;background:#111827;border-radius:6px;padding:2px 8px}
+#kxBar .t.warn{background:#b91c1c}
+#kxBar button{border:0;border-radius:8px;padding:5px 10px;cursor:pointer;font:inherit;background:#374151;color:#fff}
+#kxBar button.p{background:#0f766e}
+#kxBusy{position:fixed;inset:0;z-index:100001;background:rgba(15,23,42,.35);display:flex;align-items:flex-start;justify-content:center;padding-top:70px;pointer-events:all}
+#kxBusy div{background:#fffdf7;color:#222;border-radius:12px;padding:14px 20px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:15px;border:2px solid #0f766e}
+body.kx-hidecode .code-editor-surface,body.kx-hidecode .block-editor-pane{filter:blur(8px) grayscale(1);pointer-events:none;user-select:none}
+body.kx-hidecode .code-editor-surface::after{content:''}
+.kx-tag{position:absolute;left:0;top:-17px;z-index:50;background:#fde68a;color:#3b3833;border:1px solid #3b3833;border-radius:6px;padding:0 5px;font:700 11px/15px ui-monospace,Consolas,monospace;white-space:nowrap;pointer-events:none}
+`;
+let ui = null, tab = 'take', tagsOn = false, tagTimer = null;
+const S = { // 상태
+  make: { id: null, no: '', title: '', desc: '', timeLimitMin: 10, options: { lock: true }, start: null, script: '' },
+  take: null,   // { exam, student, startedAt, deadline, submitted }
+  grade: { keys: {}, rows: [] },
+  set: { name: '', perMin: 10, keys: [] },
+  teacher: false,   // 교사 모드(비밀번호) — 새로 고치면 다시 잠김
+};
+const DRAFT_KEY = 'kexam.draft.' + APP;
+try { const d = JSON.parse(LS.get(DRAFT_KEY) || 'null'); if (d) Object.assign(S.make, d); } catch(e){}
+const saveDraft = () => LS.set(DRAFT_KEY, JSON.stringify(Object.assign({}, S.make)));
+
+function busy(msg){ let b = $('kxBusy'); if (!msg){ if (b) b.remove(); return; } if (!b){ b = document.createElement('div'); b.id = 'kxBusy'; b.innerHTML = '<div></div>'; document.body.appendChild(b); } b.firstChild.innerHTML = msg; }
+
+function showTags(on){
+  tagsOn = on;
+  document.querySelectorAll('.kx-tag').forEach(t => t.remove());
+  clearInterval(tagTimer);
+  if (!on) return;
+  const draw = () => {
+    document.querySelectorAll('.kx-tag').forEach(t => t.remove());
+    A.comps().forEach(c => { const t = document.createElement('div'); t.className = 'kx-tag'; t.textContent = c.names.slice(0, 2).join(' = '); c.el.appendChild(t); });
+  };
+  draw(); tagTimer = setInterval(draw, 1500);
+}
+
+function helpText(){
+  const common =
+`[배점] 문항 이름          ← 문항 시작. 예) [20점] 버튼을 누르면 LED가 켜진다
+                           [20점 부분] 처럼 쓰면 확인 항목 비율만큼 부분 점수
+대기 500                   ← 0.5초 기다리기 (대기 2초 도 됨)
+누르기 이름 [유지ms]       ← 버튼 누르기. 유지 시간을 쓰면 그만큼 누른 뒤 뗌
+떼기 이름                  ← 누르고 있던 버튼 떼기
+클릭 이름                  ← 토글 스위치 · 셀렉터 한 번 딸깍
+설정 이름 값               ← 가변저항 · 센서 슬라이더를 그 값으로(예: 설정 sensor-ldr#1 120), 50% 처럼 쓰면 비율
+설정 이름.t 35             ← 손잡이가 여럿이면 이름 뒤에 .손잡이 (온습도: .t 온도 · .h 습도)
+확인 대상 = 값             ← 지금 값 비교 ( = != > < >= <= ), 값: 1 0 켜짐 꺼짐 숫자
+대기확인 3000 대상 = 값     ← 최대 3초 안에 그렇게 되면 통과(타이머 · 지연 동작용). 램프 · LED 같은 부품 모양은 핀보다 조금 늦게 바뀌니 대기 300 뒤 확인
+재시작                     ← 실행을 껐다 다시 켜기(처음 상태부터)
+# 주석                     ← # 로 시작하는 줄은 무시
+💡 「꺼져 있다」만 보는 문항은 빈 답안도 맞으니, 켜는 동작과 같은 문항에 넣으세요
+`;
+  if (APP === 'plc') return common +
+`
+─ PLC 대상 ─
+X0 · Y0 · M0 · D0 · T0(타이머 접점) · TV0(타이머 현재값 ms) · C0 · CV0(카운터 현재값)
+ (PLC가 여럿이면 PLC1.Y0 처럼 이름을 앞에)
+부품 이름: 부품에 붙인 이름(✎ 이름 바꾸기) 또는 종류#번호 — 🏷 부품 이름표로 확인
+ 램프 · 모터 등은 확인 PL1 = 켜짐, 조작반 안의 부품은 IO1.PL1 · IO1.PB1
+강제 X0 1 / 강제해제 X0 / 강제해제 모두   ← 배선 없이 래더만 시험할 때
+
+예) [40점] PB1을 눌렀다 떼도 PL1이 계속 켜진다
+    누르기 PB1 300
+    대기 300
+    확인 Y0 = 1
+    확인 PL1 = 켜짐`;
+  return common +
+`
+─ 임베디드 대상 ─
+D13 · A0 (보드가 여럿이면 r4.D13 처럼), 전압은 A0:V  예) 확인 A0:V > 2.5
+부품 이름: 종류#번호 (btn#1 · led#2 · pot#1 …) — 🏷 부품 이름표로 확인
+ LED는 밝기 %(5 % 이상이면 켜짐)
+확인 lcdi2c#1 = "HELLO"      ← LCD 화면에 그 글자가 있는지 (!= 면 없어야 함)
+확인 servo#1 >= 85           ← 서보 각도(°)   · 확인 fan#1 = 켜짐 / 확인 fan#1 >= 50 (팬 · 모터 속도 %)
+설정 joystick#1.x 1023        ← 조이스틱 X(0~1023) · .y 는 Y,  누르기 joystick#1.swtrig 300 ← 조이스틱 버튼
+클릭 toggleswitch#1           ← 토글 · 슬라이드 스위치 한 번 딸깍
+확인 시리얼 "hello"          ← 마지막 동작(누르기 · 떼기 · 클릭 · 설정) 뒤에 시리얼에 그 글자가 나왔는지 (보드 지정: 확인 시리얼 r4 "hi")
+확인 시리얼 "error" 없음     ← 나오면 안 되는 글자
+시리얼입력 "ON"             ← 시리얼 모니터에서 보낸 것처럼 보드에 글자 + 줄바꿈 보내기
+확인 D9:% >= 24             ← PWM 듀티(%) — analogWrite(9, 64) 면 약 25
+답 "주파수(Hz)" = 490 ±3%   ← 학생이 직접 적는 답(오실로스코프 측정 등). 오차는 ±5 또는 ±3%
+답 "숨은 단어" = "HELLO"    ← 글자 답(대소문자 · 띄어쓰기 무시)
+
+예) [30점] 버튼을 누르면 LED가 켜진다
+    누르기 btn#1
+    대기 300
+    확인 D13 = 1
+    확인 led#1 = 켜짐
+    떼기 btn#1`;
+}
+
+function helpHtml(){
+  return helpText().split('\n').map(l => {
+    if (!l.trim()) return '<div style="height:6px"></div>';
+    const i = l.indexOf('←');
+    if (i < 0) return `<div>${/^\s/.test(l) ? '<code>' + esc(l.trim()) + '</code>' : esc(l.trim())}</div>`;
+    return `<div class="kx-hl"><code>${esc(l.slice(0, i).trim())}</code> <span>${esc(l.slice(i + 1).trim())}</span></div>`;
+  }).join('');
+}
+function open(t){
+  if (t) tab = t;
+  if (!ui){
+    const st = document.createElement('style'); st.textContent = CSS_TXT; document.head.appendChild(st);
+    ui = document.createElement('div'); ui.className = 'kx-modal'; document.body.appendChild(ui);
+    ui.addEventListener('mousedown', e => { if (e.target === ui) close(); });
+  }
+  ui.style.display = 'flex'; render();
+}
+function close(){ if (ui) ui.style.display = 'none'; }
+function render(){
+  const T = (k, l) => `<button data-tab="${k}" class="${tab === k ? 'on' : ''}">${l}</button>`;
+  const taking = S.take && !S.take.submitted;
+  ui.innerHTML = `<div class="kx-box"><div class="kx-head"><b>📝 시험 — ${esc(A.appName)}</b>
+    <button id="kxTags">${tagsOn ? '🏷 이름표 끄기' : '🏷 부품 이름표'}</button><button id="kxClose">✕ 닫기</button></div>
+    <div class="kx-tabs">${taking ? T('take', '✍ 시험 보는 중') : S.teacher ? T('make', '🧑‍🏫 시험 만들기') + T('set', '📚 시험 세트') + T('take', '✍ 시험 보기(학생)') + T('grade', '📊 채점') + '<button id="kxLockT" style="margin-left:auto">🔒 교사 모드 잠그기</button>' : T('take', '✍ 시험 보기') + '<button id="kxTeacher" style="margin-left:auto">🔑 교사 모드</button>'}</div>
+    <div class="kx-body" id="kxBody"></div></div>`;
+  ui.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; render(); });
+  $('kxClose').onclick = close; $('kxTags').onclick = () => { showTags(!tagsOn); render(); };
+  if ($('kxTeacher')) $('kxTeacher').onclick = () => { const pw = prompt('교사 비밀번호를 입력하세요'); if (pw == null) return; if (pw.trim() !== TEACHER_PW) return alert('비밀번호가 틀렸습니다'); S.teacher = true; tab = 'grade'; render(); };
+  if ($('kxLockT')) $('kxLockT').onclick = () => { S.teacher = false; tab = 'take'; render(); };
+  if (taking || !S.teacher) tab = 'take';
+  ({ make: renderMake, set: renderSet, take: renderTake, grade: renderGrade })[tab]($('kxBody'));
+}
+
+/* --- 시험 만들기 --- */
+function renderMake(B){
+  const M = S.make; const P = parseScript(M.script);
+  const names = A.comps().map(c => c.names[0]);
+  const addrs = APP === 'plc' ? ['X0', 'X1', 'Y0', 'Y1', 'M0', 'T0', 'D0'] : ['D13', 'D2', 'A0', 'A0:V'];
+  B.innerHTML = `
+  <div class="kx-row"><button class="kx-b" id="kxSample">📚 예시 시험 불러오기</button><button class="kx-b" id="kxOpenEdit">📂 정답 파일 열어 고치기</button><button class="kx-b" id="kxNew">🆕 새로 만들기</button>
+   <span class="kx-note">순서: ① 문제 회로를 만들고 「시작 상태로」 → ② 정답을 완성해 「채점 해 보기」로 채점 순서 확인 → ③ 「시험 파일 저장」</span></div>
+  <h4>① 시험 정보</h4>
+  <div class="kx-row"><label>번호 <input type="text" id="kxNoQ" value="${esc(M.no || '')}" style="width:54px" placeholder="1"></label><input type="text" id="kxTitle" placeholder="시험 제목 (예: 자기유지 회로 실기평가)" value="${esc(M.title)}" style="flex:2">
+   <label>제한 시간 <input type="number" id="kxTime" min="0" max="300" value="${M.timeLimitMin}" style="width:70px">분</label></div>
+  <textarea id="kxDesc" rows="4" placeholder="학생에게 보여 줄 문제 설명 (조건 · 입출력 할당 · 주의할 점)" style="margin-top:6px">${esc(M.desc)}</textarea>
+  <div class="kx-row" style="margin-top:6px">
+   <label><input type="checkbox" id="kxOptLock" ${M.options.lock ? 'checked' : ''}> 시험 중 예제 갤러리 · AI 도우미 잠금</label>
+   <label title="오실로스코프 측정 문제처럼 코드를 보면 답이 보이는 시험용"><input type="checkbox" id="kxOptHide" ${M.options.hideCode ? 'checked' : ''}> 코드 가리기(측정 문제용)</label></div>
+  <h4>② 시작 상태 (학생이 처음 받는 화면)</h4>
+  <div class="kx-row"><button class="kx-b p" id="kxCap">📸 지금 화면을 시작 상태로</button><button class="kx-b" id="kxLoadStart" ${M.start ? '' : 'disabled'}>↩ 시작 상태 다시 불러오기</button>
+   <span class="kx-note">${M.start ? '저장됨 — 부품 ' + ((M.start.components || []).length + (M.start.boards ? M.start.boards.length : 0)) + '개 · 배선 ' + ((M.start.wires || []).length) + '개 (' + esc(M.startAt || '') + ')' : '아직 없음'}</span></div>
+  <h4>③ 채점 순서 <span class="kx-note">— 총 ${P.total}점 · 문항 ${P.items.filter(i => i.points).length}개${P.errs.length ? ' · <span class="kx-ng">오류 ' + P.errs.length + '개</span>' : ''}</span></h4>
+  <div class="kx-row" style="align-items:flex-start"><div style="flex:3;min-width:300px"><textarea id="kxScript" rows="14" spellcheck="false" placeholder="[30점] 문항 이름&#10;누르기 ...&#10;확인 ... = 1">${esc(M.script)}</textarea>
+   <div class="kx-chips">${names.concat(addrs).map(n => `<button data-ins="${esc(n)}">${esc(n)}</button>`).join('')}</div>
+   ${P.errs.length ? '<div class="kx-ng" style="font-size:12.5px;margin-top:4px">' + P.errs.map(esc).join('<br>') + '</div>' : ''}</div>
+   <div style="flex:2;min-width:280px"><div class="kx-help">${helpHtml()}</div></div></div>
+  <div class="kx-row" style="margin-top:10px"><button class="kx-b w" id="kxTry">▶ 지금 화면으로 채점 해 보기</button><button class="kx-b p" id="kxSave">💾 시험 파일 + 정답 파일 저장 (.json)</button>
+   <span class="kx-note">「시험_번호_제목.json」은 학생에게 나눠 주고(채점 순서 없음), 「정답_번호_제목.json」은 교사만 보관합니다(채점 · 고치기용).</span></div>
+  <div id="kxTryOut"></div>`;
+  const sync = () => {
+    M.no = $('kxNoQ').value.trim(); M.title = $('kxTitle').value; M.desc = $('kxDesc').value; M.timeLimitMin = +$('kxTime').value || 0; M.script = $('kxScript').value;
+    M.options = { lock: $('kxOptLock').checked, hideCode: $('kxOptHide').checked }; saveDraft();
+  };
+  B.querySelectorAll('input,textarea').forEach(e => e.addEventListener('change', sync));
+  $('kxScript').addEventListener('input', () => { sync(); });
+  $('kxScript').addEventListener('blur', () => { sync(); render(); });
+  B.querySelectorAll('[data-ins]').forEach(b => b.onclick = () => { const ta = $('kxScript'); const p = ta.selectionStart || ta.value.length; ta.value = ta.value.slice(0, p) + b.dataset.ins + ' ' + ta.value.slice(p); ta.focus(); ta.selectionStart = ta.selectionEnd = p + b.dataset.ins.length + 1; sync(); });
+  $('kxCap').onclick = () => { sync(); M.start = A.serialize(); M.startAt = fmtTime(now()); saveDraft(); toast('📸 시작 상태 저장'); render(); };
+  $('kxLoadStart').onclick = async () => { if (!M.start) return; if (!confirm('지금 화면을 지우고 시작 상태를 불러올까요?')) return; busy('시작 상태 불러오는 중…'); await A.restore(M.start); busy(); render(); };
+  $('kxNew').onclick = () => { if (!confirm('작성 중인 시험 내용을 지울까요?')) return; Object.assign(M, { id: null, no: '', title: '', desc: '', timeLimitMin: 10, options: { lock: true }, start: null, startAt: '', script: '' }); saveDraft(); render(); };
+  $('kxOpenEdit').onclick = async () => { const f = await pickFiles('.json,.kexam', false); if (!f.length) return; try { const d = readKey(f[0].text); Object.assign(M, { id: d.id, no: d.no || '', title: d.title, desc: d.desc, timeLimitMin: d.timeLimitMin, options: d.options || M.options, start: d.start, startAt: d.createdAt, script: d.script }); saveDraft(); render(); } catch(e){ alert(e.message); } };
+  $('kxSample').onclick = async () => { if (!confirm('지금 화면을 지우고 예시 시험(문제 회로 + 채점 순서)을 불러올까요?')) return; busy('예시 시험 만드는 중…'); try { await SAMPLE(M); saveDraft(); } catch(e){ alert('예시 불러오기 실패: ' + e.message); } busy(); render(); };
+  $('kxTry').onclick = async () => {
+    sync(); const P2 = parseScript(M.script); if (P2.errs.length) return alert('채점 순서에 오류가 있습니다:\n' + P2.errs.join('\n'));
+    busy('▶ 채점 해 보는 중… (화면을 건드리지 마세요)'); let r;
+    try { r = await runScript(P2, { teacher: true, answers: correctAnswers(M.script), onProgress: (i, n, t) => busy(`▶ 채점 해 보는 중… ${i + 1}/${n} — ${esc(t)}`) }); } finally { busy(); }
+    $('kxTryOut').innerHTML = (answerSteps(M.script).length ? '<p class="kx-note">✏ 「답」 문항은 정답을 자동으로 넣고 채점했습니다(회로 · 코드 부분 확인용).</p>' : '') + resultHtml(r, true);
+  };
+  $('kxSave').onclick = () => {
+    sync(); const P2 = parseScript(M.script);
+    if (!M.title.trim()) return alert('시험 제목을 적어 주세요');
+    if (!M.start) return alert('② 시작 상태를 먼저 저장해 주세요(📸)');
+    if (P2.errs.length) return alert('채점 순서에 오류가 있습니다:\n' + P2.errs.join('\n'));
+    if (!P2.total) return alert('채점 순서에 [배점] 문항이 없습니다');
+    if (!M.id) M.id = newId();
+    saveDraft();
+    const key = buildExam(M); const stu = buildStudent(Object.assign({ script: M.script }, key));
+    download('시험_' + noTxt(M.no) + M.title + '.json', JSON.stringify(stu));
+    setTimeout(() => download('정답_' + noTxt(M.no) + M.title + '.json', JSON.stringify(key)), 600);
+    toast('💾 시험 파일(학생용) + 정답 파일(교사용) 저장');
+  };
+}
+function resultHtml(r, teacher){
+  return `<h4>결과: <span class="kx-score">${r.score}</span> / ${r.total}점 ${r.fatal ? '<span class="kx-ng">⚠ ' + esc(r.fatal) + '</span>' : ''}</h4>
+  <table class="kx-tbl"><tr><th style="width:34%">문항</th><th style="width:84px;white-space:nowrap">점수</th><th>확인 내용</th></tr>
+  ${r.items.filter(it => it.points || it.checks.length).map(it => `<tr><td>${esc(it.title)}</td><td class="${it.got >= it.points ? 'kx-ok' : 'kx-ng'}" style="white-space:nowrap">${it.got} / ${it.points}</td>
+   <td>${it.checks.map(c => `<div class="${c.ok ? 'kx-ok' : 'kx-ng'}">${c.ok ? '✔' : '✘'} ${esc(teacher || true ? c.msg : '')}</div>`).join('') || '<span class="kx-note">(확인 항목 없음)</span>'}</td></tr>`).join('')}</table>`;
+}
+
+/* --- 시험 보기(학생) --- */
+function lockApp(on, hideCode){
+  const extra = hideCode ? ['exportBoardCode', 'saveProjectToFile', 'copyBoardCode', 'downloadProjectFile'] : [];
+  if (!on) extra.push('exportBoardCode', 'saveProjectToFile', 'copyBoardCode', 'downloadProjectFile');
+  document.body.classList.toggle('kx-hidecode', !!(on && hideCode));
+  A.lockTargets.concat(extra).forEach(fn => {
+    const cur = window[fn]; if (typeof cur !== 'function') return;
+    if (on && !cur.__kxLocked){ const w = function(){ toast('📝 시험 중에는 쓸 수 없습니다'); }; w.__kxLocked = true; w.__orig = cur; window[fn] = w; }
+    else if (!on && cur.__kxLocked){ const o = cur.__orig; window[fn] = o; }
+  });
+  const gb = A.galleryBtn(); if (gb) gb.disabled = !!on;
+}
+function renderTake(B){
+  const T = S.take;
+  if (!T){
+    B.innerHTML = `<p>선생님께 받은 <b>시험 파일(.json)</b>을 열고 이름을 적은 뒤 시작하세요. 시작하면 지금 화면은 시험 문제 화면으로 바뀝니다.</p>
+    <div class="kx-row"><label>이름 <input type="text" id="kxName" style="width:140px" value="${esc(LS.get('kexam.name') || '')}"></label><label>학번(선택) <input type="text" id="kxNo" style="width:110px" value="${esc(LS.get('kexam.no') || '')}"></label>
+    <button class="kx-b p" id="kxOpenExam">📂 시험 파일 열기</button></div><div id="kxExamInfo"></div>`;
+    $('kxOpenExam').onclick = async () => {
+      const no = $('kxNo').value.trim(), name = $('kxName').value.trim();
+      if (!name) return alert('이름을 먼저 적어 주세요');
+      LS.set('kexam.no', no); LS.set('kexam.name', name); const student = { no, name };
+      const f = await pickFiles('.json,.kexam', false); if (!f.length) return;
+      let ex; try { ex = readExam(f[0].text); } catch(e){ return alert(e.message); }
+      const box = 'white-space:pre-wrap;border:1px solid #d8d2c2;border-radius:8px;padding:8px 10px;background:#fff';
+      if (ex.isSet){
+        const progKey = 'kexam.setprog.' + ex.id + '.' + sidOf(student); const done = +(LS.get(progKey) || 0);
+        $('kxExamInfo').innerHTML = `<h4>📚 시험 세트 ${esc(ex.name)} — ${ex.list.length}문제 · 문제마다 ${ex.list[0] ? ex.list[0].timeLimitMin : ex.perMin}분</h4>
+         <div style="${box}">${ex.list.map((e, i) => `문제 ${i + 1}. ${esc(e.title)} (${e.total}점)`).join('\n')}</div>
+         <p>문제 1부터 차례로 풉니다. <b>문제마다 시간이 끝나면 답안이 자동으로 저장되고 다음 문제로 넘어갑니다.</b> 일찍 끝냈으면 📤 제출 → 다음 문제. 답안 파일 이름: 「${esc(name)}_문제1_답안(${esc(ex.name)}).json」 …</p>
+         <div class="kx-row"><button class="kx-b p" id="kxGo">✍ 문제 1부터 시작</button>${done > 0 && done < ex.list.length ? `<button class="kx-b w" id="kxResume">↩ 문제 ${done + 1}부터 이어서</button>` : ''}</div>`;
+        const go = async (from) => { if (!confirm('지금 화면이 시험 문제로 바뀝니다. 시작할까요?')) return; const set = Object.assign({}, ex, { idx: from, files: [] });
+          const rk = 'kexam.run.' + ex.list[from].id + '.' + sidOf(student); let resume = null; try { resume = from ? JSON.parse(LS.get(rk) || 'null') : null; } catch(e){}
+          await startExam(ex.list[from], student, resume, set, true); };
+        $('kxGo').onclick = () => go(0);
+        if ($('kxResume')) $('kxResume').onclick = () => go(done);
+        return;
+      }
+      const resumeKey = 'kexam.run.' + ex.id + '.' + sidOf(student);
+      let resume = null; try { resume = JSON.parse(LS.get(resumeKey) || 'null'); } catch(e){}
+      $('kxExamInfo').innerHTML = `<h4>${esc(ex.title)}</h4><div style="${box}">${esc(ex.desc || '')}</div>
+       <p>총 <b>${ex.total}</b>점 · 제한 시간 <b>${ex.timeLimitMin ? ex.timeLimitMin + '분' : '없음'}</b> · 시간이 끝나면 답안 파일이 자동으로 저장됩니다(채점은 선생님이 합니다)</p>
+       <div class="kx-row"><button class="kx-b p" id="kxGo">✍ 시험 시작</button>${resume ? '<button class="kx-b w" id="kxResume">↩ 이어서 풀기(' + esc(resume.savedAt) + ' 저장본)</button>' : ''}</div>`;
+      $('kxGo').onclick = () => startExam(ex, student, null);
+      if (resume) $('kxResume').onclick = () => startExam(ex, student, resume);
+    };
+    return;
+  }
+  if (!T.submitted){
+    B.innerHTML = `<h4>${esc(T.exam.title)}</h4><div style="white-space:pre-wrap;border:1px solid #d8d2c2;border-radius:8px;padding:8px 10px;background:#fff">${esc(T.exam.desc || '')}</div>
+     <p class="kx-note">${T.set ? '📚 세트 ' + esc(T.set.name) + ' · 문제 ' + (T.set.idx + 1) + '/' + T.set.list.length + ' · ' : ''}${esc(T.student.name)}${T.student.no ? ' (' + esc(T.student.no) + ')' : ''} · 시작 ${esc(fmtTime(new Date(T.startedAt)))} · 총 ${T.exam.total}점${T.exam.timeLimitMin ? ' · 제한 ' + T.exam.timeLimitMin + '분' : ''}</p>
+     ${ansList(T.exam).length ? '<h4>✏ 답 적기</h4><table class="kx-tbl">' + ansList(T.exam).map((st, i) => `<tr><td style="width:55%">${esc(st.label)}</td><td><input type="text" data-ans="${i}" value="${esc((T.answers || {})[st.label] || '')}" placeholder="${st.text ? '글자로' : '숫자로(단위 빼고)'}"></td></tr>`).join('') + '</table><p class="kx-note">적은 답은 바로 저장됩니다.</p>' : ''}
+     <p><b>시간이 끝나면 답안 파일(.json)이 자동으로 저장</b>됩니다${T.set && T.set.idx + 1 < T.set.list.length ? ' — 그리고 <b>다음 문제로 자동으로 넘어갑니다</b>' : ''}. 일찍 끝냈으면 위쪽 막대의 <b>📤 제출</b>을 눌러도 됩니다. 저장된 답안 파일을 선생님께 내세요. 점수는 선생님이 채점합니다.</p>`;
+    const AS = ansList(T.exam);
+    B.querySelectorAll('[data-ans]').forEach(inp => inp.addEventListener('input', () => { T.answers = T.answers || {}; T.answers[AS[+inp.dataset.ans].label] = inp.value; autosave(true); }));
+    return;
+  }
+  const files = T.set ? T.set.files : [{ name: T.fileName, text: T.fileText }];
+  B.innerHTML = `<h4>✅ ${T.set ? '시험 세트 ' + esc(T.set.name) + ' 모두 끝' : '제출 완료 — ' + esc(T.exam.title)}</h4>
+   <p>답안 파일 ${files.length}개가 저장되었습니다(내려받기 폴더). 이 파일들을 선생님께 내세요. 점수는 선생님이 채점합니다.</p>
+   <ul>${files.map(f => '<li>' + esc(f.name) + '</li>').join('')}</ul>
+   <div class="kx-row" style="margin-top:10px"><button class="kx-b p" id="kxReDown">⬇ 답안 파일 다시 받기</button><button class="kx-b" id="kxEnd">시험 끝내기</button></div>`;
+  $('kxReDown').onclick = () => files.forEach((f, i) => setTimeout(() => download(f.name, f.text), i * 500));
+  $('kxEnd').onclick = () => { S.take = null; bar(); render(); };
+}
+async function startExam(ex, student, resume, set, noAsk){
+  if (!resume && !noAsk && !confirm('지금 화면이 시험 문제로 바뀝니다. 시작할까요?')) return;
+  busy(set ? `📚 ${esc(set.name)} — 문제 ${set.idx + 1}/${set.list.length} 불러오는 중…` : '시험 문제 불러오는 중…');
+  try { if (A.running()) await A.stop(); } catch(e){}
+  lockApp(false);
+  try { await A.restore(resume ? resume.answer : ex.start); } catch(e){ busy(); return alert('불러오기 실패: ' + e.message); }
+  busy();
+  const startedAt = resume ? resume.startedAt : Date.now();
+  S.take = { exam: ex, student, set: set || null, startedAt, deadline: ex.timeLimitMin ? startedAt + ex.timeLimitMin * 60000 : 0, submitted: false, answers: resume && resume.answers ? resume.answers : {} };
+  if (ex.options && (ex.options.lock || ex.options.hideCode)) lockApp(!!ex.options.lock || !!ex.options.hideCode, !!ex.options.hideCode);
+  close(); bar(); if (!resume) autosave();
+  toast(set ? `✍ 문제 ${set.idx + 1}/${set.list.length} 시작 — ${ex.timeLimitMin}분` : '✍ 시험 시작 — 위쪽 막대에서 문제 보기 · 제출');
+  if (set) open('take');
+}
+function bar(){
+  let b = $('kxBar'); const T = S.take;
+  if (!T || T.submitted){ if (b) b.remove(); clearInterval(bar.t); lockApp(false); return; }
+  if (!b){ b = document.createElement('div'); b.id = 'kxBar'; document.body.appendChild(b); }
+  b.innerHTML = `📝 ${T.set ? '<b>' + esc(T.set.name) + ' · 문제 ' + (T.set.idx + 1) + '/' + T.set.list.length + '</b> ' : ''}<b>${esc(T.exam.title)}</b> <span>${esc(T.student.name)}</span> <span class="t" id="kxClock">--:--</span>
+   <button id="kxQ">📄 문제${ansList(T.exam).length ? ' · ✏ 답' : ''}</button><button class="p" id="kxSubmit">📤 제출</button>`;
+  $('kxQ').onclick = () => open('take');
+  $('kxSubmit').onclick = () => submit(false);
+  clearInterval(bar.t);
+  const tick = () => {
+    const c = $('kxClock'); if (!c || !S.take) return;
+    const el = (Date.now() - T.startedAt) / 1000;
+    if (T.deadline){ const left = (T.deadline - Date.now()) / 1000; c.textContent = '⏱ 남은 ' + fmtDur(left); c.classList.toggle('warn', left < 120); if (left <= 0 && !T.submitting){ submit(true); } }
+    else c.textContent = '⏱ ' + fmtDur(el);
+    if (!tick.n || Date.now() - tick.n > 30000){ tick.n = Date.now(); autosave(); }
+  };
+  tick(); bar.t = setInterval(tick, 1000);
+}
+function autosave(quick){
+  const T = S.take; if (!T || T.submitted || T.busy) return;
+  try {
+    const key = 'kexam.run.' + T.exam.id + '.' + sidOf(T.student);
+    let ans = null; if (quick){ try { ans = (JSON.parse(LS.get(key) || 'null') || {}).answer; } catch(e){} }
+    LS.set(key, JSON.stringify({ answer: ans || A.serialize(), answers: T.answers || {}, startedAt: T.startedAt, savedAt: fmtTime(now()) }));
+  } catch(e){}
+}
+async function submit(auto){
+  const T = S.take; if (!T || T.submitted || T.submitting) return;
+  const more = T.set && T.set.idx + 1 < T.set.list.length;
+  if (!auto && !confirm('제출할까요? 제출하면 고칠 수 없습니다.' + (more ? '\n제출하면 다음 문제로 넘어갑니다.' : '') + '\n(시간이 끝나면 자동으로 제출됩니다)')) return;
+  T.submitting = true; T.busy = true;
+  try { if (A.running()) await A.stop(); } catch(e){}
+  const answer = A.serialize(); const submittedAt = Date.now();
+  const res = { format: 'kexam-result', version: 2, app: APP, examId: T.exam.id, examNo: T.exam.no || '', examTitle: T.exam.title,
+    setId: T.set ? T.set.id : '', setName: T.set ? T.set.name : '', setIndex: T.set ? T.set.idx + 1 : 0,
+    student: T.student, startedAt: fmtTime(new Date(T.startedAt)), submittedAt: fmtTime(new Date(submittedAt)), elapsedSec: Math.round((submittedAt - T.startedAt) / 1000),
+    autoSubmit: !!auto, answers: T.answers || {}, answer };
+  res.check = await sha256(JSON.stringify(res) + T.exam.id);
+  T.submitted = true; T.busy = false;
+  T.fileName = T.set ? `${T.student.name}_문제${T.set.idx + 1}_답안(${T.set.name}).json` : `${T.student.name}_답안_${noTxt(T.exam.no)}${T.exam.title}.json`;
+  T.fileText = JSON.stringify(res);
+  LS.del('kexam.run.' + T.exam.id + '.' + sidOf(T.student));
+  download(T.fileName, T.fileText);
+  if (T.set){ T.set.files.push({ name: T.fileName, text: T.fileText }); LS.set('kexam.setprog.' + T.set.id + '.' + sidOf(T.student), String(T.set.idx + 1)); }
+  if (more){
+    const set = T.set; set.idx++;
+    busy(`${auto ? '⏰ 시간 종료 — ' : ''}문제 ${set.idx}/${set.list.length} 답안 저장 완료 → 다음 문제로 넘어갑니다…`); await sleep(2000); busy();
+    await startExam(set.list[set.idx], T.student, null, set, true);
+    return;
+  }
+  if (T.set) LS.del('kexam.setprog.' + T.set.id + '.' + sidOf(T.student));
+  if (auto) toast('⏰ 시간 종료 — 답안 파일을 저장했습니다');
+  bar(); open('take');
+}
+
+/* --- 시험 세트 만들기(교사) --- */
+function renderSet(B){
+  const Z = S.set;
+  B.innerHTML = `<p>여러 문제를 묶어 <b>한 번에 차례로</b> 보게 합니다(최대 10문제). 학생은 세트 파일 하나만 열면 문제 1 → 문제 2 … 순서로 풀고, 문제마다 제한 시간이 끝나면 답안이 저장되고 다음 문제로 넘어갑니다.</p>
+  <div class="kx-row"><label>세트 이름 <input type="text" id="kxSetName" value="${esc(Z.name)}" placeholder="예: A1" style="width:120px"></label><label>문제당 시간 <input type="number" id="kxSetMin" min="1" max="120" value="${Z.perMin}" style="width:64px">분</label>
+   <button class="kx-b" id="kxSetAdd" ${Z.keys.length >= 10 ? 'disabled' : ''}>📂 정답 파일 추가(정답_번호_….json, 여러 개)</button><button class="kx-b" id="kxSetClr">비우기</button></div>
+  <table class="kx-tbl"><tr><th style="width:70px">순서</th><th>문제(번호 · 제목)</th><th style="width:70px">배점</th><th style="width:130px"></th></tr>
+  ${Z.keys.map((k, i) => `<tr><td>문제 ${i + 1}</td><td>${esc((k.no ? k.no + '번 ' : '') + k.title)}</td><td>${k.total}점</td><td><button class="kx-b" data-up="${i}" ${i ? '' : 'disabled'}>▲</button> <button class="kx-b" data-dn="${i}" ${i < Z.keys.length - 1 ? '' : 'disabled'}>▼</button> <button class="kx-b" data-rm="${i}">✕</button></td></tr>`).join('') || '<tr><td colspan="4" class="kx-note">아직 없음 — 넣은 순서대로 문제 1, 문제 2 … 가 됩니다</td></tr>'}</table>
+  <div class="kx-row" style="margin-top:10px"><button class="kx-b p" id="kxSetSave" ${Z.keys.length ? '' : 'disabled'}>💾 세트 저장 → 시험세트_이름.json(학생용) + 정답세트_이름.json(교사용)</button>
+   <span class="kx-note">문제 ${Z.keys.length}/10 · 총 ${Z.keys.length * Z.perMin}분</span></div>`;
+  const sync = () => { Z.name = $('kxSetName').value.trim(); Z.perMin = Math.max(1, +$('kxSetMin').value || 10); };
+  $('kxSetName').onchange = $('kxSetMin').onchange = () => { sync(); render(); };
+  $('kxSetAdd').onclick = async () => { sync(); const fs = await pickFiles('.json,.kexam', true);
+    for (const f of fs){ try { for (const k of readKeys(f.text)){ if (Z.keys.length >= 10){ alert('한 세트는 최대 10문제입니다'); break; } Z.keys.push(k); } } catch(e){ alert(f.name + ': ' + e.message); } } render(); };
+  $('kxSetClr').onclick = () => { Z.keys = []; render(); };
+  B.querySelectorAll('[data-up]').forEach(b => b.onclick = () => { const i = +b.dataset.up; [Z.keys[i - 1], Z.keys[i]] = [Z.keys[i], Z.keys[i - 1]]; render(); });
+  B.querySelectorAll('[data-dn]').forEach(b => b.onclick = () => { const i = +b.dataset.dn; [Z.keys[i + 1], Z.keys[i]] = [Z.keys[i], Z.keys[i + 1]]; render(); });
+  B.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { Z.keys.splice(+b.dataset.rm, 1); render(); });
+  $('kxSetSave').onclick = () => { sync(); if (!Z.name) return alert('세트 이름을 적어 주세요(예: A1)');
+    const o = buildSet(Z.name, Z.keys, Z.perMin);
+    download('시험세트_' + Z.name + '.json', JSON.stringify(o.student)); setTimeout(() => download('정답세트_' + Z.name + '.json', JSON.stringify(o.key)), 600);
+    toast('💾 시험세트(학생용) + 정답세트(교사용) 저장'); };
+}
+
+/* --- 채점함 --- */
+function renderGrade(B){
+  const G = S.grade; const keys = Object.values(G.keys).sort((a, b) => String(a.no).localeCompare(String(b.no), 'ko', { numeric: true }));
+  const keyOf = r => G.keys[r.data.examId];
+  B.innerHTML = `<p>① <b>정답 파일</b>(정답_번호_제목.json 또는 정답세트_이름.json)을 넣고 ② <b>학생 답안 파일</b>(답안_….json)을 여러 개 넣은 뒤 ③ <b>▶ 채점</b>을 누르면, 이 PC 에서 답안을 하나씩 실행해 점수를 매깁니다. 여러 번호를 한꺼번에 넣어도 시험별로 맞춰 채점합니다. 지금 화면은 바뀌니 필요하면 먼저 저장하세요.</p>
+  <div class="kx-row"><button class="kx-b p" id="kxGKey">① 📂 정답 파일 넣기(여러 개)</button><span class="kx-note">${keys.length ? keys.map(k => '✔ ' + esc((k.no ? k.no + '번 ' : '') + k.title) + ' (' + k.total + '점)').join(' · ') : '아직 없음'}</span></div>
+  <div class="kx-row" style="margin-top:6px"><button class="kx-b p" id="kxGAdd">② 📥 학생 답안 넣기(여러 개)</button><button class="kx-b w" id="kxGRun" ${keys.length && G.rows.length ? '' : 'disabled'}>③ ▶ 채점</button>
+   <button class="kx-b" id="kxGCsv" ${G.rows.some(r => r.re) ? '' : 'disabled'}>⬇ 점수표 CSV</button><button class="kx-b" id="kxGClr">비우기</button><span class="kx-note">답안 ${G.rows.length}개</span></div>
+  <table class="kx-tbl"><tr><th>세트 · 문제</th><th>번호</th><th>학번</th><th>이름</th><th>제출 시각</th><th>걸린 시간</th><th>점수</th><th>문항별</th><th></th></tr>
+  ${G.rows.map((r, i) => { const d = r.data; const k = keyOf(r);
+    return `<tr><td>${d.setName ? esc(d.setName) + ' · 문제 ' + d.setIndex : ''}</td><td>${esc(d.examNo || (k && k.no) || '')}</td><td>${esc(d.student.no)}</td><td>${esc(d.student.name)}</td><td>${esc(d.submittedAt)}${d.autoSubmit ? ' ⏰' : ''}</td><td>${fmtDur(d.elapsedSec)}</td>
+     <td style="font-weight:700">${r.re ? r.re.score + ' / ' + r.re.total : (r.err ? '<span class="kx-ng">' + esc(r.err) + '</span>' : (k ? '-' : '<span class="kx-ng">정답 파일 없음</span>'))}${r.badHash ? ' <span class="kx-ng" title="파일 내용이 바뀜">⚠ 변조?</span>' : ''}</td>
+     <td>${r.re ? r.re.items.filter(it => it.points).map(it => `<span class="${it.got >= it.points ? 'kx-ok' : 'kx-ng'}">${it.got}</span>`).join(' · ') : ''}</td>
+     <td><button class="kx-b" data-view="${i}">👁 답안</button> ${r.re ? `<button class="kx-b" data-det="${i}">상세</button>` : ''}</td></tr>`; }).join('')}</table>
+  <div id="kxGDet"></div>`;
+  $('kxGKey').onclick = async () => { const fs = await pickFiles('.json,.kexam', true); for (const f of fs){ try { readKeys(f.text).forEach(k => G.keys[k.id] = k); } catch(e){ alert(f.name + ': ' + e.message); } } G.rows.forEach(r => r.re = null); render(); };
+  $('kxGAdd').onclick = async () => {
+    const fs = await pickFiles('.json,.kres', true);
+    for (const f of fs){
+      try { const d = JSON.parse(f.text); if (d.format !== 'kexam-result') throw new Error('학생 답안 파일이 아님'); checkApp(d);
+        const chk = d.check; const copy = Object.assign({}, d); delete copy.check;
+        const badHash = (await sha256(JSON.stringify(copy) + d.examId)) !== chk;
+        G.rows = G.rows.filter(r => !(sidOf(r.data.student) === sidOf(d.student) && r.data.examId === d.examId && (r.data.setId || '') === (d.setId || '')));
+        G.rows.push({ data: d, badHash, re: null });
+      } catch(e){ alert(f.name + ': ' + e.message); }
+    }
+    const ord = r => { const k = G.keys[r.data.examId]; return String(r.data.setIndex || r.data.examNo || (k && k.no) || '').padStart(4, '0'); };
+    G.rows.sort((a, b) => String(a.data.setName || '~').localeCompare(String(b.data.setName || '~')) || String(sidOf(a.data.student)).localeCompare(String(sidOf(b.data.student)), 'ko', { numeric: true }) || ord(a).localeCompare(ord(b)));
+    render();
+  };
+  $('kxGClr').onclick = () => { G.rows = []; render(); };
+  $('kxGRun').onclick = async () => {
+    for (let i = 0; i < G.rows.length; i++){
+      const r = G.rows[i]; const k = keyOf(r); if (!k){ r.err = '정답 파일 없음'; continue; }
+      const P = parseScript(k.script);
+      busy(`📊 채점 중… ${i + 1}/${G.rows.length} — ${esc(r.data.student.no)} ${esc(r.data.student.name)}`);
+      try { await A.restore(r.data.answer); r.re = await runScript(P, { teacher: true, answers: r.data.answers || {}, onProgress: (q, n) => busy(`📊 채점 중… ${i + 1}/${G.rows.length} — ${esc(r.data.student.name)} (${q + 1}/${n})`) }); r.err = null; }
+      catch(e){ r.err = e.message; }
+    }
+    try { await A.stop(); } catch(e){}
+    busy(); render();
+  };
+  $('kxGCsv').onclick = () => {
+    const head = ['세트', '문제', '번호', '시험', '학번', '이름', '제출 시각', '걸린 시간(초)', '자동 제출', '점수', '만점', '문항별 점수', '변조 의심'];
+    const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+    const lines = [head.map(q).join(',')].concat(G.rows.map(r => { const d = r.data; const k = keyOf(r) || {}; return [d.setName || '', d.setIndex || '', d.examNo || k.no || '', d.examTitle, d.student.no, d.student.name, d.submittedAt, d.elapsedSec, d.autoSubmit ? 'O' : '',
+      r.re ? r.re.score : (r.err || ''), r.re ? r.re.total : (k.total || ''), r.re ? r.re.items.filter(it => it.points).map(it => it.got + '/' + it.points).join(' · ') : '', r.badHash ? 'O' : ''].map(q).join(','); }));
+    download('점수표_' + fmtTime(now()).replace(/[: ]/g, '-') + '.csv', '﻿' + lines.join('\r\n'), 'text/csv;charset=utf-8');
+  };
+  B.querySelectorAll('[data-view]').forEach(b => b.onclick = async () => { const r = G.rows[+b.dataset.view]; busy('답안 불러오는 중…'); await A.restore(r.data.answer); busy(); close(); toast('👁 ' + r.data.student.no + ' ' + r.data.student.name + ' 답안 — 📝 시험 → 채점으로 돌아가기'); });
+  B.querySelectorAll('[data-det]').forEach(b => b.onclick = () => { const r = G.rows[+b.dataset.det]; $('kxGDet').innerHTML = '<h4>' + esc(r.data.student.no + ' ' + r.data.student.name) + ' 답 : ' + esc(Object.entries(r.data.answers || {}).map(([a, v]) => a + '=' + v).join(' · ') || '(적은 답 없음)') + '</h4>' + resultHtml(r.re, true); });
+}
+
+/* ---------------- 예시 시험 ---------------- */
+async function SAMPLE(M){
+  if (APP === 'plc'){
+    if (isRunning) toggleRun();
+    clearCanvas();
+    const plc = spawnComponent('plc-ls', 60, 60); document.getElementById(plc).dataset.label = 'PLC1';
+    const psu = spawnComponent('psu24v', 60, 360); document.getElementById(psu).dataset.label = 'PSU1';
+    const pb1 = spawnComponent('pb-start', 380, 60); document.getElementById(pb1).dataset.label = 'PB1(기동)';
+    const pb2 = spawnComponent('pb-stop', 380, 250); document.getElementById(pb2).dataset.label = 'PB2(정지)';
+    const pl = spawnComponent('ind-lamp', 660, 60); document.getElementById(pl).dataset.label = 'PL1(운전)';
+    wireDirect(psu + '_OUTP', plc + '_24P'); wireDirect(psu + '_OUTN', plc + '_24N'); wireDirect(psu + '_OUTN', plc + '_COM');
+    wireDirect(psu + '_OUTP', pb1 + '_COM'); wireDirect(pb1 + '_NO', plc + '_X0');
+    wireDirect(psu + '_OUTP', pb2 + '_COM'); wireDirect(pb2 + '_NC', plc + '_X1');
+    wireDirect(plc + '_Y0', pl + '_P'); wireDirect(psu + '_OUTN', pl + '_N');
+    const prog = getPlcProg(plc); prog.activeProgramIndex = 0; prog.programs = [{ name: 'Main', rungs: [] }];
+    $all('.placed-component').forEach(c => refreshComponentLabel(c.id));
+    powerOn = true; const ps = $('powerSwitch'); if (ps) ps.checked = true; try { togglePower(true); } catch(e){}
+    try { $('projectNameInput').value = '시험 — 자기유지 회로'; } catch(e){}
+    await sleep(200);
+    Object.assign(M, { id: null, title: '자기유지(기동 · 정지) 회로 래더 작성', timeLimitMin: 10, options: { lock: true },
+      desc: '배선은 이미 되어 있습니다. PLC1(LS)에 래더를 작성하세요.\n\n· PB1(기동, a접점) = X0 · PB2(정지, b접점) = X1 · PL1(운전 램프) = Y0\n· PB1을 누르면 PL1이 켜지고, PB1에서 손을 떼도 계속 켜져 있어야 합니다(자기유지).\n· PB2를 누르면 PL1이 꺼져야 합니다.\n· PB1과 PB2를 함께 누르면 정지가 우선입니다.',
+      script:
+`# 자기유지 회로 채점 순서 (PLC)
+# 꺼져 있는지 보는 확인은 반드시 「켜지는 동작」과 같은 문항에 넣어야 빈 래더가 점수를 받지 않습니다.
+[30점] 처음엔 꺼져 있고, PB1을 누르면 PL1이 켜진다
+대기 300
+확인 Y0 = 0
+누르기 PB1 300
+대기확인 1000 Y0 = 1
+확인 PL1 = 켜짐
+
+[30점] PB1에서 손을 떼도 계속 켜져 있다(자기유지)
+대기 500
+확인 Y0 = 1
+확인 PL1 = 켜짐
+
+[30점] 켜진 상태에서 PB2를 누르면 꺼진다
+확인 Y0 = 1
+누르기 PB2 300
+대기확인 1000 Y0 = 0
+확인 PL1 = 꺼짐
+
+[10점] PB1 · PB2를 함께 누르면 정지 우선
+누르기 PB1 300
+대기확인 1000 Y0 = 1
+누르기 PB2
+누르기 PB1
+대기 400
+확인 Y0 = 0
+떼기 PB1
+떼기 PB2
+` });
+  } else {
+    if (isSimulating) toggleSimulation();
+    clearCanvasAll(); const k = spawnBoard('r3'); spawnComponent('btn'); spawnComponent('led');
+    const pos = [[300, 120], [720, 470]]; document.querySelectorAll('.placed-component').forEach(el => { if (/^comp_/.test(el.id)) { const p = pos.shift() || [800, 120]; el.style.left = p[0] + 'px'; el.style.top = p[1] + 'px'; } });
+    try { updateAllWires(); } catch(e){}
+    const code = `// 버튼(D2)을 누르고 있는 동안 LED(D13)를 켜고, 시리얼에 ON / OFF 를 출력하세요.\n// 버튼은 INPUT_PULLUP 으로(누르면 LOW).\n\nvoid setup() {\n  \n}\n\nvoid loop() {\n  \n}\n`;
+    const ed = document.getElementById('codeEditor' + k.toUpperCase()); if (ed) { ed.value = code; ed.dispatchEvent(new Event('input', { bubbles: true })); }
+    try { $('projectNameInput').value = '시험 — 버튼으로 LED 켜기'; } catch(e){}
+    await sleep(200);
+    Object.assign(M, { id: null, title: '버튼으로 LED 켜기 (UNO R3)', timeLimitMin: 10, options: { lock: true },
+      desc: '보드 · 택트 스위치 · LED가 놓여 있습니다. 배선하고 코드를 작성하세요.\n\n· 택트 스위치: D2 ↔ GND (pinMode INPUT_PULLUP, 누르면 LOW)\n· LED: D13 → LED → GND\n· 버튼을 누르고 있는 동안만 LED가 켜지고, 떼면 꺼집니다.\n· 버튼 상태가 바뀔 때 시리얼(9600)에 「ON」 또는 「OFF」를 한 줄 출력합니다.',
+      script:
+`# 버튼으로 LED 켜기 채점 순서 (임베디드)
+# 꺼져 있는지 보는 확인은 「켜지는 동작」과 같은 문항에 넣어야 빈 코드가 점수를 받지 않습니다.
+[40점] 처음엔 꺼져 있고, 버튼을 누르면 LED가 켜진다
+대기 500
+확인 D13 = 0
+누르기 btn#1
+대기 400
+확인 D13 = 1
+확인 led#1 = 켜짐
+
+[20점] 누르면 시리얼에 ON 이 나온다
+확인 시리얼 "ON"
+
+[40점] 버튼을 떼면 LED가 꺼지고 시리얼에 OFF
+확인 D13 = 1
+떼기 btn#1
+대기 400
+확인 D13 = 0
+확인 led#1 = 꺼짐
+확인 시리얼 "OFF"
+` });
+  }
+  M.start = A.serialize(); M.startAt = fmtTime(now());
+  await A.restore(M.start);   // 학생이 받는 것과 똑같이 다시 불러와 코드 · 배선 상태를 맞춤
+}
+
+/* ---------------- 위쪽 단추 ---------------- */
+function addButton(){
+  if ($('kxBtn')) return;
+  const gb = A.galleryBtn(); if (!gb || !gb.parentNode) return setTimeout(addButton, 800);
+  const b = document.createElement('button'); b.id = 'kxBtn'; b.className = gb.className; b.textContent = '📝 시험'; b.title = '시험 보기 · (교사 모드) 시험 만들기 · 채점';
+  b.onclick = () => open(S.take && !S.take.submitted ? 'take' : tab);
+  gb.parentNode.insertBefore(b, gb.nextSibling);
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(addButton, 300)); else setTimeout(addButton, 300);
+window.addEventListener('beforeunload', e => { if (S.take && !S.take.submitted){ autosave(); e.preventDefault(); e.returnValue = ''; } });
+
+window.KEXAM = { APP, A, parseScript, runScript, open, close, S, buildExam, buildStudent, buildSet, readExam, readKey, readKeys, showTags, SAMPLE, submit, startExam, renderNow: () => ui && render() };
 })();
 
 </script>
