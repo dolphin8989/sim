@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<title>한국폴리텍VII대학 메카트로닉스공학과 K군의 PLC 시뮬레이터 Ver1.32</title>
+<title>한국폴리텍VII대학 메카트로닉스공학과 K군의 PLC 시뮬레이터 Ver1.33</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
   :root{
@@ -2331,7 +2331,7 @@ html.sk #cv{border-left:2px dashed rgba(59,56,51,.3)}
   <div class="brand">
     <div class="brand-mark">P1</div>
     <div class="brand-text">
-      <b data-i18n="brand.title">한국폴리텍VII대학 메카트로닉스공학과 K군의 PLC 시뮬레이터 Ver1.32</b>
+      <b data-i18n="brand.title">한국폴리텍VII대학 메카트로닉스공학과 K군의 PLC 시뮬레이터 Ver1.33</b>
       <span data-i18n="brand.subtitle">Multi-Vendor PLC / HMI Virtual Commissioning</span>
     </div>
   </div>
@@ -2516,11 +2516,11 @@ html.sk #cv{border-left:2px dashed rgba(59,56,51,.3)}
    에이전트·실제 산업통신 프로토콜은 다음 버전으로 미룹니다(팔레트에는 자리를 잡아
    두고 "다음 버전에서 지원" 안내만 뜨게 해 확장 지점을 명확히 남겨둡니다).
    ============================================================ */
-const APP_VERSION = 'Ver1.32';
+const APP_VERSION = 'Ver1.33';
 
 /* ---------------- i18n ---------------- */
 const STRINGS = {
-  "brand.title": { ko: "한국폴리텍VII대학 메카트로닉스공학과 K군의 PLC 시뮬레이터 Ver1.32", en: "Korea Polytechnics VII Mechatronics · K's PLC Simulator Ver1.32" },
+  "brand.title": { ko: "한국폴리텍VII대학 메카트로닉스공학과 K군의 PLC 시뮬레이터 Ver1.33", en: "Korea Polytechnics VII Mechatronics · K's PLC Simulator Ver1.33" },
   "brand.subtitle": { ko: "Multi-Vendor PLC / HMI Virtual Commissioning", en: "Multi-Vendor PLC / HMI Virtual Commissioning" },
   "toolbar.newProject": { ko: "🆕 새 프로젝트", en: "🆕 New Project" },
   "toolbar.projectNameTitle": { ko: "프로젝트 이름", en: "Project name" },
@@ -10204,6 +10204,7 @@ setTimeout(plcCheckpoint, 600);
 
 /* ---------------- 릴리즈 노트 ---------------- */
 const RELEASE_NOTES = [
+  { ver:'Ver1.33', items:{ ko:['📝 시험 막대(남은 시간 · 문제 · 제출) 위치 옮기기: 왼쪽 ⠿ 손잡이를 끌면 화면 어디로든 이동 — 위치는 기억되고, 손잡이를 두 번 누르면 원래 자리(위 가운데)', '⇤ 버튼으로 막대를 줄이기(남은 시간 · 📄 · 📤만 표시) / ⇔ 로 다시 펼치기'], en:['Exam bar can be dragged by its grip (position remembered, double-click to reset) and collapsed with the ⇤ button'] } },
   { ver:'Ver1.32', items:{ ko:['📚 시험 세트: 여러 문제(최대 10개)를 묶어 차례로 보기 — 문제마다 제한 시간이 끝나면 답안 자동 저장 후 다음 문제로 자동 이동(📤 제출로 일찍 넘어가기도 가능), 중간에 꺼져도 이어서 풀기', '🧑\u200d🏫 교사 모드 「📚 시험 세트」 탭: 정답 파일을 순서대로 넣어 「시험세트_이름.json」(학생용) + 「정답세트_이름.json」(교사용) 저장, 문제당 시간 설정', '✍ 학생은 이름만 적으면 시작(학번은 선택), 답안 파일 이름은 「홍길동_문제1_답안(A1).json」처럼 자동', '📊 채점: 정답세트 파일도 넣을 수 있고, 표 · CSV 에 세트 · 문제 순서 열 추가'], en:['Exam sets: up to 10 problems taken in order with auto-submit and auto-advance per time limit; set builder in teacher mode; answer files named by student and problem'] } },
   { ver:'Ver1.31', items:{ ko:['📝 시험을 교사 채점 방식으로 변경: 학생은 시험 파일(.json)만 받아 풀고, 시간이 끝나면(또는 📤 제출) 답안 파일(.json)이 자동 저장됨 — 학생 PC 에서는 채점 · 점수 표시 · 연습 채점을 하지 않음', '🔑 교사 모드(비밀번호) — 「시험 만들기」와 「채점」은 교사 모드에서만 보임', '💾 시험 저장 시 번호별로 「시험_번호_제목.json」(학생용, 채점 순서 없음)과 「정답_번호_제목.json」(교사용) 두 파일 생성', '📊 채점: 정답 파일 여러 개(번호별) + 학생 답안 여러 개를 넣으면 시험별로 맞춰 하나씩 실행해 채점 → 표 · 문항별 점수 · CSV (예전 .kexam 도 정답 파일로 사용 가능)'], en:['Exams are now teacher-graded: students get a .json exam and auto-save a .json answer when time runs out; teacher mode (password) for making and grading with per-number answer-key files'] } },
   { ver:'Ver1.30', items:{ ko:['✏ 시험: 학생이 직접 적는 「답」 문항(답 "질문" = 값 ±오차 · 글자 답) — 오실로스코프 측정 문제용, 시험 막대 「📄 문제 · ✏ 답」에서 입력 · 자동 저장, 채점함 재채점에도 반영', '🙈 시험 옵션 「코드 가리기(측정 문제용)」 — 시험 중 코드 창을 흐리게 하고 코드 내보내기 · 저장을 잠금', '📝 채점 명령 추가: 시리얼입력 "ON"(시리얼 모니터에서 보낸 것처럼), 확인 D9:% (PWM 듀티 %), 설정 센서#1 값(실제 눈금 값 · 50% 처럼 비율도), 확인 시리얼은 마지막 동작 뒤에 나온 글자만 봄'], en:['Exam: student-entered answers (for oscilloscope measurement), hide-code option, serial input / PWM duty / raw sensor value commands, 10 R4 exams'] } },
@@ -23425,6 +23426,9 @@ const CSS_TXT = `
 .kx-chips button{border:1px solid #c9c2b0;background:#fff;border-radius:99px;padding:2px 9px;font:12px ui-monospace,Consolas,monospace;cursor:pointer;color:#333}
 #kxBar{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99990;background:#1f2937;color:#fff;border-radius:12px;padding:6px 10px;display:flex;gap:8px;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.35);font-size:14px;max-width:96vw;flex-wrap:wrap}
 #kxBar b{color:#fde68a}
+#kxBar .grip{cursor:grab;user-select:none;touch-action:none;padding:2px 4px;border-radius:6px;background:#374151;font-size:15px;line-height:1}
+#kxBar.drag{opacity:.85}#kxBar.drag .grip{cursor:grabbing}
+#kxBar.mini .full{display:none}
 #kxBar .t{font:700 16px ui-monospace,Consolas,monospace;background:#111827;border-radius:6px;padding:2px 8px}
 #kxBar .t.warn{background:#b91c1c}
 #kxBar button{border:0;border-radius:8px;padding:5px 10px;cursor:pointer;font:inherit;background:#374151;color:#fff}
@@ -23524,10 +23528,11 @@ function helpHtml(){
     return `<div class="kx-hl"><code>${esc(l.slice(0, i).trim())}</code> <span>${esc(l.slice(i + 1).trim())}</span></div>`;
   }).join('');
 }
+function ensureCss(){ if (document.getElementById('kxCss')) return; const st = document.createElement('style'); st.id = 'kxCss'; st.textContent = CSS_TXT; document.head.appendChild(st); }
 function open(t){
   if (t) tab = t;
   if (!ui){
-    const st = document.createElement('style'); st.textContent = CSS_TXT; document.head.appendChild(st);
+    ensureCss();
     ui = document.createElement('div'); ui.className = 'kx-modal'; document.body.appendChild(ui);
     ui.addEventListener('mousedown', e => { if (e.target === ui) close(); });
   }
@@ -23667,7 +23672,7 @@ function renderTake(B){
     B.innerHTML = `<h4>${esc(T.exam.title)}</h4><div style="white-space:pre-wrap;border:1px solid #d8d2c2;border-radius:8px;padding:8px 10px;background:#fff">${esc(T.exam.desc || '')}</div>
      <p class="kx-note">${T.set ? '📚 세트 ' + esc(T.set.name) + ' · 문제 ' + (T.set.idx + 1) + '/' + T.set.list.length + ' · ' : ''}${esc(T.student.name)}${T.student.no ? ' (' + esc(T.student.no) + ')' : ''} · 시작 ${esc(fmtTime(new Date(T.startedAt)))} · 총 ${T.exam.total}점${T.exam.timeLimitMin ? ' · 제한 ' + T.exam.timeLimitMin + '분' : ''}</p>
      ${ansList(T.exam).length ? '<h4>✏ 답 적기</h4><table class="kx-tbl">' + ansList(T.exam).map((st, i) => `<tr><td style="width:55%">${esc(st.label)}</td><td><input type="text" data-ans="${i}" value="${esc((T.answers || {})[st.label] || '')}" placeholder="${st.text ? '글자로' : '숫자로(단위 빼고)'}"></td></tr>`).join('') + '</table><p class="kx-note">적은 답은 바로 저장됩니다.</p>' : ''}
-     <p><b>시간이 끝나면 답안 파일(.json)이 자동으로 저장</b>됩니다${T.set && T.set.idx + 1 < T.set.list.length ? ' — 그리고 <b>다음 문제로 자동으로 넘어갑니다</b>' : ''}. 일찍 끝냈으면 위쪽 막대의 <b>📤 제출</b>을 눌러도 됩니다. 저장된 답안 파일을 선생님께 내세요. 점수는 선생님이 채점합니다.</p>`;
+     <p><b>시간이 끝나면 답안 파일(.json)이 자동으로 저장</b>됩니다${T.set && T.set.idx + 1 < T.set.list.length ? ' — 그리고 <b>다음 문제로 자동으로 넘어갑니다</b>' : ''}. 일찍 끝냈으면 시험 막대의 <b>📤 제출</b>을 눌러도 됩니다. 막대가 메뉴를 가리면 왼쪽 <b>⠿</b> 손잡이를 끌어 옮기거나 <b>⇤</b>로 줄이세요. 저장된 답안 파일을 선생님께 내세요. 점수는 선생님이 채점합니다.</p>`;
     const AS = ansList(T.exam);
     B.querySelectorAll('[data-ans]').forEach(inp => inp.addEventListener('input', () => { T.answers = T.answers || {}; T.answers[AS[+inp.dataset.ans].label] = inp.value; autosave(true); }));
     return;
@@ -23691,15 +23696,18 @@ async function startExam(ex, student, resume, set, noAsk){
   S.take = { exam: ex, student, set: set || null, startedAt, deadline: ex.timeLimitMin ? startedAt + ex.timeLimitMin * 60000 : 0, submitted: false, answers: resume && resume.answers ? resume.answers : {} };
   if (ex.options && (ex.options.lock || ex.options.hideCode)) lockApp(!!ex.options.lock || !!ex.options.hideCode, !!ex.options.hideCode);
   close(); bar(); if (!resume) autosave();
-  toast(set ? `✍ 문제 ${set.idx + 1}/${set.list.length} 시작 — ${ex.timeLimitMin}분` : '✍ 시험 시작 — 위쪽 막대에서 문제 보기 · 제출');
+  toast(set ? `✍ 문제 ${set.idx + 1}/${set.list.length} 시작 — ${ex.timeLimitMin}분` : '✍ 시험 시작 — 시험 막대에서 문제 보기 · 제출 (⠿ 끌어서 위치 옮기기)');
   if (set) open('take');
 }
 function bar(){
   let b = $('kxBar'); const T = S.take;
   if (!T || T.submitted){ if (b) b.remove(); clearInterval(bar.t); lockApp(false); return; }
-  if (!b){ b = document.createElement('div'); b.id = 'kxBar'; document.body.appendChild(b); }
-  b.innerHTML = `📝 ${T.set ? '<b>' + esc(T.set.name) + ' · 문제 ' + (T.set.idx + 1) + '/' + T.set.list.length + '</b> ' : ''}<b>${esc(T.exam.title)}</b> <span>${esc(T.student.name)}</span> <span class="t" id="kxClock">--:--</span>
-   <button id="kxQ">📄 문제${ansList(T.exam).length ? ' · ✏ 답' : ''}</button><button class="p" id="kxSubmit">📤 제출</button>`;
+  ensureCss();
+  if (!b){ b = document.createElement('div'); b.id = 'kxBar'; document.body.appendChild(b); barPos(b); }
+  b.innerHTML = `<span class="grip" id="kxGrip" title="끌어서 위치 옮기기 · 두 번 누르면 원래 자리">⠿</span><span class="full">📝 ${T.set ? '<b>' + esc(T.set.name) + ' · 문제 ' + (T.set.idx + 1) + '/' + T.set.list.length + '</b> ' : ''}<b>${esc(T.exam.title)}</b> <span>${esc(T.student.name)}</span></span> <span class="t" id="kxClock">--:--</span>
+   <button id="kxQ">📄<span class="full"> 문제${ansList(T.exam).length ? ' · ✏ 답' : ''}</span></button><button class="p" id="kxSubmit">📤<span class="full"> 제출</span></button><button id="kxMini" title="막대 줄이기 / 펼치기">${b.classList.contains('mini') ? '⇔' : '⇤'}</button>`;
+  $('kxMini').onclick = () => { b.classList.toggle('mini'); $('kxMini').textContent = b.classList.contains('mini') ? '⇔' : '⇤'; barSave(b); barClamp(b); };
+  barDrag(b, $('kxGrip'));
   $('kxQ').onclick = () => open('take');
   $('kxSubmit').onclick = () => submit(false);
   clearInterval(bar.t);
@@ -23712,6 +23720,34 @@ function bar(){
   };
   tick(); bar.t = setInterval(tick, 1000);
 }
+// 시험 막대 위치: 손잡이(⠿)로 끌어 옮기기 · 위치와 줄임 상태 기억 · 두 번 누르면 원래 자리(위 가운데)
+const BAR_KEY = 'kexam.barpos';
+function barPos(b){
+  let p = null; try { p = JSON.parse(localStorage.getItem(BAR_KEY) || 'null'); } catch (e) {}
+  if (p && p.mini) b.classList.add('mini');
+  if (p && isFinite(p.x) && isFinite(p.y)){ b.style.left = p.x + 'px'; b.style.top = p.y + 'px'; b.style.transform = 'none'; requestAnimationFrame(() => barClamp(b)); }
+}
+function barSave(b){
+  const r = b.getBoundingClientRect(), moved = b.style.transform === 'none';
+  try { localStorage.setItem(BAR_KEY, JSON.stringify(moved ? { x: Math.round(r.left), y: Math.round(r.top), mini: b.classList.contains('mini') } : { mini: b.classList.contains('mini') })); } catch (e) {}
+}
+function barClamp(b){
+  if (b.style.transform !== 'none') return;
+  const r = b.getBoundingClientRect(), W = innerWidth, H = innerHeight;
+  b.style.left = Math.max(4, Math.min(W - r.width - 4, r.left)) + 'px'; b.style.top = Math.max(4, Math.min(H - r.height - 4, r.top)) + 'px';
+}
+function barDrag(b, g){
+  if (!g) return;
+  g.ondblclick = () => { b.style.left = ''; b.style.top = ''; b.style.transform = ''; barSave(b); };
+  g.onpointerdown = e => {
+    e.preventDefault(); const r = b.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
+    b.style.transform = 'none'; b.style.left = r.left + 'px'; b.style.top = r.top + 'px'; b.classList.add('drag');
+    try { g.setPointerCapture(e.pointerId); } catch (_) {}
+    g.onpointermove = ev => { b.style.left = (ev.clientX - dx) + 'px'; b.style.top = (ev.clientY - dy) + 'px'; barClamp(b); };
+    g.onpointerup = g.onpointercancel = () => { g.onpointermove = null; b.classList.remove('drag'); barClamp(b); barSave(b); };
+  };
+}
+addEventListener('resize', () => { const b = document.getElementById('kxBar'); if (b) barClamp(b); });
 function autosave(quick){
   const T = S.take; if (!T || T.submitted || T.busy) return;
   try {
